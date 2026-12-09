@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- 场景模板：数码测评 · S1 深色工业语言 · 30s
+     序列：钩子 → 三项实测行（屏幕/续航/拍照）→ 价格+「非实验室数据」标注卡 → 结论卡。
+     配音：say Tingting 离线 6 句 26.94s。确定性时间线。 -->
+<html lang="zh-CN" data-composition-id="gt-s1" data-width="1920" data-height="1080" data-duration="30">
+<head><meta charset="UTF-8"/><title>数码测评模板 · S1</title>
+<script src="../../styles/S1-industrial/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#0a0e14;color:#dfe9f5;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#grid{position:absolute;inset:0;opacity:.14;background:linear-gradient(rgba(53,167,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(53,167,255,.16) 1px,transparent 1px);background-size:96px 96px}
+.hud{position:absolute;width:56px;height:56px;border:3px solid #35a7ff;opacity:0}
+.hud.tl{left:56px;top:56px;border-right:none;border-bottom:none}
+.hud.tr{right:56px;top:56px;border-left:none;border-bottom:none}
+.hud.bl{left:56px;bottom:180px;border-right:none;border-top:none}
+.hud.br{right:56px;bottom:180px;border-left:none;border-top:none}
+#tc{position:absolute;right:76px;top:70px;font-family:"SF Mono",Menlo,monospace;font-size:22px;color:rgba(53,167,255,.75);letter-spacing:.2em;opacity:0}
+#era{position:absolute;left:150px;top:300px;font-size:28px;letter-spacing:.5em;color:#35a7ff;opacity:0}
+#head{position:absolute;left:146px;top:380px;font-size:110px;font-weight:800;line-height:1.3;opacity:0}
+#head .b{color:#35a7ff}
+.row{position:absolute;left:150px;right:150px;height:150px;display:flex;align-items:center;gap:50px;border-bottom:1px solid rgba(53,167,255,.25);opacity:0}
+.row .k{font-size:40px;font-weight:800;color:#35a7ff;width:150px;flex:none;font-family:"SF Mono",Menlo,monospace}
+.row .t{font-size:46px;font-weight:600}
+.row .v{margin-left:auto;font-size:30px;color:rgba(223,233,245,.55)}
+#r1{top:220px}#r2{top:400px}#r3{top:580px}
+#note{position:absolute;left:310px;top:300px;width:1300px;border:3px solid #ffb020;background:rgba(255,176,32,.07);border-radius:10px;padding:54px 70px;opacity:0}
+#note .t{font-size:66px;font-weight:800;line-height:1.5}
+#note .t .y{color:#ffb020}
+#note .s{margin-top:20px;font-size:28px;color:rgba(255,176,32,.9);letter-spacing:.1em}
+#verdict{position:absolute;left:310px;top:330px;width:1300px;border:3px solid #35a7ff;background:rgba(53,167,255,.08);border-radius:10px;padding:60px 70px;opacity:0}
+#verdict .k{font-size:26px;letter-spacing:.4em;color:#35a7ff}
+#verdict .t{font-size:76px;font-weight:800;margin-top:22px;line-height:1.45}
+#verdict .t .b{color:#35a7ff}
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(10,16,26,.72);border:1.5px solid rgba(53,167,255,.4);border-radius:8px;padding:14px 36px;font-size:34px;font-weight:500;color:rgba(223,233,245,.94);opacity:0}
+#fade{position:absolute;inset:0;background:#05070c;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="gt-s1">
+  <div id="grid"></div>
+  <div class="hud tl"></div><div class="hud tr"></div><div class="hud bl"></div><div class="hud br"></div>
+  <div id="tc">REVIEW · 72H</div>
+  <div id="era">数码测评 · 重度实测</div>
+  <div id="head">三天重度实测<br/><span class="b">值不值？</span></div>
+  <div class="row" id="r1"><div class="k">屏幕</div><div class="t">峰值亮度顶到第一档</div><div class="v">户外可视 ✓</div></div>
+  <div class="row" id="r2"><div class="k">续航</div><div class="t">重度一天一充</div><div class="v">轻度两天</div></div>
+  <div class="row" id="r3"><div class="k">拍照</div><div class="t">夜景进步最大</div><div class="v">人像中规中矩</div></div>
+  <div id="note"><div class="t">价格<span class="y">没涨</span>，配置涨了。</div>
+    <div class="s">实测环境为个人日常 · 非实验室数据</div></div>
+  <div id="verdict"><div class="k">VERDICT · 结论</div>
+    <div class="t">三款里，<span class="b">它是最稳的选择</span>。</div></div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,4.67,"新旗舰发布，三天重度实测，告诉你值不值。"],[4.67,8.62,"屏幕：峰值亮度顶到第一档，户外看得清。"],[8.62,12.59,"续航：重度一天一充，轻度能撑两天。"],[12.59,16.16,"拍照：夜景进步最大，人像中规中矩。"],[16.16,21.84,"价格没涨，配置涨了。实测环境为个人日常，非实验室数据。"],[21.84,24.99,"结论：三款里，它是最稳的选择。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=30;
+tl.fromTo(".hud",{opacity:0},{opacity:.8,duration:0.5,stagger:0.06},0.2);
+tl.fromTo("#tc",{opacity:0},{opacity:1,duration:0.4},0.4);
+tl.fromTo("#era",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4},0.45);
+tl.fromTo("#head",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},0.8);
+tl.to(["#era","#head"],{opacity:0,y:-30,duration:0.4,ease:"power2.in"},4.5);
+[["#r1",4.7],["#r2",8.65],["#r3",12.6]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,x:-60},{opacity:1,x:0,duration:0.5,ease:"power3.out"},p[1]);});
+tl.to(["#r1","#r2","#r3"],{opacity:0,y:-24,duration:0.4,ease:"power2.in",stagger:0.04},15.65);
+tl.fromTo("#note",{opacity:0,y:50},{opacity:1,y:0,duration:0.5,ease:"power3.out"},16.2);
+tl.to("#note",{opacity:0,y:-24,duration:0.35,ease:"power2.in"},21.35);
+tl.fromTo("#verdict",{opacity:0,y:50},{opacity:1,y:0,duration:0.5,ease:"power3.out"},21.85);
+tl.to("#fade",{opacity:1,duration:0.8,ease:"power2.in"},28.6);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:14},{opacity:1,y:0,duration:0.3,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.24},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["gt-s1"]=tl;
+})();
+</script>
+</body></html>

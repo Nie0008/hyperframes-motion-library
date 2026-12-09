@@ -1,0 +1,199 @@
+<!doctype html>
+<!-- 费曼学习法 · S3 鲜活贴纸 · 40s（独立执行验证 · 只凭仓库材料）
+     输入类型：仅主题（费曼学习法 + 官方下发四步骨架）→ 结构为示意方案；
+     段3例子（给孩子讲懂彩虹/折射比方）为编造演示，画面内整段标「示意」。
+     离线配音：macOS say · Tingting · r198（未发送任何在线服务）。
+     DELAY=0.8s：CAPS窗口、动画锚点、adelay=800 三者同值（见 README）。
+     对轴依据 assets/audio/timeline.json 逐句 start/dur 实测值。
+     相邻入场族：钩子=back.out弹跳 → 步骤卡=power3.in拍上 → 流程段=back.out弹跳+逐行打字 → 贴纸堆=power3.in拍上。
+     确定性时间线。 -->
+<html lang="zh-CN" data-composition-id="feynman-s3-sticker" data-width="1920" data-height="1080" data-duration="40">
+<head><meta charset="UTF-8"/><title>费曼学习法 · 四步 · S3 鲜活贴纸</title>
+<script src="../../templates/styles/S3-sticker/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#fff1cf;color:#17130c;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#stripes{position:absolute;inset:0;z-index:1;opacity:.5;background:repeating-linear-gradient(-24deg,transparent 0 46px,rgba(255,61,129,.05) 46px 92px)}
+#deco{position:absolute;inset:0;z-index:2;pointer-events:none}
+.fl{position:absolute;opacity:0}
+/* 幕1 · 钩子（z10） */
+#k-badge{position:absolute;left:120px;top:150px;z-index:10;display:inline-block;background:#17130c;color:#9ef01a;font-size:30px;font-weight:800;padding:10px 30px;border-radius:14px;transform:rotate(-1.6deg);opacity:0}
+#k-head{position:absolute;left:116px;top:260px;z-index:10;font-size:150px;font-weight:800;line-height:1.15;text-shadow:8px 8px 0 #ff3d81}
+#k-head .w{display:inline-block;opacity:0}
+#k-sub{position:absolute;left:120px;top:580px;z-index:10;font-size:48px;font-weight:800;opacity:0}
+#k-sub .n{background:#9ef01a;border:4px solid #17130c;border-radius:10px;padding:2px 16px;display:inline-block;transform:rotate(-1deg)}
+/* 幕2 · 步骤贴纸卡（z10/z11） */
+.step{position:absolute;width:400px;z-index:10;border:6px solid #17130c;border-radius:24px;background:#fff;box-shadow:12px 12px 0 rgba(23,19,12,.9);padding:28px 30px;opacity:0}
+.step .no{display:inline-block;background:#ff3d81;color:#fff;font-size:26px;font-weight:800;border-radius:10px;padding:5px 18px;border:3.5px solid #17130c;transform:rotate(-2deg)}
+.step .t{font-size:40px;font-weight:800;margin-top:16px;line-height:1.4}
+.step .ck{position:absolute;right:-20px;top:-22px;width:62px;height:62px;border-radius:50%;background:#9ef01a;border:5px solid #17130c;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;opacity:0;z-index:11}
+#s-c1{left:90px;top:230px;transform:rotate(-1.4deg)}
+#s-c2{left:560px;top:290px;transform:rotate(1.2deg)}
+#s-c3{left:1030px;top:220px;transform:rotate(-.9deg)}
+#s-c4{left:1500px;top:280px;transform:rotate(1.3deg)}
+/* 幕3 · 示意流程段（z10/z12） */
+#w-tag{position:absolute;left:120px;top:70px;z-index:12;opacity:0}
+#w-tag .a{display:inline-block;background:#ff3d81;color:#fff;font-size:26px;font-weight:800;border:4px solid #17130c;border-radius:10px;padding:6px 20px;box-shadow:6px 6px 0 rgba(23,19,12,.85);transform:rotate(-1.4deg)}
+#w-tag .b{margin-left:16px;font-size:24px;font-weight:800;color:rgba(23,19,12,.55)}
+#w-mini{position:absolute;left:400px;top:150px;width:1120px;z-index:10;opacity:0}
+#w-mini .lbl{position:absolute;left:2px;top:-12px;display:inline-block;background:#17130c;color:#9ef01a;font-size:19px;font-weight:800;border-radius:8px;padding:4px 14px;transform:rotate(-1.2deg)}
+#w-mini .nodes{position:absolute;left:0;right:0;top:30px;display:flex;justify-content:space-between;align-items:center}
+.mn{width:190px;text-align:center;opacity:.3;position:relative}
+.mn .c{width:110px;height:76px;margin:0 auto;border-radius:16px;background:#fff;border:4px solid #17130c;box-shadow:5px 5px 0 rgba(23,19,12,.85);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;white-space:nowrap}
+.mn .ar{position:absolute;right:-42px;top:26px;font-size:34px;font-weight:800;color:rgba(23,19,12,.4)}
+.mn.on{opacity:1}.mn.on .c{background:#ff3d81;color:#fff}
+.mn.done{opacity:.85}.mn.done .c{background:#9ef01a;color:#17130c}
+.mn .ck{position:absolute;right:22px;top:-14px;width:34px;height:34px;border-radius:50%;background:#9ef01a;border:3px solid #17130c;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;opacity:0}
+#w-cardB{position:absolute;left:170px;top:420px;width:520px;z-index:10;border:6px solid #17130c;border-radius:22px;background:#fff;box-shadow:11px 11px 0 rgba(23,19,12,.9);padding:30px 34px;opacity:0;transform:rotate(-1.2deg)}
+#w-cardB .t{font-size:42px;font-weight:800;line-height:1.45}
+#w-cardB .t b{color:#ff3d81}
+#w-stampB{position:absolute;right:-24px;top:-26px;z-index:11;border:4px solid #17130c;border-radius:12px;padding:5px 15px;font-size:22px;font-weight:800;opacity:0;transform:rotate(8deg);background:#ff3d81;color:#fff;box-shadow:4px 4px 0 rgba(23,19,12,.8)}
+#w-term{position:absolute;left:830px;top:400px;width:960px;z-index:10;border:6px solid #17130c;border-radius:22px;background:#17130c;color:#fff1cf;box-shadow:11px 11px 0 rgba(23,19,12,.9);padding:28px 36px;opacity:0}
+#w-term .h{display:inline-block;background:#9ef01a;color:#17130c;font-size:20px;font-weight:800;border-radius:8px;padding:3px 14px;transform:rotate(-1.4deg)}
+#w-term .bd{margin-top:14px;font-family:"SF Mono","Menlo",monospace;font-size:27px;font-weight:700;line-height:1.9}
+#w-term .bd b{color:#9ef01a}
+#w-cursor{display:inline-block;width:16px;height:30px;background:#9ef01a;vertical-align:-4px}
+#w-expl{position:absolute;left:360px;top:740px;width:1200px;height:92px;z-index:10}
+.exl{position:absolute;left:0;top:0;height:88px;display:flex;align-items:center;opacity:0;background:#fff;border:5px solid #17130c;border-radius:16px;box-shadow:8px 8px 0 rgba(23,19,12,.85);padding:0 34px;transform:rotate(-.6deg)}
+.exl .eno{background:#ff3d81;color:#fff;font-size:21px;font-weight:800;border-radius:8px;padding:3px 13px;margin-right:16px;transform:rotate(-2deg);white-space:nowrap}
+.exl .tx{font-size:34px;font-weight:800;white-space:nowrap}
+/* 幕4 · 总结贴纸堆（z10） */
+#p-pk1{position:absolute;left:340px;top:250px;width:1240px;height:340px;z-index:10;border:6px solid #17130c;border-radius:30px;background:#ffd9e8;box-shadow:16px 16px 0 rgba(23,19,12,.9);transform:rotate(-1.4deg);opacity:0}
+#p-pk2{position:absolute;left:460px;top:320px;width:1000px;height:280px;z-index:10;border:6px solid #17130c;border-radius:30px;background:#fff;box-shadow:16px 16px 0 rgba(23,19,12,.9);transform:rotate(1deg);display:flex;align-items:center;justify-content:center;opacity:0}
+#p-pk2 .t{font-size:76px;font-weight:800;line-height:1.4;text-align:center}
+#p-pk2 .t span{color:#ff3d81}
+#p-pk3{position:absolute;left:600px;top:630px;width:720px;z-index:10;border:6px solid #17130c;border-radius:20px;background:#fff;box-shadow:12px 12px 0 rgba(23,19,12,.9);transform:rotate(1.2deg);padding:20px 30px;opacity:0}
+#p-pk3 .t{font-size:42px;font-weight:800;text-align:center}
+#p-ckB{position:absolute;left:1290px;top:270px;width:120px;height:120px;z-index:11;border-radius:50%;background:#9ef01a;border:6px solid #17130c;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:800;transform:rotate(9deg);opacity:0}
+/* 字幕与收黑 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:5px solid #17130c;border-radius:16px;padding:15px 42px;font-size:38px;font-weight:800;opacity:0;box-shadow:8px 8px 0 rgba(23,19,12,.85)}
+#fade{position:absolute;inset:0;background:#17130c;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="feynman-s3-sticker">
+  <div id="stripes"></div><div id="deco"></div>
+  <!-- 幕1 钩子 -->
+  <div id="k-badge">学习方法 · 记忆</div>
+  <div id="k-head"></div>
+  <div id="k-sub"><span class="n">四步</span> 帮你真正学会。</div>
+  <!-- 幕2 四步贴纸卡 -->
+  <div class="step" id="s-c1"><span class="no">第一步</span><div class="t">选一个具体的概念</div><div class="ck" id="s-ck1">✓</div></div>
+  <div class="step" id="s-c2"><span class="no">第二步</span><div class="t">讲给完全不懂的<br/>孩子听</div><div class="ck" id="s-ck2">✓</div></div>
+  <div class="step" id="s-c3"><span class="no">第三步</span><div class="t">卡住了？<br/>回去重新学</div><div class="ck" id="s-ck3">✓</div></div>
+  <div class="step" id="s-c4"><span class="no">第四步</span><div class="t">简化表达，<br/>再打个比方</div><div class="ck" id="s-ck4">✓</div></div>
+  <!-- 幕3 示意流程段 -->
+  <div id="w-tag"><span class="a">示意例子 · 讲懂彩虹</span><span class="b">编造演示 · 仅示范方法</span></div>
+  <div id="w-mini">
+    <div class="lbl">四步 · 实时进度</div>
+    <div class="nodes">
+      <div class="mn" id="w-n1"><div class="c">选概念</div><div class="ck">✓</div><div class="ar">→</div></div>
+      <div class="mn" id="w-n2"><div class="c">讲给孩子</div><div class="ck">✓</div><div class="ar">→</div></div>
+      <div class="mn" id="w-n3"><div class="c">卡住重学</div><div class="ck">✓</div><div class="ar">→</div></div>
+      <div class="mn" id="w-n4"><div class="c">简化比方</div><div class="ck">✓</div></div>
+    </div>
+  </div>
+  <div id="w-cardB"><div class="t">讲到「<b>折射</b>」<br/>卡住了</div><div id="w-stampB">卡住！</div></div>
+  <div id="w-term"><span class="h">回去重学 · 执行窗</span>
+    <div class="bd"><span id="w-l0">$ 彩虹为什么有七色 …<br/></span><span id="w-l1"></span><span id="w-l2"></span><span id="w-cursor"></span></div>
+  </div>
+  <div id="w-expl">
+    <div class="exl" id="w-ex1"><span class="eno">通俗说</span><span class="tx">假设要讲给完全不懂的孩子：彩虹的原理</span></div>
+    <div class="exl" id="w-ex2"><span class="eno">通俗说</span><span class="tx">讲不顺 = 还有地方没真正学懂</span></div>
+    <div class="exl" id="w-ex3"><span class="eno">通俗说</span><span class="tx">回到资料，把卡住的点重新学一遍</span></div>
+    <div class="exl" id="w-ex4"><span class="eno">通俗说</span><span class="tx">用比方讲简单：孩子能听懂才算会</span></div>
+  </div>
+  <!-- 幕4 总结贴纸堆 -->
+  <div id="p-pk1"></div>
+  <div id="p-pk2"><div class="t">能讲得简单，<br/><span>才是真的懂了</span></div></div>
+  <div id="p-pk3"><div class="t">下次学新东西，就用这四步</div></div>
+  <div id="p-ckB">✓</div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+/* 漂浮装饰（全片氛围微动） */
+var seed=23;function rnd(){seed=(seed*1103515245+12345)>>>0;return seed/4294967296;}
+var deco=document.getElementById("deco"),fls=[];
+for(var i=0;i<14;i++){var d=document.createElement("div");d.className="fl";
+ d.style.left=(rnd()*1800)+"px";d.style.top=(rnd()*1000)+"px";
+ var s2=10+rnd()*20;d.style.width=s2+"px";d.style.height=s2+"px";
+ d.style.borderRadius=rnd()>.5?"50%":"6px";d.style.border="3px solid "+(rnd()>.5?"#ff3d81":"#17130c");
+ d.style.background=rnd()>.6?"#9ef01a":"transparent";deco.appendChild(d);fls.push(d);}
+/* 逐字标题 */
+var h=document.getElementById("k-head");
+"学东西总是转头就忘？".split("").forEach(function(c){var s=document.createElement("span");s.className="w";s.textContent=c;h.appendChild(s);});
+var heads=document.querySelectorAll("#k-head .w");
+/* 字幕：窗口 = 逐句音频 start/end + DELAY 0.8s（与 adelay=800 同值） */
+var CAPS=[[0.80,3.72,"学东西总是当时懂，转头就忘？"],[4.07,7.15,"费曼学习法，四步帮你真正学会。"],[7.50,9.86,"第一步，选一个具体的概念。"],[10.21,13.25,"第二步，讲给完全不懂的孩子听。"],[13.60,17.05,"第三步，卡住的地方，回去重新学。"],[17.40,20.66,"第四步，简化表达，再打一个比方。"],[21.01,24.02,"举个例子，你想给孩子讲懂彩虹。"],[24.37,26.14,"讲到折射，卡住了。"],[26.49,28.62,"回去重学，再讲一遍。"],[28.97,31.55,"这回说：光进水里会拐弯。"],[32.65,35.02,"能讲得简单，才是真的懂了。"],[35.37,38.01,"下次学新东西，就用这四步。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var MN={n1:document.getElementById("w-n1"),n2:document.getElementById("w-n2"),n3:document.getElementById("w-n3"),n4:document.getElementById("w-n4")};
+function mnOn(el){return function(){el.classList.add("on");};}
+function mnDone(el){return function(){el.classList.add("done");};}
+var l1=document.getElementById("w-l1"),l2=document.getElementById("w-l2");
+var tl=gsap.timeline({paused:true});var DUR=40;
+fls.forEach(function(f,i){tl.fromTo(f,{opacity:0},{opacity:.8,duration:0.5},0.15+i*0.04);
+ tl.to(f,{x:(rnd()-.5)*130,y:(rnd()-.5)*90,rotation:(rnd()-.5)*36,duration:6+rnd()*4,ease:"sine.inOut",yoyo:true,repeat:2},0.15);});
+/* 幕1 钩子 0.8-7.15（逐词 back.out 弹跳族） */
+tl.fromTo("#k-badge",{opacity:0,scale:1.6,rotation:5},{opacity:1,scale:1,rotation:-1.6,duration:0.35,ease:"power4.in"},0.35);
+heads.forEach(function(s,i){tl.to(s,{opacity:1,y:0,duration:0.5,ease:"back.out(1.7)"},0.55+i*0.09);});
+tl.set(heads,{y:30},0);
+tl.fromTo("#k-sub",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"power3.out"},4.07);
+/* →幕2：钩子甩出（7.10-7.50），四卡逐张拍上（power3.in 拍上族，对齐各句起点） */
+tl.to(["#k-badge","#k-head","#k-sub"],{y:-120,opacity:0,scale:0.92,rotation:-4,duration:0.4,ease:"power2.in",stagger:0.04},7.10);
+tl.fromTo("#s-c1",{opacity:0,y:-160,scale:1.2,rotation:2.4},{opacity:1,y:0,scale:1,rotation:-1.4,duration:0.45,ease:"power3.in"},7.55);
+tl.fromTo("#s-c2",{opacity:0,y:-160,scale:1.2,rotation:4.2},{opacity:1,y:0,scale:1,rotation:1.2,duration:0.45,ease:"power3.in"},10.25);
+tl.fromTo("#s-c3",{opacity:0,y:-160,scale:1.2,rotation:-2.9},{opacity:1,y:0,scale:1,rotation:-0.9,duration:0.45,ease:"power3.in"},13.65);
+tl.fromTo("#s-c4",{opacity:0,y:-160,scale:1.2,rotation:3.3},{opacity:1,y:0,scale:1,rotation:1.3,duration:0.45,ease:"power3.in"},17.45);
+/* 对勾盖章（句尾前落章） */
+tl.fromTo("#s-ck1",{opacity:0,scale:2,rotation:-18},{opacity:1,scale:1,rotation:0,duration:0.3,ease:"back.out(2.4)"},9.55);
+tl.fromTo("#s-ck2",{opacity:0,scale:2,rotation:16},{opacity:1,scale:1,rotation:0,duration:0.3,ease:"back.out(2.4)"},12.95);
+tl.fromTo("#s-ck3",{opacity:0,scale:2,rotation:-15},{opacity:1,scale:1,rotation:0,duration:0.3,ease:"back.out(2.4)"},16.75);
+tl.fromTo("#s-ck4",{opacity:0,scale:2,rotation:17},{opacity:1,scale:1,rotation:0,duration:0.3,ease:"back.out(2.4)"},20.35);
+/* →幕3：四卡聚拢飞走（20.70-21.05），示意流程段入场（back.out 弹跳族 + 逐行打字） */
+tl.to(["#s-c1","#s-c2","#s-c3","#s-c4"],{opacity:0,scale:0.8,y:-90,duration:0.35,ease:"power2.in",stagger:0.04},20.70);
+tl.fromTo("#w-tag",{opacity:0,y:-18,rotation:-3},{opacity:1,y:0,rotation:0,duration:0.4,ease:"back.out(1.6)"},21.05);
+tl.fromTo("#w-mini",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"back.out(1.4)"},21.25);
+tl.to(MN.n1,{opacity:1,duration:0.2,onStart:mnOn(MN.n1)},21.45);
+tl.to(MN.n2,{opacity:1,duration:0.2,onStart:mnOn(MN.n2)},21.75);
+tl.fromTo("#w-ex1",{opacity:0,y:26,rotation:-2.4},{opacity:1,y:0,rotation:-0.6,duration:0.32,ease:"back.out(1.6)"},21.95);
+/* seg8 卡住（24.37）：卡住卡拍上+盖章，节点3点亮 */
+tl.fromTo("#w-cardB",{opacity:0,scale:0.6,rotation:3.5},{opacity:1,scale:1,rotation:-1.2,duration:0.45,ease:"back.out(1.7)"},24.45);
+tl.to(MN.n3,{opacity:1,duration:0.2,onStart:mnOn(MN.n3)},24.65);
+tl.to("#w-ex1",{opacity:0,y:-18,rotation:1.6,duration:0.24,ease:"power2.in"},24.55);
+tl.fromTo("#w-ex2",{opacity:0,y:26,rotation:-2.4},{opacity:1,y:0,rotation:-0.6,duration:0.32,ease:"back.out(1.6)"},24.85);
+tl.fromTo("#w-stampB",{opacity:0,scale:2.2,rotation:20},{opacity:1,scale:1,rotation:8,duration:0.3,ease:"power4.in"},25.60);
+/* seg9 回去重学（26.49）：执行窗拍上，逐行打字 */
+tl.fromTo("#w-term",{opacity:0,y:60,scale:0.9,rotation:1.6},{opacity:1,y:0,scale:1,rotation:0,duration:0.45,ease:"back.out(1.5)"},26.60);
+tl.to("#w-ex2",{opacity:0,y:-18,rotation:1.6,duration:0.24,ease:"power2.in"},26.70);
+tl.fromTo("#w-ex3",{opacity:0,y:26,rotation:-2.4},{opacity:1,y:0,rotation:-0.6,duration:0.32,ease:"back.out(1.6)"},26.95);
+tl.call(function(){l1.innerHTML="$ 折射 = 光走的弯路 <b>✓</b><br/>";},null,26.95);
+tl.to(MN.n3.querySelector(".ck"),{opacity:1,duration:0.2,ease:"back.out(2)"},27.60);
+tl.to(MN.n3,{opacity:.85,duration:0.2,onStart:mnDone(MN.n3)},27.60);
+/* seg10 打比方（28.97）：第二行打字，节点4点亮+收勾 */
+tl.to(MN.n4,{opacity:1,duration:0.2,onStart:mnOn(MN.n4)},29.05);
+tl.to("#w-ex3",{opacity:0,y:-18,rotation:1.6,duration:0.24,ease:"power2.in"},29.10);
+tl.fromTo("#w-ex4",{opacity:0,y:26,rotation:-2.4},{opacity:1,y:0,rotation:-0.6,duration:0.32,ease:"back.out(1.6)"},29.35);
+tl.call(function(){l2.innerHTML="$ 打比方：光进水里会拐弯 <b>✓</b><br/>";},null,29.40);
+tl.to(MN.n4.querySelector(".ck"),{opacity:1,duration:0.2,ease:"back.out(2)"},30.90);
+tl.to(MN.n4,{opacity:.85,duration:0.2,onStart:mnDone(MN.n4)},30.90);
+/* →幕4：流程段退场（32.30-32.70），贴纸堆拍上（power3.in 拍上族） */
+tl.to(["#w-tag","#w-mini","#w-cardB","#w-term","#w-ex1","#w-ex2","#w-ex3","#w-ex4"],{opacity:0,scale:0.9,y:-70,duration:0.35,ease:"power2.in",stagger:0.03},32.30);
+tl.fromTo("#p-pk1",{opacity:0,y:-180,rotation:-6},{opacity:1,y:0,rotation:-1.4,duration:0.45,ease:"power3.in"},32.80);
+tl.fromTo("#p-pk2",{opacity:0,y:-200,rotation:5},{opacity:1,y:0,rotation:1,duration:0.45,ease:"power3.in"},33.10);
+tl.fromTo("#p-ckB",{opacity:0,scale:2.2,rotation:-14},{opacity:1,scale:1,rotation:9,duration:0.35,ease:"back.out(2.4)"},34.60);
+tl.fromTo("#p-pk3",{opacity:0,y:-160,rotation:4.5},{opacity:1,y:0,rotation:1.2,duration:0.45,ease:"power3.in"},35.45);
+/* 收黑 */
+tl.to("#fade",{opacity:1,duration:0.7,ease:"power2.in"},39.10);
+/* 字幕交叉淡出（窗口互不重叠，相邻≥0.1s） */
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["feynman-s3-sticker"]=tl;
+})();
+</script>
+</body></html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<!--
+  product-intro 产品介绍模板 (1080x1920 竖版, 20s)
+
+  结构：品牌+产品名逐字入场 → 手机框内产品界面演示（内置抽象 UI）→
+  三条卖点依次上滑 → 数据背书数字滚动 → CTA 收尾。
+  纯内置图形 + GSAP，无外部素材；文案/卖点/数据/配色全部变量驱动。
+  时间线 seek 安全：无随机、无网络依赖（GSAP CDN 除外）、末尾 set 标记时长。
+-->
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+  { "id": "brand", "type": "string", "role": "content", "label": "品牌名", "description": "开场顶部的品牌名。", "default": "你的品牌", "maxLength": 12 },
+  { "id": "product", "type": "string", "role": "content", "label": "产品名", "description": "主标题产品名，建议 10 字以内。", "default": "新一代效率助手", "maxLength": 14 },
+  { "id": "tagline", "type": "string", "role": "content", "label": "一句话卖点", "description": "产品名下方的一句话卖点。", "default": "把重复工作交给自动化", "maxLength": 16 },
+  { "id": "f1", "type": "string", "role": "content", "label": "卖点 1", "description": "第一条核心卖点，12 字以内。", "default": "一键生成周报", "maxLength": 14 },
+  { "id": "f2", "type": "string", "role": "content", "label": "卖点 2", "description": "第二条核心卖点，12 字以内。", "default": "多端实时同步", "maxLength": 14 },
+  { "id": "f3", "type": "string", "role": "content", "label": "卖点 3", "description": "第三条核心卖点，12 字以内。", "default": "隐私本地加密", "maxLength": 14 },
+  { "id": "statValue", "type": "string", "role": "content", "label": "背书数字", "description": "数据背书的数字部分，如 50w+、99.9%。", "default": "50w+", "maxLength": 8 },
+  { "id": "statLabel", "type": "string", "role": "content", "label": "背书说明", "description": "数字下方的说明文字。", "default": "用户的共同选择", "maxLength": 14 },
+  { "id": "cta", "type": "string", "role": "content", "label": "行动号召", "description": "结尾按钮文案。", "default": "立即免费试用", "maxLength": 10 },
+  { "id": "accent", "type": "color", "role": "style", "label": "强调色", "description": "按钮、卖点图标与数字的强调色。", "default": "#10b981" },
+  { "id": "ground", "type": "color", "role": "style", "label": "背景色", "description": "背景色。", "default": "#0c1210" }
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>产品介绍 · product-intro</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; }
+      body {
+        background: var(--ground, #0c1210);
+        color: #f2f5f3;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+      }
+      #pi-root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .pi-scene { position: absolute; inset: 0; }
+      #pi-brand { position: absolute; top: 150px; left: 0; right: 0; text-align: center; font-size: 34px; letter-spacing: 0.5em; padding-left: 0.5em; opacity: 0.6; }
+      #pi-product { position: absolute; top: 260px; left: 0; right: 0; text-align: center; font-size: 96px; font-weight: 800; letter-spacing: 0.04em; }
+      #pi-product .pi-ch { display: inline-block; opacity: 0; transform: translateY(52px); }
+      #pi-tagline { position: absolute; top: 420px; left: 0; right: 0; text-align: center; font-size: 44px; opacity: 0; color: color-mix(in srgb, #f2f5f3 76%, transparent); }
+      /* 手机 mock */
+      #pi-phone-wrap { position: absolute; left: 50%; top: 560px; width: 560px; height: 1140px; margin-left: -280px; }
+      #pi-phone { position: absolute; inset: 0; border-radius: 72px; border: 10px solid color-mix(in srgb, #f2f5f3 82%, transparent); background: #10181f; box-shadow: 0 40px 120px color-mix(in srgb, var(--accent, #10b981) 16%, transparent); overflow: hidden; }
+      .pi-ui-bar { position: absolute; top: 60px; left: 60px; right: 60px; height: 30px; border-radius: 15px; background: color-mix(in srgb, #f2f5f3 14%, transparent); }
+      .pi-ui-hero { position: absolute; top: 140px; left: 60px; right: 60px; height: 300px; border-radius: 28px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent, #10b981) 62%, #10181f), color-mix(in srgb, var(--accent, #10b981) 20%, #10181f)); }
+      .pi-ui-line { position: absolute; height: 26px; border-radius: 13px; background: color-mix(in srgb, #f2f5f3 12%, transparent); left: 60px; }
+      #pi-ui-scan { position: absolute; left: 0; right: 0; height: 160px; top: -160px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent, #10b981) 22%, transparent), transparent); opacity: 0; }
+      #pi-glow { position: absolute; left: 50%; top: 620px; width: 900px; height: 900px; margin-left: -450px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent, #10b981) 30%, transparent), transparent 62%); opacity: 0; }
+      /* 卖点 */
+      .pi-feature { position: absolute; left: 120px; right: 120px; height: 150px; border-radius: 32px; background: color-mix(in srgb, #f2f5f3 7%, transparent); border: 1px solid color-mix(in srgb, #f2f5f3 13%, transparent); display: flex; align-items: center; gap: 30px; padding: 0 44px; opacity: 0; }
+      .pi-feature:nth-of-type(1) { top: 860px; }
+      .pi-feature:nth-of-type(2) { top: 1040px; }
+      .pi-feature:nth-of-type(3) { top: 1220px; }
+      .pi-dot { width: 64px; height: 64px; border-radius: 20px; background: color-mix(in srgb, var(--accent, #10b981) 22%, transparent); display: flex; align-items: center; justify-content: center; flex: none; }
+      .pi-dot::after { content: ""; width: 24px; height: 24px; border-radius: 8px; background: var(--accent, #10b981); }
+      .pi-feature-text { font-size: 48px; font-weight: 700; }
+      /* 数据背书 */
+      #pi-stat { position: absolute; top: 1460px; left: 0; right: 0; text-align: center; opacity: 0; }
+      #pi-stat-value { font-size: 130px; font-weight: 800; color: var(--accent, #10b981); }
+      #pi-stat-label { font-size: 40px; opacity: 0.75; margin-top: 10px; }
+      /* CTA */
+      #pi-cta-wrap { position: absolute; left: 0; right: 0; top: 1680px; display: flex; justify-content: center; }
+      #pi-cta { font-size: 52px; font-weight: 800; color: #08110d; background: var(--accent, #10b981); padding: 34px 96px; border-radius: 999px; opacity: 0; position: relative; overflow: hidden; }
+      #pi-cta-sheen { position: absolute; top: 0; bottom: 0; width: 160px; left: -200px; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="pi-root"
+      data-composition-id="product-intro"
+      data-width="1080"
+      data-height="1920"
+      data-duration="20"
+    >
+      <div id="pi-brand"></div>
+      <div id="pi-product"></div>
+      <div id="pi-tagline"></div>
+
+      <div id="pi-glow"></div>
+      <div id="pi-phone-wrap">
+        <div id="pi-phone">
+          <div class="pi-ui-bar"></div>
+          <div class="pi-ui-hero"></div>
+          <div class="pi-ui-line" style="top: 500px; width: 300px;"></div>
+          <div class="pi-ui-line" style="top: 560px; width: 400px;"></div>
+          <div class="pi-ui-line" style="top: 620px; width: 340px;"></div>
+          <div class="pi-ui-line" style="top: 680px; width: 420px;"></div>
+          <div id="pi-ui-scan"></div>
+        </div>
+      </div>
+
+      <div class="pi-feature"><div class="pi-dot"></div><div class="pi-feature-text" id="pi-f1"></div></div>
+      <div class="pi-feature"><div class="pi-dot"></div><div class="pi-feature-text" id="pi-f2"></div></div>
+      <div class="pi-feature"><div class="pi-dot"></div><div class="pi-feature-text" id="pi-f3"></div></div>
+
+      <div id="pi-stat">
+        <div id="pi-stat-value"></div>
+        <div id="pi-stat-label"></div>
+      </div>
+
+      <div id="pi-cta-wrap"><div id="pi-cta"><span id="pi-cta-text"></span><div id="pi-cta-sheen"></div></div></div>
+    </div>
+
+    <script>
+      (function () {
+        function readVars() {
+          var out = {};
+          try {
+            var raw = document.documentElement.getAttribute("data-composition-variables") || "[]";
+            JSON.parse(raw).forEach(function (v) { out[v.id] = v.default; });
+          } catch (e) {}
+          return out;
+        }
+        var V = readVars();
+        document.getElementById("pi-brand").textContent = V.brand;
+        document.getElementById("pi-tagline").textContent = V.tagline;
+        document.getElementById("pi-f1").textContent = V.f1;
+        document.getElementById("pi-f2").textContent = V.f2;
+        document.getElementById("pi-f3").textContent = V.f3;
+        document.getElementById("pi-stat-value").textContent = V.statValue;
+        document.getElementById("pi-stat-label").textContent = V.statLabel;
+        document.getElementById("pi-cta-text").textContent = V.cta;
+
+        var prodEl = document.getElementById("pi-product");
+        var text = String(V.product || "");
+        prodEl.innerHTML = "";
+        var chars = [];
+        for (var i = 0; i < text.length; i++) {
+          var s = document.createElement("span");
+          s.className = "pi-ch";
+          s.textContent = text[i];
+          prodEl.appendChild(s);
+          chars.push(s);
+        }
+
+        var tl = gsap.timeline({ paused: true });
+        var DUR = 20;
+
+        // 0-2.2 品牌与产品名
+        tl.fromTo("#pi-brand", { opacity: 0, y: 16 }, { opacity: 0.6, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+        chars.forEach(function (s, i) {
+          tl.to(s, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.35 + i * 0.07);
+        });
+        tl.to("#pi-tagline", { opacity: 0.85, duration: 0.6, ease: "power2.out" }, 0.4 + text.length * 0.07);
+
+        // 2.2-8 手机 mock 演示
+        tl.fromTo("#pi-glow", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }, 2.2);
+        tl.fromTo("#pi-phone-wrap", { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 2.4);
+        tl.fromTo(".pi-ui-hero", { scaleX: 0.85, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.6, ease: "power2.out" }, 3.2);
+        tl.fromTo(".pi-ui-line", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.5, ease: "power2.out", stagger: 0.14 }, 3.6);
+        tl.fromTo("#pi-ui-scan", { opacity: 0, y: 0 }, { opacity: 1, y: 1500, duration: 1.6, ease: "power1.inOut" }, 4.6);
+        tl.to({}, { duration: 1.6 }, 6.2); // hold
+        tl.to("#pi-phone-wrap", { opacity: 0.25, scale: 0.94, duration: 0.6, ease: "power2.inOut" }, 7.8);
+
+        // 8-13.6 三条卖点
+        var feats = document.querySelectorAll(".pi-feature");
+        feats.forEach(function (el, i) {
+          tl.to(el, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 8.2 + i * 1.7);
+        });
+        tl.set(feats[0], { x: 60 }, 0);
+        tl.set(feats[1], { x: 60 }, 0);
+        tl.set(feats[2], { x: 60 }, 0);
+        // 每条卖点出现时手机微微让位
+        tl.to("#pi-phone-wrap", { y: -80, duration: 0.7, ease: "power2.inOut" }, 8.0);
+
+        // 13.6-16.6 数据背书
+        tl.fromTo("#pi-stat", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 13.8);
+        tl.fromTo("#pi-stat-value", { scale: 0.7 }, { scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 14.0);
+
+        // 16.6-20 CTA
+        tl.fromTo("#pi-cta", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 16.8);
+        tl.fromTo("#pi-cta-sheen", { x: -200, opacity: 1 }, { x: 500, duration: 0.8, ease: "power2.inOut" }, 17.4);
+        tl.to("#pi-glow", { opacity: 0.5, duration: 1.2, ease: "sine.inOut" }, 18.0);
+
+        tl.set({}, {}, DUR);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["product-intro"] = tl;
+      })();
+    </script>
+  </body>
+</html>

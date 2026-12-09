@@ -1,0 +1,35 @@
+{
+  "$schema": "hf-composition-metadata/1",
+  "generatedAt": "2026-11-07",
+  "source": "基于 456 条目源码通读（见 catalog/catalog.json）+ composed-v2 实测（本文件 verified 字段如实区分）",
+  "note": "本文件是《场景组合工作法》§3 的数据层：为高频组件补充组合维度。verified='实测' 表示该组合关系已在成片中实际使用并观看；'源码通读' 表示来自 456 条目阅读但未整场实测；'待验证' 表示推断，使用前须按工作法 §5 验收。",
+  "components": [
+    { "id": "talking-head-explainer-v2", "type": "scene-blueprint", "categoryZh": "人设讲解场景", "sceneRole": "完整场景（R1 食谱实现）", "elements": ["人物窗(常驻)+声波", "逐字标题", "大数字钩子", "要点卡×3(保持+聚合)", "漏斗图形", "对比双卡+节奏条", "连接线绘制", "CTA演示(涟漪+气泡)", "聚合结论卡+勾徽章", "独立字幕×6", "关键词水印", "进度条"], "combinesWith": ["R1 全部段落"], "verified": "实测（v2 成片 26s，L1+L2 通过，L3 待用户）", "source": "templates/composed-v2/talking-head-explainer-v2" },
+    { "id": "avatar-wave-speaker", "type": "element", "categoryZh": "人物窗", "sceneRole": "人设/常驻主角", "combinesWith": ["要点卡", "对比组", "漏斗", "CTA演示", "字幕"], "layer": "左侧独立列，z=10，不与内容舞台重叠", "enterExit": "弹性入场(0.7s)；全片保持；重点处 scale 1.03 回应", "assets": "无（占位人设，注明示意）", "verified": "实测" },
+    { "id": "per-word-rise-title", "type": "element", "categoryZh": "标题入场", "sceneRole": "主角/钩子", "combinesWith": ["下划线绘制", "大数字", "人物窗"], "layer": "内容舞台顶层", "enterExit": "逐字升起(0.055s/字)；退场逐字淡出", "assets": "标题文字", "verified": "实测" },
+    { "id": "big-stat-slam", "type": "element", "categoryZh": "数字钩子", "sceneRole": "论据", "combinesWith": ["标题", "漏斗"], "layer": "内容舞台，入场时压标题下方空区", "enterExit": "back.out 砸落；可缩位收成角标或整体退场", "assets": "数字+说明（原文数据）", "verified": "实测", "caution": "缩位角标不得移出画布（v2 曾裁切，已修）" },
+    { "id": "point-card-stack", "type": "element", "categoryZh": "要点卡列", "sceneRole": "主角/结构骨架", "combinesWith": ["漏斗", "对比组", "CTA演示", "连接线", "聚合结论"], "layer": "舞台 z=22", "enterExit": "每张 x+90 滑入错峰；退场用于聚合（飞向中心缩放消失）或方向性退出", "assets": "要点文字（数量=原文）", "verified": "实测" },
+    { "id": "funnel-decay", "type": "element", "categoryZh": "漏斗/递减图形", "sceneRole": "论据（表达流失/衰减）", "combinesWith": ["要点卡", "关键词水印"], "layer": "舞台右侧 z=12", "enterExit": "柱体 scaleY 生长错峰+数字浮现；段落结束须退场（y-40 淡出）", "assets": "各阶段数值（原文数据，否则标示意）", "verified": "实测", "caution": "同舞台只允许一个论据族在场——下一场景论据入场前必须退场（v2 首版曾叠影，已修）" },
+    { "id": "compare-pair", "type": "element", "categoryZh": "对比双卡", "sceneRole": "论据（表达新旧/正反）", "combinesWith": ["要点卡", "箭头", "节奏条"], "layer": "舞台右侧 z=12，双卡+中缝箭头", "enterExit": "整组 y+50 滑入；旧卡虚线灰、新卡 accent 实边；节奏条 hot 格逐个点亮(0.35s stagger)；段落结束退场", "assets": "新旧做法短词（原文）", "verified": "实测" },
+    { "id": "connector-draw", "type": "element", "categoryZh": "连接线", "sceneRole": "标注（表达因果/指向）", "combinesWith": ["要点卡", "论据组"], "layer": "z=11，SVG stroke-dashoffset 绘制", "enterExit": "0.7s 绘制；论据退场时同步淡出", "assets": "无", "verified": "实测" },
+    { "id": "cta-demo", "type": "element", "categoryZh": "CTA 演示", "sceneRole": "论据（表达行动号召）", "combinesWith": ["要点卡"], "layer": "舞台右下 z=12", "enterExit": "整组滑入；按钮 scale 脉冲+涟漪+气泡；段落结束退场", "assets": "按钮文字（原文）", "verified": "实测", "caution": "入场前上一个论据必须已退场，否则按钮大面积遮挡" },
+    { "id": "aggregate-conclusion", "type": "element", "categoryZh": "聚合结论", "sceneRole": "归纳主角", "combinesWith": ["要点卡列（作为聚合源）"], "layer": "舞台 z=24", "enterExit": "源卡飞向中心缩小消失→勾徽章 back.out 弹入+画线→结论卡浮现；终幕 CTA 跟入", "assets": "结论短句（原文归纳）", "verified": "实测" },
+    { "id": "caption-track", "type": "element", "categoryZh": "字幕轨", "sceneRole": "字幕（独占底部）", "combinesWith": ["一切"], "layer": "底部独立区 z=30", "enterExit": "每条字幕为独立元素：y+18 淡入(0.28s)→保持→y-14 淡出(0.26s)；窗口互不重叠，间隔≥0.5s", "assets": "字幕文本+时间窗（对齐口播）", "verified": "实测", "caution": "禁用单元素 textContent 换字（v1 交叠故障根因）" },
+    { "id": "keyword-watermark", "type": "element", "categoryZh": "关键词水印", "sceneRole": "氛围（段落主题提示）", "combinesWith": ["要点卡", "论据组"], "layer": "舞台右下空区 z=5（卡片层之下），opacity≤0.14", "enterExit": "scale0.7 淡入→换词时先淡出再淡入→段落结束淡出", "assets": "关键词（原文短词）", "verified": "实测", "caution": "不得与当段主角卡同位（v1 曾被 03 卡压住）" },
+    { "id": "count-up", "type": "component", "source": "registry/components/count-up", "categoryZh": "数字滚动", "sceneRole": "论据/主角点缀", "combinesWith": ["图表", "结论卡", "大标题"], "layer": "任意", "enterExit": "见组件 usageZh（data-variable-values 传入数值）", "assets": "目标数字（原文）", "verified": "源码通读" },
+    { "id": "chart-story", "type": "component", "source": "registry/components/chart-story", "categoryZh": "图表叙事", "sceneRole": "论据主角", "combinesWith": ["标题", "结论条"], "verified": "源码通读", "caution": "整场使用，时长用 HOLD 伸缩" },
+    { "id": "bar-chart-race", "type": "block", "source": "registry/blocks/bar-chart-race", "categoryZh": "排名竞赛", "sceneRole": "论据主角（整块）", "verified": "源码通读", "caution": "数据表变量格式见条目；整块使用" },
+    { "id": "titlecard-lockup", "type": "component", "source": "registry/components/titlecard-lockup", "categoryZh": "标题卡", "sceneRole": "主角（片头/转场卡）", "verified": "源码通读" },
+    { "id": "logo-sting", "type": "component", "source": "registry/components/logo-sting", "categoryZh": "品牌入场", "sceneRole": "片头/片尾角标", "verified": "源码通读" },
+    { "id": "success-check", "type": "component", "source": "registry/components/success-check", "categoryZh": "成功勾", "sceneRole": "标注（完成确认）", "verified": "源码通读" },
+    { "id": "press-ripple", "type": "component", "source": "registry/components/press-ripple", "categoryZh": "点击涟漪", "sceneRole": "标注（按钮交互）", "verified": "源码通读" },
+    { "id": "confetti", "type": "component", "source": "registry/components/confetti", "categoryZh": "庆祝粒子", "sceneRole": "氛围（结果/完成）", "verified": "源码通读", "caution": "只在结论/成功场景用一次" }
+  ],
+  "rules": {
+    "stageZones": { "speaker": "x:110-530 常驻", "stage": "x:640-1830 y:130-820", "caption": "底部独占 y:960-1080", "watermark": "舞台右下空区", "progress": "顶部 10px" },
+    "coPresence": "每场景≥3类角色同台；任意时刻≥1主体保持+1辅助在动",
+    "evidenceHandoff": "同一舞台前后两个论据族不得同时在场；退场(0.3-0.4s)完成后下一族才入场",
+    "captionPolicy": "独立元素制；窗口不重叠；换段字幕与场景切换不同帧",
+    "accentPolicy": "accent 只强调当段主角；旧状态用灰/虚线"
+  }
+}

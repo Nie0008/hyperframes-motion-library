@@ -1,0 +1,342 @@
+<!doctype html>
+<!-- S2 · 明亮编辑式 · 完整示例 84s（与 S1 完整版同一 DeepSeek SuperAgent 内容/配音/字幕）
+     六幕全部编辑式语言：色场擦切转场、记者章常驻（数据幕收入面板）、印章与硬阴影签名。
+     继承验收修复：段边界字幕提前 0.15s；SC-D 色场降层+容器淡入；数据幕编者注独立成块不与图表重叠。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<title>S2 · Editorial Light · Full 84s</title>
+<script src="gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#f6f2ea;color:#191512;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#paper{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(25,21,18,.022) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(25,21,18,.016) 0 1px,transparent 1px 4px),#f6f2ea}
+#sweep{position:absolute;top:-20%;bottom:-20%;width:520px;left:-600px;transform:skewX(-16deg);z-index:2;opacity:0;background:linear-gradient(90deg,transparent,rgba(25,21,18,.05),transparent)}
+#field{position:absolute;inset:0;background:#d8492b;z-index:55;opacity:0;pointer-events:none}
+#masthead{position:absolute;left:90px;right:90px;top:52px;height:6px;background:#191512;z-index:30;opacity:0}
+#masthead-sub{position:absolute;left:90px;right:90px;top:66px;height:2px;background:rgba(25,21,18,.35);z-index:30;opacity:0}
+#folio{position:absolute;right:90px;top:84px;font-size:26px;letter-spacing:.28em;color:rgba(25,21,18,.55);z-index:30;opacity:0}
+#press{position:absolute;right:84px;bottom:150px;width:150px;z-index:40;opacity:0;text-align:center}
+#press .av{width:150px;height:150px;border-radius:50%;border:5px solid #191512;background:radial-gradient(circle at 50% 30%,#fff,#e8e1d3 75%);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+#press .av .w{width:86%;height:52px;display:flex;align-items:flex-end;justify-content:center;gap:9px;padding-bottom:14px}
+#press .bar{width:9px;border-radius:4px;background:#d8492b}
+#press .nm{margin-top:10px;font-size:22px;font-weight:800}
+#press .rl{font-size:17px;color:rgba(25,21,18,.55)}
+#stage{position:absolute;left:90px;right:90px;top:130px;bottom:230px;z-index:20}
+/* SC-A */
+#kick{position:absolute;left:2px;top:6px;font-size:28px;letter-spacing:.42em;color:#d8492b;font-weight:800;opacity:0}
+#head{position:absolute;left:0;top:64px;font-size:118px;font-weight:800;line-height:1.16}
+#head .w{display:inline-block;opacity:0;transform:translateY(40px)}
+#und{position:absolute;left:6px;top:250px;width:0;height:12px;background:#d8492b}
+#byline{position:absolute;left:8px;top:308px;font-size:30px;color:rgba(25,21,18,.6);opacity:0}
+/* SC-B 是什么：定义拉引 + 来源盒 + 编辑式四步 */
+#defq{position:absolute;left:0;top:0;width:100%;opacity:0}
+#defq .t{font-size:28px;letter-spacing:.3em;color:#d8492b;font-weight:800;margin-bottom:16px}
+#defq .d{font-size:74px;font-weight:800;line-height:1.3}
+#defq .d em{font-style:normal;color:#d8492b;border-bottom:9px solid #d8492b;padding-bottom:4px}
+#harnessL{position:absolute;left:4px;top:290px;font-size:34px;color:rgba(25,21,18,.72);opacity:0}
+#harnessL b{color:#d8492b}
+.srcbox{position:absolute;top:380px;width:49%;background:#fffdf8;border:3px solid #191512;box-shadow:10px 10px 0 rgba(25,21,18,.14);border-radius:6px;padding:26px 34px;opacity:0}
+#src1{left:0}#src2{right:0}
+.srcbox .h{font-size:38px;font-weight:800}.srcbox .h span{color:#d8492b}
+.srcbox .s{font-size:26px;color:rgba(25,21,18,.6);margin-top:8px}
+#stepsE{position:absolute;left:0;right:0;top:560px;display:flex;justify-content:space-between;opacity:0}
+.stepE{width:24%;opacity:0}
+.stepE .c{width:78px;height:78px;border-radius:50%;background:#fffdf8;border:4px solid #191512;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800}
+.stepE.on .c{background:#d8492b;border-color:#d8492b;color:#fff}
+.stepE .l{font-size:25px;font-weight:700;margin-top:10px}
+#stepsE .ln{position:absolute;left:4%;right:4%;top:39px;height:3px;background:rgba(25,21,18,.2)}
+/* SC-C 理念 */
+#list-head{position:absolute;left:2px;top:0;font-size:52px;font-weight:800;opacity:0}
+.lit{position:absolute;left:0;width:100%;height:150px;display:flex;align-items:center;gap:40px;opacity:0;border-bottom:2px solid rgba(25,21,18,.18)}
+.lit .no{font-size:96px;font-weight:800;color:#d8492b;width:130px;flex:none}
+.lit .t{font-size:46px;font-weight:700}
+.lit .u{position:absolute;left:172px;bottom:26px;height:7px;width:0;background:#d8492b}
+/* SC-D 流水线（编辑式墨圈链） */
+#chain{position:absolute;left:0;right:0;top:30px;height:300px;opacity:0}
+#chain .ln{position:absolute;left:60px;right:60px;top:88px;height:3px;background:rgba(25,21,18,.2)}
+#chain .lnf{position:absolute;left:60px;top:88px;height:3px;width:0;background:#d8492b}
+#chain .cnodes{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between}
+.cnode{width:170px;text-align:center;opacity:.32}
+.cnode .c{width:120px;height:120px;margin:0 auto;border-radius:50%;background:#fffdf8;border:4px solid #191512;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.cnode .zh{font-size:22px;color:rgba(25,21,18,.6);margin-top:10px}
+.cnode.on .c{background:#d8492b;border-color:#d8492b;color:#fff;box-shadow:6px 6px 0 rgba(25,21,18,.16)}
+#panele{position:absolute;left:60px;right:60px;top:420px;background:#fffdf8;border:3px solid #191512;box-shadow:10px 10px 0 rgba(25,21,18,.14);border-radius:6px;padding:28px 40px;opacity:0;display:flex;align-items:center;gap:26px}
+#panele .ic{width:56px;height:56px;border-radius:50%;background:#d8492b;flex:none}
+#panele .t{font-size:36px;font-weight:700}
+#panele .t span{color:#d8492b}
+/* SC-E 数据 */
+#chartp{position:absolute;left:0;top:0;width:100%;background:#fffdf8;border:3px solid #191512;box-shadow:14px 14px 0 rgba(25,21,18,.16);border-radius:6px;padding:28px 40px 18px;opacity:0;z-index:22}
+#chartp .hd{display:flex;justify-content:space-between;align-items:flex-start}
+#chartp .ti{font-size:30px;font-weight:800}#chartp .ti b{color:#d8492b}
+#chartp .su{font-size:19px;color:rgba(25,21,18,.55);margin-top:5px}
+#bign{text-align:right;line-height:1}
+#bign .v{font-size:82px;font-weight:800;font-variant-numeric:tabular-nums}
+#bign .v i{font-style:normal;color:#d8492b;font-size:48px;vertical-align:14px;margin-right:6px}
+#bign .l{font-size:20px;color:rgba(25,21,18,.55);margin-top:6px}
+#cw{position:relative;margin-top:6px;width:100%;height:264px}
+#cs{position:absolute;inset:0;overflow:visible}
+.stamp{position:absolute;right:-24px;top:-74px;width:128px;height:128px;border-radius:50%;border:5px solid #d8492b;color:#d8492b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;transform:rotate(10deg);background:#fffdf8;opacity:0;z-index:30}
+.stamp .a{font-size:23px}.stamp .b{font-size:19px}
+.msl{position:absolute;background:#191512;color:#f6f2ea;font-size:19px;font-weight:800;padding:3px 12px;border-radius:4px;opacity:0;white-space:nowrap}
+#rip2{position:absolute;width:18px;height:18px;margin:-9px;border:3px solid #d8492b;border-radius:50%;opacity:0}
+#chiprow{display:flex;gap:14px;margin-top:12px}
+.mchip{border:2.5px solid #191512;border-radius:5px;background:#fffdf8;padding:8px 20px;font-size:25px;font-weight:700;opacity:0}
+#editor{position:absolute;left:0;top:512px;width:100%;background:#fffdf8;border:3px solid #191512;border-left:14px solid #d8492b;box-shadow:12px 12px 0 rgba(25,21,18,.16);border-radius:6px;padding:26px 40px;opacity:0;z-index:23}
+#editor .h{font-size:30px;font-weight:800;color:#d8492b;margin-bottom:12px}
+#editor .i{font-size:33px;font-weight:600;line-height:1.6}
+#editor .i::before{content:"— ";color:#d8492b;font-weight:800}
+/* SC-F 收束 */
+#pull{position:absolute;left:40px;right:40px;top:70px;opacity:0}
+#pull .qm{font-size:170px;font-weight:800;color:#d8492b;line-height:.6;font-family:Georgia,serif}
+#pull .tx{font-size:76px;font-weight:800;line-height:1.4;margin-top:26px}
+#pull .tx span{border-bottom:10px solid #d8492b;padding-bottom:4px}
+#pull .src{margin-top:40px;font-size:30px;color:rgba(25,21,18,.6)}
+#docsE{position:absolute;left:40px;top:520px;display:flex;gap:12px;opacity:0}
+.docE{border:3px solid #191512;background:#fffdf8;border-radius:5px;padding:12px 0;text-align:center;flex:1;opacity:0}
+.docE .n{font-size:27px;font-weight:800;color:#d8492b}
+.docE .t{font-size:18px;color:rgba(25,21,18,.55);margin-top:3px}
+#linkE{position:absolute;left:40px;top:620px;font-size:36px;font-weight:800;color:#f6f2ea;opacity:0;display:flex;align-items:center;gap:18px}
+#linkE .ar{width:110px;height:5px;background:#d8492b;transform-origin:left}
+#linkE .ah{width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:20px solid #d8492b;opacity:0}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:104px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#191512;color:#f6f2ea;border-radius:6px;padding:17px 44px;font-size:39px;font-weight:600;opacity:0}
+#fade{position:absolute;inset:0;background:#191512;opacity:0;pointer-events:none;z-index:80}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="s2-editorial-full" data-width="1920" data-height="1080" data-duration="84">
+  <div id="paper"></div><div id="sweep"></div>
+  <div id="masthead"></div><div id="masthead-sub"></div>
+  <div id="folio">ISSUE 001 · 特稿</div>
+  <div id="press"><div class="av"><div class="w"></div></div><div class="nm">阿聂</div><div class="rl">AI 工具链观察</div></div>
+
+  <div id="stage">
+    <!-- SC-A 钩子 0-6.5 -->
+    <div id="kick">DEEPSEEK · 开源特稿</div>
+    <div id="head"></div>
+    <div id="und"></div>
+    <div id="byline">文 / <b style="color:#d8492b">阿聂</b> · Towards a More Autonomous Agent System</div>
+
+    <!-- SC-B 是什么 6.5-25.2 -->
+    <div id="defq"><div class="t">它是什么</div><div class="d">针对单个 GitHub 仓库的<br/><em>主动式编程智能体</em></div></div>
+    <div id="harnessL">打包为 <b>DeepSeek Harness</b> 套件 · 监听仓库事件，也可接入飞书</div>
+    <div class="srcbox" id="src1"><div class="h"><span>GitHub</span> 仓库事件</div><div class="s">Issue / PR / CI / 通知</div></div>
+    <div class="srcbox" id="src2"><div class="h">飞书<span>（可选）</span></div><div class="s">话题消息接入</div></div>
+    <div id="stepsE"><div class="ln"></div>
+      <div class="stepE" id="e1"><div class="c">1</div><div class="l">有人授权</div></div>
+      <div class="stepE" id="e2"><div class="c">2</div><div class="l">开工单</div></div>
+      <div class="stepE" id="e3"><div class="c">3</div><div class="l">独立会话完成</div></div>
+      <div class="stepE" id="e4"><div class="c">4</div><div class="l">回复 · Pull Request</div></div>
+    </div>
+
+    <!-- SC-C 理念 25.2-41.1 -->
+    <div id="list-head">设计原则，只有一句：</div>
+    <div class="lit" id="l1" style="top:110px"><div class="no">1</div><div class="t">占用尽可能少的<b style="color:#d8492b">人类注意力</b>，产出尽可能多的价值</div><div class="u"></div></div>
+    <div class="lit" id="l2" style="top:290px"><div class="no">2</div><div class="t">只在被请求、或规则允许时行动；干活期间保持安静</div><div class="u"></div></div>
+    <div class="lit" id="l3" style="top:470px"><div class="no">3</div><div class="t">有人需要拍板、或结果可用时才说话</div><div class="u"></div></div>
+
+    <!-- SC-D 流水线 41.1-58.3 -->
+    <div id="chain"><div class="ln"></div><div class="lnf" id="chainf"></div><div class="cnodes">
+      <div class="cnode" id="cn1"><div class="c">Source</div><div class="zh">事件源</div></div>
+      <div class="cnode" id="cn2"><div class="c">Trigger</div><div class="zh">触发事件</div></div>
+      <div class="cnode" id="cn3"><div class="c">Eval</div><div class="zh">评估</div></div>
+      <div class="cnode" id="cn4"><div class="c">Mandate</div><div class="zh">授权</div></div>
+      <div class="cnode" id="cn5"><div class="c">Ticket</div><div class="zh">工单</div></div>
+      <div class="cnode" id="cn6"><div class="c">Executor</div><div class="zh">执行器</div></div>
+      <div class="cnode" id="cn7"><div class="c">Channel</div><div class="zh">回到源头</div></div>
+    </div></div>
+    <div id="panele"><div class="ic"></div><div class="t">Web 面板只显示一件事：<span>现在有什么需要人处理</span></div></div>
+
+    <!-- SC-E 数据+编者注 58.3-73.3 -->
+    <div id="chartp">
+      <div class="hd">
+        <div><div class="ti">GitHub <b>Star</b> 增长曲线</div>
+        <div class="su">真实锚点：开源首日 0 ★（10-31）→ 20,254 ★（11-07 查询）；中间趋势为示意</div></div>
+        <div id="bign"><div class="v"><i>★</i><span id="sn">0</span></div><div class="l">七天破两万</div></div>
+      </div>
+      <div id="cw"><svg id="cs" width="1656" height="264" viewBox="0 0 1656 264"></svg><div id="msl"></div><div id="rip2"></div></div>
+      <div id="chiprow">
+        <div class="mchip">开源日 2026-10-31</div><div class="mchip">Fork 2,352</div>
+        <div class="mchip">MIT License</div><div class="mchip">TypeScript</div>
+      </div>
+      <div class="stamp" id="stamp"><div class="a">记者</div><div class="b">在场</div></div>
+    </div>
+    <div id="editor">
+      <div class="h">编者注 · 官方原话：研究原型，仅作参考</div>
+      <div class="i">不是 DeepSeek 官方产品；大部分代码由智能体编写</div>
+      <div class="i">上生产前，需要自己审查和改造</div>
+    </div>
+
+    <!-- SC-F 收束 73.3-84（深墨场拉引言） -->
+    <div id="pull">
+      <div class="qm">“</div>
+      <div class="tx">少占用一点注意力，<br/><span>多产出一点价值</span></div>
+      <div class="src">—— dsh-superagent 设计哲学 · docs/000</div>
+    </div>
+    <div id="docsE"></div>
+    <div id="linkE"><span class="tx">延伸阅读 · GitHub 搜索 dsh-superagent</span><span class="ar"></span><span class="ah"></span></div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="field"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var INK="#191512",ACC="#d8492b";
+var h=document.getElementById("head");
+"dsh\u2011superagent".split("").forEach(function(c){var s=document.createElement("span");s.className="w";s.textContent=c;h.appendChild(s);});
+var w=document.getElementById("press").querySelector(".w"),bars=[];
+[22,34,44,30,24,38,46,28].forEach(function(x){var b=document.createElement("div");b.className="bar";b.style.height=x+"px";w.appendChild(b);bars.push(b);});
+/* 图表 */
+var CH={L:70,R:26,T:12,B:32,W:1656,H:264,DAYS:7,MAXV:22000};
+CH.pw=CH.W-CH.L-CH.R;CH.ph=CH.H-CH.T-CH.B;
+function X(i){return CH.L+i*CH.pw/7;}function Y(v){return CH.T+CH.ph-(v/CH.MAXV)*CH.ph;}
+var svg=document.getElementById("cs"),NS="http://www.w3.org/2000/svg";
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+[0,5000,10000,15000,20000].forEach(function(v){var y=Y(v);
+ el("line",{x1:CH.L,y1:y,x2:CH.W-CH.R,y2:y,stroke:"rgba(25,21,18,.14)","stroke-width":1.5,"stroke-dasharray":"2 8"});
+ var t=el("text",{x:CH.L-12,y:y+5,"text-anchor":"end",fill:"rgba(25,21,18,.5)","font-size":17});t.textContent=v?v/1000+"k":"0";});
+["10-31","11-02","11-04","11-06","11-07"].forEach(function(d,k){var i=[0,2,4,6,7][k];var t=el("text",{x:X(i),y:CH.H-6,"text-anchor":"middle",fill:"rgba(25,21,18,.5)","font-size":17});t.textContent=d;});
+var pts=[];for(var i=0;i<=7;i++)pts.push([X(i),Y(Math.round(20254*Math.pow(i/7,2.8)))]);
+var d="M"+pts[0][0]+" "+pts[0][1];for(var j=1;j<pts.length;j++){var dx=(pts[j][0]-pts[j-1][0])/2;d+=" C"+(pts[j-1][0]+dx)+" "+pts[j-1][1]+" "+(pts[j][0]-dx)+" "+pts[j][1]+" "+pts[j][0]+" "+pts[j][1];}
+var line=el("path",{d:d,fill:"none",stroke:INK,"stroke-width":4,"stroke-linecap":"round",pathLength:1,"stroke-dasharray":1,"stroke-dashoffset":1});
+var end=pts[7];
+var defs=el("defs",{});var pat=el("pattern",{id:"hp",width:"12",height:"12",patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+el("rect",{width:"5",height:"12",fill:"rgba(216,73,43,.28)"},pat);
+var area=el("path",{d:d+" L"+end[0]+" "+Y(0)+" L"+pts[0][0]+" "+Y(0)+" Z",fill:"url(#hp)",opacity:0});
+el("line",{x1:end[0],y1:end[1],x2:end[0],y2:Y(0),stroke:"rgba(25,21,18,.5)","stroke-width":2,"stroke-dasharray":"4 6",opacity:0,id:"drop"});
+el("circle",{cx:end[0],cy:end[1],r:9,fill:ACC,stroke:INK,"stroke-width":3,opacity:0,id:"enddot"});
+var msW=document.getElementById("msl");
+var MS=[["\u22481\u4e07",10000],["\u22482\u4e07",20000]].map(function(m){
+ var fr=Math.pow(m[1]/20254,1/2.8),x=CH.L+fr*CH.pw,y=Y(m[1]);
+ var lab=document.createElement("div");lab.className="msl";lab.textContent=m[0];
+ lab.style.left=(x-40)+"px";lab.style.top=(y-54)+"px";msW.appendChild(lab);
+ var dot=el("circle",{cx:x,cy:y,r:7,fill:"#fffdf8",stroke:INK,"stroke-width":3,opacity:0});
+ return{fr:fr,lab:lab,dot:dot};
+});
+var rip=document.getElementById("rip2");rip.style.left=end[0]+"px";rip.style.top=end[1]+"px";
+/* docs 000-008 */
+var DOCS=[["000","理念"],["001","领域"],["002","授权"],["003","执行"],["004","提示词"],["005","面板"],["006","部署"],["007","架构"],["008","食谱"]];
+var dE=document.getElementById("docsE");
+DOCS.forEach(function(d2){var div=document.createElement("div");div.className="docE";div.innerHTML='<div class="n">'+d2[0]+'</div><div class="t">'+d2[1]+'</div>';dE.appendChild(div);});
+/* 字幕（25 条，段边界提前 0.15s） */
+var CAPS=[[0.39,4.84,"DeepSeek 开源了一个新东西：dsh-superagent，"],[5.09,6.35,"一个超级智能体原型。"],
+[6.75,8.27,"它是什么？"],[8.52,12.27,"一个针对单个 GitHub 仓库的主动式编程智能体，"],[12.52,15.2,"打包成 DeepSeek Harness 的套件。"],[15.45,18,"它监听仓库事件，也能接入飞书。"],[18.25,22.74,"有人授权它干活，它就开一张工单，在自己的会话和目录里独立完成，"],[22.99,24.61,"再把结果发回原来的对话——比如直接给你一个 Pull Request。"],
+[25.44,30.34,"它的设计原则只有一句话：占用尽可能少的人类注意力，"],[30.59,32.69,"产出尽可能多的价值。"],[32.94,36.95,"所以它只在被明确请求、或者团队规则允许时才行动；"],[37.2,38.4,"干活期间保持安静；"],[38.65,40.03,"只在有人需要拍板、或者结果可用时才说话。"],
+[41.25,43.39,"内部怎么运转？"],[43.64,46.06,"事件从 Source 进来，变成 Trigger；"],[46.31,49.3,"Eval 评估后签发授权 Mandate，"],[49.55,52.99,"生成工单 Ticket，交给执行器在独立目录开工，"],[53.24,56.67,"产物再通过 Channel 回到源头。"],[56.92,58.53,"一个 Web 面板只显示一件事：现在有什么需要人处理。"],
+[58.93,62.83,"热度方面，仓库 10 月 31 号开源，"],[63.08,65.79,"七天破了两万星，MIT 协议。"],[66.04,70.18,"但要注意：官方明确说这是研究原型，不是官方产品，"],[70.43,72.26,"大部分代码由智能体编写，上生产前需要自己审查改造。"],
+[73.5,79.03,"九篇编号文档，从理念一直写到部署，按顺序读就行。"],[79.28,80.74,"项目地址在 GitHub，搜 dsh-superagent 就能找到。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d3=document.createElement("div");d3.className="cap";d3.textContent=c[2];cz.appendChild(d3);return d3;});
+
+var tl=gsap.timeline({paused:true});
+var DUR=84;
+tl.fromTo("#sweep",{left:-600},{left:2100,duration:9,ease:"none",repeat:8,repeatDelay:0.6},0.2);
+tl.fromTo("#masthead",{scaleX:0,opacity:1,transformOrigin:"left"},{scaleX:1,duration:0.6,ease:"power3.out"},0.3);
+tl.fromTo("#masthead-sub",{scaleX:0,opacity:1,transformOrigin:"left"},{scaleX:1,duration:0.5},0.5);
+tl.fromTo("#folio",{opacity:0,y:-12},{opacity:1,y:0,duration:0.5},0.7);
+tl.fromTo("#press",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"back.out(1.4)"},0.5);
+bars.forEach(function(b,i){tl.fromTo(b,{scaleY:0.4},{scaleY:1,duration:0.6,repeat:135,yoyo:true,ease:"sine.inOut"},0.7+(i%3)*0.2);});
+/* SC-A */
+tl.fromTo("#kick",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4},0.5);
+document.querySelectorAll("#head .w").forEach(function(s,i){tl.to(s,{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.75+i*0.045);});
+tl.fromTo("#und",{width:0},{width:640,duration:0.5,ease:"power2.inOut"},1.8);
+tl.fromTo("#byline",{opacity:0,y:14},{opacity:1,y:0,duration:0.45},2.4);
+tl.to("#press",{scale:1.06,duration:0.4,yoyo:true,repeat:1,ease:"sine.inOut"},3.2);
+/* A→B 色场擦切 */
+tl.to("#field",{opacity:1,duration:0.28,ease:"power2.in"},6.15);
+tl.set(["#kick","#head","#und","#byline"],{opacity:0},6.42);
+tl.set("#field",{opacity:0},6.6);
+/* SC-B */
+tl.fromTo("#defq",{opacity:0,y:36},{opacity:1,y:0,duration:0.5,ease:"power3.out"},6.7);
+tl.fromTo("#harnessL",{opacity:0,y:14},{opacity:0.85,y:0,duration:0.45},12.6);
+tl.fromTo("#src1",{opacity:0,y:34},{opacity:1,y:0,duration:0.45,ease:"power3.out"},15.5);
+tl.fromTo("#src2",{opacity:0,y:34},{opacity:1,y:0,duration:0.45,ease:"power3.out"},15.85);
+tl.fromTo("#stepsE",{opacity:0},{opacity:1,duration:0.3},18.2);
+[["#e1",18.5],["#e2",19.5],["#e3",20.7],["#e4",22.2]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:24,scale:1.3},{opacity:1,y:0,scale:1,duration:0.35,ease:"back.out(1.8)"},p[1]);
+ tl.to(p[0],{className:"+=on",duration:0.1},p[1]+0.15);
+});
+tl.to("#press",{scale:1.05,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},19.0);
+/* B→C */
+tl.to("#field",{opacity:1,duration:0.28,ease:"power2.in"},24.95);
+tl.set(["#defq","#harnessL","#src1","#src2","#stepsE"],{opacity:0},25.22);
+tl.set("#field",{opacity:0},25.4);
+/* SC-C */
+tl.fromTo("#list-head",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"power3.out"},25.44);
+[["#l1",25.86],["#l2",32.94],["#l3",38.65]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:34},{opacity:1,y:0,duration:0.45,ease:"power3.out"},p[1]);
+ tl.fromTo(p[0]+" .u",{width:0},{width:900,duration:0.5,ease:"power2.inOut"},p[1]+0.18);
+});
+tl.to("#press",{scale:1.06,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},30.59);
+/* C→D */
+tl.to("#field",{opacity:1,duration:0.28,ease:"power2.in"},40.55);
+tl.set(["#list-head","#l1","#l2","#l3"],{opacity:0},40.82);
+tl.set("#field",{opacity:0},41.0);
+/* SC-D 流水线：墨圈讲到谁点亮谁（词级锚点） */
+tl.fromTo("#chain",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"power3.out"},41.35);
+var CN=["#cn1","#cn2","#cn3","#cn4","#cn5","#cn6","#cn7"];
+var AT=[43.64,44.9,46.31,47.6,49.55,51.3,53.24];
+CN.forEach(function(id){tl.set(id,{opacity:0.32},41.6);});
+AT.forEach(function(at,k){
+ tl.to(CN[k],{opacity:1,duration:0.25,onStart:function(){document.getElementById(CN[k].slice(1)).classList.add("on");}},at);
+});
+tl.fromTo("#chainf",{width:0},{width:"92%",duration:9.6,ease:"none"},43.64);
+tl.fromTo("#panele",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out"},56.9);
+tl.to("#press",{scale:1.05,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},44.0);
+/* D→E */
+tl.to("#field",{opacity:1,duration:0.28,ease:"power2.in"},57.95);
+tl.set(["#chain","#panele"],{opacity:0},58.22);
+tl.set("#field",{opacity:0},58.4);
+/* SC-E 数据：记者章收进面板变印章 */
+tl.to("#press",{opacity:0,scale:0.5,duration:0.3,ease:"power2.in"},58.45);
+tl.fromTo("#chartp",{opacity:0,y:40},{opacity:1,y:0,duration:0.5,ease:"power3.out"},58.6);
+tl.fromTo("#stamp",{opacity:0,scale:1.8,rotation:30},{opacity:1,scale:1,rotation:10,duration:0.4,ease:"power4.in"},58.95);
+var sn=document.getElementById("sn");var cnt={v:0};
+tl.to(cnt,{v:20254,duration:2.7,ease:"power2.out",snap:{v:1},onUpdate:function(){sn.textContent=cnt.v.toLocaleString("en-US");}},59.3);
+tl.to(line,{strokeDashoffset:0,duration:2.7,ease:"power2.out"},59.3);
+tl.to(area,{opacity:1,duration:0.5},61.55);
+tl.to("#drop",{opacity:1,duration:0.3},61.8);
+tl.to("#enddot",{opacity:1,duration:0.2},61.85);
+MS.forEach(function(m){var at=59.3+2.7*m.frac;
+ tl.to(m.lab,{opacity:1,duration:0.25},at);tl.to(m.dot,{opacity:1,duration:0.2},at);});
+tl.fromTo("#rip2",{opacity:0.8,scale:0.4},{opacity:0,scale:3.2,duration:0.8,ease:"power2.out"},62.0);
+tl.to("#chiprow .mchip",{opacity:1,duration:0.28,stagger:0.26},62.9);
+/* 编者注：独立成块，在图表下方，无重叠（图表区总高约 500） */
+tl.fromTo("#editor",{opacity:0,y:36},{opacity:1,y:0,duration:0.5,ease:"power3.out"},66.1);
+/* E→F 色场擦切转深墨 */
+tl.to("#field",{opacity:1,duration:0.3,ease:"power2.in"},72.85);
+tl.set("#field",{backgroundColor:INK},73.1);
+tl.set(["#chartp","#editor"],{opacity:0},73.15);
+/* 深墨场降为最底层背景；记者章浅色回归 */
+tl.set("#field",{zIndex:1,opacity:1},73.2);
+tl.set("#press",{opacity:1,scale:1},73.25);
+tl.set(["#press .nm","#press .rl"],{color:"#f6f2ea"},73.26);
+tl.set(["#pull .tx","#pull .src"],{color:"#f6f2ea"},73.3);
+/* SC-F 拉引言 + 文档序列 */
+tl.fromTo("#pull",{opacity:0},{opacity:1,duration:0.2},73.3);
+tl.fromTo("#pull .qm",{opacity:0,scale:0.5,transformOrigin:"left top"},{opacity:1,scale:1,duration:0.45,ease:"back.out(1.5)"},73.35);
+tl.fromTo("#pull .tx",{opacity:0,y:30},{opacity:1,y:0,duration:0.55,ease:"power3.out"},73.55);
+tl.fromTo("#pull .src",{opacity:0},{opacity:0.75,duration:0.4},74.4);
+tl.fromTo("#docsE",{opacity:0},{opacity:1,duration:0.2},76.9);
+tl.to("#docsE .docE",{opacity:1,duration:0.22,stagger:0.1},77.0);
+tl.fromTo("#linkE",{opacity:0,y:26},{opacity:1,y:0,duration:0.45,ease:"power3.out"},79.2);
+tl.fromTo("#linkE .ar",{scaleX:0},{scaleX:1,duration:0.4,ease:"power2.inOut"},79.5);
+tl.fromTo("#linkE .ah",{opacity:0,x:-10},{opacity:1,x:0,duration:0.2},79.9);
+tl.fromTo("#press",{scale:1},{scale:1.07,duration:0.5,yoyo:true,repeat:1,ease:"sine.inOut"},79.3);
+tl.to("#fade",{opacity:1,duration:0.8,ease:"power2.in"},82.8);
+/* 字幕（深墨场期间浅底深字） */
+tl.set(ce,{backgroundColor:"rgba(246,242,234,0.92)",color:INK},73.3);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["s2-editorial-full"]=tl;
+})();
+</script>
+</body>
+</html>

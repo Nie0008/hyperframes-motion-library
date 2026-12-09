@@ -1,0 +1,337 @@
+<!doctype html>
+<!-- S3 · 鲜活贴纸 · 完整示例 84s（与 S1/S2 完整版同一内容/配音/字幕）
+     六幕贴纸语言：厚墨边+硬投影+交替旋转；转场=拍上/甩出；
+     人物框：右上贴纸相框，数据幕甩出后不再回归（贴纸签名）；
+     数据幕曲线两端真实锚点+示意标注；编者注为琥珀警示贴纸独立成块。确定性时间线。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<title>S3 · Vivid Sticker · Full 84s</title>
+<script src="gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#fff1cf;color:#17130c;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#stripes{position:absolute;inset:0;z-index:1;opacity:.5;background:repeating-linear-gradient(-24deg,transparent 0 46px,rgba(255,61,129,.05) 46px 92px)}
+#deco{position:absolute;inset:0;z-index:2;pointer-events:none}
+.fl{position:absolute;opacity:0}
+/* 人物：右上贴纸相框 */
+#spk{position:absolute;right:110px;top:100px;width:300px;z-index:40;opacity:0;transform:rotate(2.2deg)}
+#spk .frame{width:300px;height:300px;border-radius:26px;border:7px solid #17130c;background:radial-gradient(circle at 50% 30%,#ffd9e8,#ffe9b6 78%);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:12px 12px 0 rgba(23,19,12,.9);position:relative}
+#spk .tape{position:absolute;left:50%;top:-16px;width:120px;height:34px;margin-left:-60px;background:rgba(158,240,26,.85);transform:rotate(-4deg);border:3px solid #17130c;border-radius:4px;z-index:2}
+#spk .w{width:100%;height:90px;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding-bottom:22px}
+#spk .bar{width:11px;border-radius:5px;background:#ff3d81}
+#spk .nm{margin-top:16px;display:inline-block;background:#17130c;color:#fff1cf;font-size:24px;font-weight:800;padding:8px 22px;border-radius:12px;transform:rotate(-1.6deg)}
+#stage{position:absolute;left:110px;right:520px;top:120px;bottom:230px;z-index:20}
+#stage.full{right:110px}
+/* SC-A */
+#kick{display:inline-block;position:absolute;left:6px;top:8px;background:#17130c;color:#9ef01a;font-size:27px;font-weight:800;padding:9px 26px;border-radius:14px;transform:rotate(-1.6deg);opacity:0}
+#head{position:absolute;left:2px;top:96px;font-size:118px;font-weight:800;line-height:1.12;color:#17130c;text-shadow:7px 7px 0 #ff3d81}
+#head .w{display:inline-block;opacity:0;transform:translateY(50px) scale(.7)}
+#badges{position:absolute;left:8px;top:462px;display:flex;gap:26px;opacity:0}
+.bd{font-size:29px;font-weight:800;background:#fff;border:5px solid #17130c;border-radius:16px;padding:11px 26px;box-shadow:8px 8px 0 rgba(23,19,12,.9)}
+.bd.y{background:#9ef01a;transform:rotate(-2deg)}
+.bd.m{background:#ff3d81;color:#fff;transform:rotate(1.6deg)}
+/* 通用贴纸卡 */
+.scard{position:absolute;border:6px solid #17130c;border-radius:24px;background:#fff;box-shadow:12px 12px 0 rgba(23,19,12,.9);padding:30px 36px;opacity:0}
+.scard .no{display:inline-block;background:#ff3d81;color:#fff;font-size:28px;font-weight:800;border-radius:12px;padding:5px 20px;border:4px solid #17130c;transform:rotate(-3deg)}
+.scard .t{font-size:42px;font-weight:800;margin-top:14px;line-height:1.32}
+.scard .ck{position:absolute;right:-22px;top:-24px;width:60px;height:60px;border-radius:50%;background:#9ef01a;border:5px solid #17130c;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;opacity:0}
+/* SC-B 是什么 */
+#defc{left:0;top:0;width:100%;transform:rotate(-.8deg)}
+#defc .t{font-size:40px;font-weight:800;line-height:1.4}
+#defc .t em{font-style:normal;background:#9ef01a;border:4px solid #17130c;border-radius:10px;padding:2px 14px;display:inline-block;transform:rotate(-1deg)}
+#harn{position:absolute;left:0;top:318px;display:inline-block;background:#17130c;color:#fff1cf;font-size:30px;font-weight:700;border-radius:14px;padding:12px 30px;transform:rotate(1deg);opacity:0}
+#harn b{color:#9ef01a}
+#src1{left:0;top:398px;width:44%;transform:rotate(-1.2deg)}
+#src2{right:0;top:398px;width:44%;transform:rotate(1deg)}
+#src1 .h,#src2 .h{font-size:36px;font-weight:800}.src .sp{color:#ff3d81}
+#src1 .s,#src2 .s{font-size:25px;color:rgba(23,19,12,.6);margin-top:6px}
+#chips4{position:absolute;left:0;right:0;top:614px;display:flex;gap:22px;opacity:0}
+.ch4{flex:1;text-align:center;border:5px solid #17130c;border-radius:18px;background:#fff;box-shadow:8px 8px 0 rgba(23,19,12,.9);padding:14px 0 12px;opacity:0}
+.ch4 .c{width:64px;height:64px;margin:0 auto;border-radius:50%;background:#ff3d81;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;border:4px solid #17130c}
+.ch4 .l{font-size:22px;font-weight:800;margin-top:8px}
+/* SC-C 理念 */
+#pr-b{position:absolute;left:8px;top:6px;font-size:52px;font-weight:800;opacity:0;text-shadow:5px 5px 0 rgba(255,61,129,.5)}
+#s1{left:0;top:110px;transform:rotate(-1.6deg)}
+#s2{left:640px;top:110px;transform:rotate(1.4deg)}
+#s3{left:320px;top:430px;transform:rotate(-1deg)}
+/* SC-D 流水线（贴纸链） */
+#chain{position:absolute;left:0;right:0;top:40px;opacity:0}
+#chain .ln{position:absolute;left:70px;right:70px;top:64px;height:3px;background:rgba(23,19,12,.2)}
+#chain .lnf{position:absolute;left:70px;top:64px;height:3px;width:0;background:#ff3d81}
+#chain .cnodes{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between}
+.cnode{width:170px;text-align:center;opacity:.32}
+.cnode .c{width:120px;height:120px;margin:0 auto;border-radius:50%;background:#fffdf8;border:4px solid #191512;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.cnode .zh{font-size:22px;color:rgba(23,19,12,.6);margin-top:10px}
+.cnode.on .c{background:#ff3d81;border-color:#ff3d81;color:#fff;box-shadow:6px 6px 0 rgba(25,21,18,.16)}
+#panelS{position:absolute;left:40px;right:40px;top:430px;border:6px solid #17130c;border-radius:24px;background:#fff;box-shadow:12px 12px 0 rgba(23,19,12,.9);padding:26px 40px;opacity:0;transform:rotate(.6deg);display:flex;align-items:center;gap:24px}
+#panelS .ic{width:54px;height:54px;border-radius:16px;background:#ff3d81;border:4px solid #17130c;flex:none}
+#panelS .t{font-size:36px;font-weight:800}
+#panelS .t span{background:#9ef01a;border-radius:8px;padding:2px 12px;border:3px solid #17130c}
+/* SC-E 数据 */
+#chart3{position:absolute;left:0;top:0;width:100%;background:#fff;border:7px solid #17130c;border-radius:30px;box-shadow:16px 16px 0 rgba(23,19,12,.9);padding:28px 42px 18px;opacity:0;transform:rotate(-.8deg)}
+#chart3 .hd{display:flex;justify-content:space-between;align-items:flex-start}
+#chart3 .ti{font-size:31px;font-weight:800}
+#chart3 .su{font-size:20px;color:rgba(23,19,12,.55);margin-top:6px}
+#big3{background:#9ef01a;border:5px solid #17130c;border-radius:18px;padding:10px 26px;transform:rotate(1.8deg);text-align:center}
+#big3 .v{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums}
+#big3 .l{font-size:20px;font-weight:800}
+#w3{position:relative;margin-top:8px;width:100%;height:260px}
+#c3{position:absolute;inset:0;overflow:visible}
+.msk{position:absolute;background:#17130c;color:#fff1cf;font-size:20px;font-weight:800;border-radius:12px;padding:4px 16px;opacity:0;transform:rotate(-2deg);white-space:nowrap}
+#rip3{position:absolute;width:18px;height:18px;margin:-9px;border:4px solid #ff3d81;border-radius:50%;opacity:0}
+#pts3{position:absolute;width:0;height:0}
+.pt3{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#ff3d81;border:2.5px solid #17130c;opacity:0}
+#chip3{display:flex;gap:14px;margin-top:12px}
+.m3{border:4px solid #17130c;border-radius:14px;background:#fff;box-shadow:6px 6px 0 rgba(23,19,12,.85);padding:8px 20px;font-size:24px;font-weight:800;opacity:0}
+.m3:nth-child(2n){transform:rotate(1.2deg)}.m3:nth-child(2n+1){transform:rotate(-1deg)}
+#warnS{position:absolute;left:0;top:512px;border:6px solid #17130c;border-radius:24px;background:#ffd166;box-shadow:12px 12px 0 rgba(23,19,12,.9);padding:24px 40px;opacity:0;transform:rotate(-.6deg)}
+#warnS .h{display:inline-block;background:#17130c;color:#ffd166;font-size:27px;font-weight:800;border-radius:10px;padding:6px 20px;transform:rotate(-1deg);margin-bottom:12px}
+#warnS .i{font-size:32px;font-weight:700;line-height:1.6}
+#warnS .i::before{content:"— ";font-weight:800}
+/* SC-F 贴纸堆 */
+#pile{position:absolute;left:40px;right:40px;top:120px;height:420px;opacity:0}
+.pk{position:absolute;border:6px solid #17130c;border-radius:28px;background:#fff;box-shadow:14px 14px 0 rgba(23,19,12,.9)}
+#pk1{left:60px;top:50px;width:80%;height:320px;transform:rotate(-1.6deg);background:#ffd9e8}
+#pk2{left:18%;top:110px;width:82%;height:300px;transform:rotate(1.2deg);display:flex;align-items:center;justify-content:center;padding:0 70px}
+#pk2 .t{font-size:56px;font-weight:800;line-height:1.4;white-space:nowrap}
+#pk2 .t span{color:#ff3d81}
+#ck-big{position:absolute;right:-30px;top:-40px;width:110px;height:110px;border-radius:50%;background:#9ef01a;border:6px solid #17130c;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;transform:rotate(8deg);opacity:0}
+#docsS{position:absolute;left:0;right:0;top:560px;display:flex;gap:12px;opacity:0}
+.dS{flex:1;text-align:center;border:4px solid #17130c;border-radius:14px;background:#fff;box-shadow:6px 6px 0 rgba(23,19,12,.8);padding:10px 0 8px;opacity:0}
+.dS .n{font-size:25px;font-weight:800;color:#ff3d81}
+.dS .t{font-size:17px;color:rgba(23,19,12,.6)}
+#cta3{position:absolute;left:0;right:0;top:648px;display:flex;justify-content:center;z-index:22}
+#cta3 .b{font-size:44px;font-weight:800;background:#ff3d81;color:#fff;border:6px solid #17130c;border-radius:22px;padding:24px 78px;box-shadow:12px 12px 0 rgba(23,19,12,.9);transform:rotate(-1.2deg);opacity:0}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:104px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:5px solid #17130c;border-radius:16px;padding:15px 42px;font-size:38px;font-weight:800;opacity:0;box-shadow:8px 8px 0 rgba(23,19,12,.85)}
+#fade{position:absolute;inset:0;background:#17130c;opacity:0;pointer-events:none;z-index:80}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="s3-sticker-full" data-width="1920" data-height="1080" data-duration="84">
+  <div id="stripes"></div><div id="deco"></div>
+  <div id="spk">
+    <div class="frame"><div class="tape"></div><div class="w"></div></div>
+    <div class="nm">阿聂 · AI 工具链观察</div>
+  </div>
+
+  <div id="stage">
+    <!-- SC-A -->
+    <div id="kick">DEEPSEEK 开源 · 新东西！</div>
+    <div id="head"></div>
+    <div id="badges"><div class="bd y">MIT License</div><div class="bd m">TypeScript · research prototype</div></div>
+
+    <!-- SC-B 是什么 6.5-25.2 -->
+    <div class="scard" id="defc"><span class="no">它是什么</span><div class="t">针对单个 GitHub 仓库的<br/><em>主动式编程智能体</em></div></div>
+    <div id="harn">打包为 <b>DeepSeek Harness</b> 套件 · 监听仓库事件，也可接入飞书</div>
+    <div class="scard src" id="src1"><span class="no sp" style="background:#9ef01a;color:#17130c">GitHub</span><div class="t" style="font-size:34px">仓库事件：Issue / PR / CI / 通知</div></div>
+    <div class="scard src" id="src2"><span class="no">飞书（可选）</span><div class="t" style="font-size:34px">话题消息接入</div></div>
+    <div id="chips4">
+      <div class="ch4" id="k1"><div class="c">1</div><div class="l">有人授权</div></div>
+      <div class="ch4" id="k2"><div class="c">2</div><div class="l">开工单</div></div>
+      <div class="ch4" id="k3"><div class="c">3</div><div class="l">独立会话完成</div></div>
+      <div class="ch4" id="k4"><div class="c">4</div><div class="l">回复 · Pull Request</div></div>
+    </div>
+
+    <!-- SC-C 理念 25.2-41.1 -->
+    <div id="pr-b">设计原则，拍在桌上：</div>
+    <div class="scard" id="s1"><span class="no">1</span><div class="t">占用尽可能少的<br/>人类注意力</div><div class="ck">✓</div></div>
+    <div class="scard" id="s2"><span class="no">2</span><div class="t">只在被请求或规则允许时行动，干活时安静</div><div class="ck">✓</div></div>
+    <div class="scard" id="s3"><span class="no">3</span><div class="t">有人要拍板、或结果可用时才说话</div><div class="ck">✓</div></div>
+
+    <!-- SC-D 流水线 41.1-58.3 -->
+    <div id="chain"><div class="ln"></div><div class="lnf" id="chainf"></div><div class="cnodes">
+      <div class="cnode" id="cn1"><div class="c">Source</div><div class="zh">事件源</div></div>
+      <div class="cnode" id="cn2"><div class="c">Trigger</div><div class="zh">触发事件</div></div>
+      <div class="cnode" id="cn3"><div class="c">Eval</div><div class="zh">评估</div></div>
+      <div class="cnode" id="cn4"><div class="c">Mandate</div><div class="zh">授权</div></div>
+      <div class="cnode" id="cn5"><div class="c">Ticket</div><div class="zh">工单</div></div>
+      <div class="cnode" id="cn6"><div class="c">Executor</div><div class="zh">执行器</div></div>
+      <div class="cnode" id="cn7"><div class="c">Channel</div><div class="zh">回到源头</div></div>
+    </div></div>
+    <div id="panelS"><div class="ic"></div><div class="t">Web 面板只显示一件事：<span>现在有什么需要人处理</span></div></div>
+
+    <!-- SC-E 数据+警示 58.3-73.3 -->
+    <div id="chart3">
+      <div class="hd">
+        <div><div class="ti">GitHub ★ 增长曲线</div>
+        <div class="su">真实锚点：开源首日 0 ★（10-31）→ 20,254 ★（11-07 查询）；中间趋势为示意</div></div>
+        <div id="big3"><div class="v">★ <span id="sn3">0</span></div><div class="l">七天破两万！</div></div>
+      </div>
+      <div id="w3"><svg id="sv3" width="1180" height="260" viewBox="0 0 1180 260"></svg><div id="msk"></div><div id="rip3"></div><div id="pts3"></div></div>
+      <div id="chip3">
+        <div class="m3">开源日 2026-10-31</div><div class="m3">Fork 2,352</div>
+        <div class="m3">MIT License</div><div class="m3">TypeScript</div>
+      </div>
+    </div>
+    <div id="warnS">
+      <div class="h">官方原话：研究原型，仅作参考</div>
+      <div class="i">不是 DeepSeek 官方产品；大部分代码由智能体编写</div>
+      <div class="i">上生产前，需要自己审查和改造</div>
+    </div>
+
+    <!-- SC-F 收束 73.3-84 -->
+    <div id="pile">
+      <div class="pk" id="pk1"></div>
+      <div class="pk" id="pk2"><div class="t">少占用一点注意力，<span>多产出一点价值</span></div><div id="ck-big">✓</div></div>
+    </div>
+    <div id="docsS"></div>
+    <div id="cta3"><div class="b">GitHub 搜 · dsh-superagent</div></div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var seed=7;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+var deco=document.getElementById("deco"),fls=[];
+for(var i=0;i<16;i++){var d=document.createElement("div");d.className="fl";
+ d.style.left=(rnd()*1800)+"px";d.style.top=(rnd()*1000)+"px";
+ var s2=10+rnd()*22;d.style.width=s2+"px";d.style.height=s2+"px";
+ d.style.borderRadius=rnd()>.5?"50%":"6px";d.style.border="3px solid "+(rnd()>.5?"#ff3d81":"#17130c");
+ d.style.background=rnd()>.6?"#9ef01a":"transparent";deco.appendChild(d);fls.push(d);}
+var h=document.getElementById("head");
+"DeepSeek 开源\n超级智能体原型".split("\n").forEach(function(line){
+ line.split(" ").forEach(function(word){
+  var s=document.createElement("span");s.className="w";s.style.display="inline-block";
+  s.textContent=word;s.style.marginRight="26px";h.appendChild(s);
+ });h.appendChild(document.createElement("br"));
+});
+var w=document.getElementById("spk").querySelector(".w"),bars=[];
+[26,42,56,38,30,46,58,34].forEach(function(x){var b=document.createElement("div");b.className="bar";b.style.height=x+"px";w.appendChild(b);bars.push(b);});
+/* 图表 */
+var CH={L:64,R:22,T:12,B:32,W:1180,H:260,DAYS:7,MAXV:22000};
+CH.pw=CH.W-CH.L-CH.R;CH.ph=CH.H-CH.T-CH.B;
+function X(i){return CH.L+i*CH.pw/7;}function Y(v){return CH.T+CH.ph-(v/CH.MAXV)*CH.ph;}
+var svg=document.getElementById("sv3"),NS="http://www.w3.org/2000/svg";
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+[0,5000,10000,15000,20000].forEach(function(v){var y=Y(v);
+ el("line",{x1:CH.L,y1:y,x2:CH.W-CH.R,y2:y,stroke:"rgba(23,19,12,.22)","stroke-width":2.5});
+ var t=el("text",{x:CH.L-10,y:y+6,"text-anchor":"end",fill:"rgba(23,19,12,.6)","font-size":18,"font-weight":"800"});t.textContent=v?v/1000+"k":"0";});
+["10-31","11-02","11-04","11-06","11-07"].forEach(function(d,k){var i=[0,2,4,6,7][k];var t=el("text",{x:X(i),y:CH.H-6,"text-anchor":"middle",fill:"rgba(23,19,12,.6)","font-size":18,"font-weight":"800"});t.textContent=d;});
+var pts=[];for(var i2=0;i2<=7;i2++)pts.push([X(i2),Y(Math.round(20254*Math.pow(i2/7,2.8)))]);
+var d="M"+pts[0][0]+" "+pts[0][1];for(var j=1;j<pts.length;j++){var dx=(pts[j][0]-pts[j-1][0])/2;d+=" C"+(pts[j-1][0]+dx)+" "+pts[j-1][1]+" "+(pts[j][0]-dx)+" "+pts[j][1]+" "+pts[j][0]+" "+pts[j][1];}
+var defs=el("defs",{});var g=el("linearGradient",{id:"g3",x1:0,y1:0,x2:0,y2:1},defs);
+el("stop",{offset:"0","stop-color":"#ff3d81","stop-opacity":.55},g);el("stop",{offset:"1","stop-color":"#ff3d81","stop-opacity":.06},g);
+var clip=el("clipPath",{id:"cw3"},defs);var clipR=el("rect",{x:0,y:0,width:0,height:CH.H},clip);
+var draw=el("g",{"clip-path":"url(#cw3)"});
+var line=el("path",{d:d,fill:"none",stroke:"#17130c","stroke-width":6,"stroke-linecap":"round"},draw);
+var end=pts[7];
+var area=el("path",{d:d+" L"+end[0]+" "+Y(0)+" L"+pts[0][0]+" "+Y(0)+" Z",fill:"url(#g3)",opacity:1},draw);
+var msW=document.getElementById("msk");
+var MS=[["\u22481\u4e07",10000],["\u22482\u4e07",20000]].map(function(m){
+ var fr=Math.pow(m[1]/20254,1/2.8),x=CH.L+fr*CH.pw,y=Y(m[1]);
+ var lab=document.createElement("div");lab.className="msk";lab.textContent=m[0];
+ lab.style.left=(x-44)+"px";lab.style.top=(y-58)+"px";msW.appendChild(lab);
+ var dot=el("circle",{cx:x,cy:y,r:8,fill:"#9ef01a",stroke:"#17130c","stroke-width":3.5,opacity:0});
+ return{fr:fr,lab:lab,dot:dot};
+});
+var rip=document.getElementById("rip3");rip.style.left=end[0]+"px";rip.style.top=end[1]+"px";
+var pw=document.getElementById("pts3");pw.style.left=end[0]+"px";pw.style.top=end[1]+"px";
+var seed2=42;function rnd2(){seed2=(seed2*1664525+1013904223)>>>0;return seed2/4294967296;}
+var parts=[];for(var p3=0;p3<24;p3++){var e3=document.createElement("div");e3.className="pt3";pw.appendChild(e3);parts.push(e3);}
+/* docs */
+var DOCS=[["000","理念"],["001","领域"],["002","授权"],["003","执行"],["004","提示词"],["005","面板"],["006","部署"],["007","架构"],["008","食谱"]];
+var dS=document.getElementById("docsS");
+DOCS.forEach(function(d4){var div=document.createElement("div");div.className="dS";div.innerHTML='<div class="n">'+d4[0]+'</div><div class="t">'+d4[1]+'</div>';dS.appendChild(div);});
+/* 字幕（25 条，段边界提前 0.15s） */
+var CAPS=[[0.39,4.84,"DeepSeek 开源了一个新东西：dsh-superagent，"],[5.09,6.35,"一个超级智能体原型。"],
+[6.75,8.27,"它是什么？"],[8.52,12.27,"一个针对单个 GitHub 仓库的主动式编程智能体，"],[12.52,15.2,"打包成 DeepSeek Harness 的套件。"],[15.45,18,"它监听仓库事件，也能接入飞书。"],[18.25,22.74,"有人授权它干活，它就开一张工单，在自己的会话和目录里独立完成，"],[22.99,24.61,"再把结果发回原来的对话——比如直接给你一个 Pull Request。"],
+[25.44,30.34,"它的设计原则只有一句话：占用尽可能少的人类注意力，"],[30.59,32.69,"产出尽可能多的价值。"],[32.94,36.95,"所以它只在被明确请求、或者团队规则允许时才行动；"],[37.2,38.4,"干活期间保持安静；"],[38.65,40.03,"只在有人需要拍板、或者结果可用时才说话。"],
+[41.25,43.39,"内部怎么运转？"],[43.64,46.06,"事件从 Source 进来，变成 Trigger；"],[46.31,49.3,"Eval 评估后签发授权 Mandate，"],[49.55,52.99,"生成工单 Ticket，交给执行器在独立目录开工，"],[53.24,56.67,"产物再通过 Channel 回到源头。"],[56.92,58.53,"一个 Web 面板只显示一件事：现在有什么需要人处理。"],
+[58.93,62.83,"热度方面，仓库 10 月 31 号开源，"],[63.08,65.79,"七天破了两万星，MIT 协议。"],[66.04,70.18,"但要注意：官方明确说这是研究原型，不是官方产品，"],[70.43,72.26,"大部分代码由智能体编写，上生产前需要自己审查改造。"],
+[73.5,79.03,"九篇编号文档，从理念一直写到部署，按顺序读就行。"],[79.28,80.74,"项目地址在 GitHub，搜 dsh-superagent 就能找到。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d5=document.createElement("div");d5.className="cap";d5.textContent=c[2];cz.appendChild(d5);return d5;});
+
+var tl=gsap.timeline({paused:true});
+var DUR=84;
+fls.forEach(function(f,i){tl.fromTo(f,{opacity:0},{opacity:.8,duration:0.6},0.2+i*0.05);
+ tl.to(f,{x:(rnd()-.5)*160,y:(rnd()-.5)*120,rotation:(rnd()-.5)*40,duration:8+rnd()*4,ease:"sine.inOut",yoyo:true,repeat:7},0.2);});
+/* SC-A */
+tl.fromTo("#spk",{opacity:0,x:200,rotation:10},{opacity:1,x:0,rotation:2.2,duration:0.6,ease:"back.out(1.6)"},0.35);
+bars.forEach(function(b,i){tl.fromTo(b,{scaleY:0.4},{scaleY:1,duration:0.6,repeat:135,yoyo:true,ease:"sine.inOut"},0.5+(i%3)*0.18);});
+tl.fromTo("#kick",{opacity:0,scale:1.6,rotation:6},{opacity:1,scale:1,rotation:-1.6,duration:0.4,ease:"power4.in"},0.5);
+document.querySelectorAll("#head .w").forEach(function(s,i){tl.to(s,{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(2)"},0.75+i*0.07);});
+tl.fromTo("#badges .bd",{opacity:0,y:40,scale:1.3},{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(2)",stagger:0.16},2.9);
+tl.to("#spk",{scale:1.05,duration:0.4,yoyo:true,repeat:1,ease:"sine.inOut"},3.2);
+/* A→B：标题甩出 */
+tl.to(["#kick","#head","#badges"],{y:-110,opacity:0,scale:0.9,rotation:-4,duration:0.4,ease:"power2.in",stagger:0.03},6.1);
+/* SC-B 是什么：贴纸拍上 */
+tl.fromTo("#defc",{opacity:0,y:-160,scale:1.2,rotation:2},{opacity:1,y:0,scale:1,rotation:-0.8,duration:0.45,ease:"power3.in"},6.5);
+tl.fromTo("#harn",{opacity:0,y:24,scale:1.3},{opacity:1,y:0,scale:1,rotation:1,duration:0.4,ease:"back.out(1.8)"},12.6);
+tl.fromTo("#src1",{opacity:0,y:-140,rotation:2},{opacity:1,y:0,rotation:-1.2,duration:0.4,ease:"power3.in"},15.5);
+tl.fromTo("#src2",{opacity:0,y:-140,rotation:-2},{opacity:1,y:0,rotation:1,duration:0.4,ease:"power3.in"},15.85);
+tl.fromTo("#chips4",{opacity:0},{opacity:1,duration:0.25},18.3);
+[["#k1",18.5],["#k2",19.5],["#k3",20.7],["#k4",22.2]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:34,scale:1.3},{opacity:1,y:0,scale:1,duration:0.35,ease:"back.out(2)"},p[1]);
+});
+tl.to("#spk",{scale:1.06,rotation:3.4,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},19.0);
+/* B→C */
+tl.to(["#defc","#harn","#src1","#src2","#chips4"],{y:-120,opacity:0,rotation:5,scale:0.92,duration:0.4,ease:"power2.in",stagger:0.025},24.8);
+/* SC-C */
+tl.fromTo("#pr-b",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.35,ease:"power4.in"},25.4);
+[["#s1",25.86,-1.6],["#s2",32.94,1.4],["#s3",38.65,-1.0]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:-160,scale:1.25,rotation:p[2]+6},{opacity:1,y:0,scale:1,rotation:p[2],duration:0.45,ease:"power3.in"},p[1]);
+ tl.fromTo(p[0]+" .ck",{opacity:0,scale:2,rotation:-20},{opacity:1,scale:1,rotation:0,duration:0.3,ease:"back.out(2.5)"},p[1]+0.5);
+});
+tl.to("#spk",{scale:1.06,rotation:3.4,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},30.59);
+/* C→D */
+tl.to(["#pr-b","#s1","#s2","#s3"],{y:-140,opacity:0,rotation:-6,scale:0.9,duration:0.4,ease:"power2.in",stagger:0.04},40.5);
+/* SC-D：贴纸链讲到谁拍谁（词级锚点） */
+tl.fromTo("#chain",{opacity:0,y:40},{opacity:1,y:0,duration:0.45,ease:"power3.out"},41.35);
+var CN=["#cn1","#cn2","#cn3","#cn4","#cn5","#cn6","#cn7"];
+var AT=[43.64,44.9,46.31,47.6,49.55,51.3,53.24];
+tl.fromTo("#chainf",{width:0},{width:"90.5%",duration:9.6,ease:"none"},43.64);
+AT.forEach(function(at,k){
+ tl.fromTo(CN[k],{opacity:0,y:-120,scale:1.2,rotation:k%2?4:-4},{opacity:1,y:0,scale:1,rotation:0,duration:0.4,ease:"power3.in",
+  onStart:function(){document.getElementById(CN[k].slice(1)).classList.add("on");}},at);
+});
+tl.fromTo("#panelS",{opacity:0,y:36,scale:1.05},{opacity:1,y:0,scale:1,rotation:0.6,duration:0.45,ease:"back.out(1.5)"},56.9);
+tl.to("#spk",{scale:1.06,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},44.0);
+/* D→E：人物框甩出 + 图表全宽拍上 */
+tl.to("#chain",{y:-120,opacity:0,scale:0.94,duration:0.4,ease:"power2.in"},57.9);
+tl.to("#panelS",{opacity:0,y:-60,duration:0.3,ease:"power2.in"},57.95);
+tl.to("#spk",{x:760,rotation:36,opacity:0,duration:0.55,ease:"power3.in"},58.4);
+tl.set("#stage",{className:"full"},58.7);
+tl.fromTo("#chart3",{opacity:0,y:60,scale:1.06,rotation:1.6},{opacity:1,y:0,scale:1,rotation:-0.8,duration:0.5,ease:"power3.out"},58.6);
+var sn=document.getElementById("sn3");var cnt={v:0};
+tl.to(cnt,{v:20254,duration:2.7,ease:"power2.out",snap:{v:1},onUpdate:function(){sn.textContent=cnt.v.toLocaleString("en-US");}},59.3);
+tl.to(clipR,{attr:{width:CH.W},duration:2.7,ease:"power2.out"},59.3);
+/* area 已随 clip 显现 */
+MS.forEach(function(m){var at=59.3+2.7*m.frac;
+ tl.fromTo(m.lab,{opacity:0,scale:1.7,rotation:-8},{opacity:1,scale:1,rotation:-2,duration:0.3,ease:"back.out(2)"},at);
+ tl.to(m.dot,{opacity:1,duration:0.2},at);});
+tl.fromTo("#rip3",{opacity:0.9,scale:0.4},{opacity:0,scale:3.2,duration:0.8,ease:"power2.out",repeat:1,repeatDelay:0.25},62.0);
+tl.fromTo(parts,{opacity:1,x:0,y:0,scale:1},{opacity:0,duration:1.1,ease:"power2.out",
+ x:function(){var a=rnd2()*Math.PI*2,d2=50+rnd2()*115;return Math.cos(a)*d2;},
+ y:function(){var a=rnd2()*Math.PI*2,d2=50+rnd2()*115;return Math.sin(a)*d2*0.85-24;},scale:0.3},62.08);
+tl.to("#chip3 .m3",{opacity:1,duration:0.28,stagger:0.24},62.9);
+/* 警示贴纸：图表下方独立成块（图表总高约 500，无重叠） */
+tl.fromTo("#warnS",{opacity:0,y:-140,scale:1.15,rotation:2.4},{opacity:1,y:0,scale:1,rotation:-0.6,duration:0.45,ease:"power3.in"},66.1);
+/* E→F */
+tl.to(["#chart3","#warnS"],{y:-130,opacity:0,scale:0.94,rotation:1.5,duration:0.4,ease:"power2.in",stagger:0.05},72.85);
+/* SC-F：贴纸堆叠 + 文档 + CTA */
+tl.fromTo("#pile",{opacity:0},{opacity:1,duration:0.2},73.15);
+tl.fromTo("#pk1",{opacity:0,y:-180,rotation:-8},{opacity:1,y:0,rotation:-1.6,duration:0.45,ease:"power3.in"},73.35);
+tl.fromTo("#pk2",{opacity:0,y:-200,rotation:7},{opacity:1,y:0,rotation:1.2,duration:0.45,ease:"power3.in"},73.65);
+tl.fromTo("#ck-big",{opacity:0,scale:2.2,rotation:-14},{opacity:1,scale:1,rotation:8,duration:0.35,ease:"back.out(2.4)"},74.3);
+tl.fromTo("#docsS",{opacity:0},{opacity:1,duration:0.2},76.9);
+tl.to("#docsS .dS",{opacity:1,duration:0.22,stagger:0.09},77.0);
+tl.fromTo("#cta3 .b",{opacity:0,y:60,scale:1.25,rotation:3},{opacity:1,y:0,scale:1,rotation:-1.2,duration:0.45,ease:"back.out(1.8)"},79.2);
+tl.to("#cta3 .b",{scale:1.05,duration:0.5,yoyo:true,repeat:3,ease:"sine.inOut"},80.2);
+tl.to("#fade",{opacity:1,duration:0.8,ease:"power2.in"},82.8);
+/* 字幕 */
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["s3-sticker-full"]=tl;
+})();
+</script>
+</body>
+</html>

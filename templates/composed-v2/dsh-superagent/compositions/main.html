@@ -1,0 +1,568 @@
+<!doctype html>
+<!--
+  dsh-superagent 项目讲解 · 多元素场景组合版 (1920x1080, 84s)
+  内容来源：GitHub deepseek-ai/dsh-superagent-prototype 公开 README 与 docs/000-008（2026-11-07 抓取）。
+  真实数据：★20,145 / fork 2,338 / MIT / TypeScript / 创建于 2026-10-31（GitHub API 2026-11-07 查询）。
+  字幕 25 条窗口由 edge-tts 词级时间戳生成，与配音逐词对齐。
+  编舞遵循《场景组合工作法》：六幕，每幕多元素同台（入场→保持→回应→退场），
+  论据族退场完成后下一族才入场；字幕独立元素互不重叠；确定性时间线。
+-->
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+  { "id": "brandKicker", "type": "string", "role": "content", "label": "帽标", "default": "DeepSeek 开源", "maxLength": 16 },
+  { "id": "repo", "type": "string", "role": "content", "label": "仓库名", "default": "dsh-superagent", "maxLength": 24 },
+  { "id": "tagline", "type": "string", "role": "content", "label": "原标语", "default": "Towards a More Autonomous Agent System", "maxLength": 48 },
+  { "id": "stars", "type": "string", "role": "content", "label": "星标数（真实）", "default": "20254", "maxLength": 8 },
+  { "id": "starDate", "type": "string", "role": "content", "label": "数据抓取日期", "default": "GitHub · 2026-11-07 查询", "maxLength": 28 },
+  { "id": "accent", "type": "color", "role": "style", "label": "强调色", "default": "#4d6bfe" },
+  { "id": "warn", "type": "color", "role": "style", "label": "警示色", "default": "#f59e0b" },
+  { "id": "ground", "type": "color", "role": "style", "label": "背景色", "default": "#0d1017" }
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>dsh-superagent 项目讲解 · 多元素场景组合</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      body { background: var(--ground, #0d1017); color: #eef1f8;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #progress { position: absolute; left: 0; right: 0; top: 0; height: 8px; background: rgba(255,255,255,0.07); z-index: 60; }
+      #progress-fill { height: 100%; width: 0%; background: var(--accent, #4d6bfe); }
+      /* 人物窗（左列，常驻） */
+      #speaker { position: absolute; left: 96px; top: 150px; width: 380px; opacity: 0; z-index: 12; }
+      #avatar { width: 380px; height: 380px; border-radius: 44px; border: 5px solid color-mix(in srgb, var(--accent, #4d6bfe) 55%, transparent);
+        background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent, #4d6bfe) 30%, #1a1f2b), #161a24 70%);
+        display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+      #wave { width: 100%; height: 110px; display: flex; align-items: flex-end; justify-content: center; gap: 12px; padding-bottom: 40px; }
+      .bar { width: 11px; border-radius: 5px; background: color-mix(in srgb, var(--accent, #4d6bfe) 85%, white); }
+      #namecard { margin-top: 20px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 18px 30px; }
+      #name { font-size: 36px; font-weight: 800; }
+      #role { font-size: 25px; opacity: 0.55; }
+      /* 内容舞台 */
+      #stage { position: absolute; left: 590px; right: 80px; top: 90px; bottom: 240px; z-index: 20; }
+      /* 水印 */
+      #kw { position: absolute; right: 10px; bottom: 0px; font-size: 190px; font-weight: 800; color: var(--accent, #4d6bfe);
+        opacity: 0; z-index: 5; letter-spacing: 0.04em; }
+      /* SC1 */
+      #kicker { position: absolute; left: 40px; top: 30px; font-size: 34px; letter-spacing: 0.5em; opacity: 0; color: var(--accent, #4d6bfe); font-weight: 700; }
+      #repo-title { position: absolute; left: 40px; top: 96px; font-size: 118px; font-weight: 800; letter-spacing: -0.01em; }
+      #repo-title .w { display: inline-block; opacity: 0; transform: translateY(44px); }
+      #title-rule { position: absolute; left: 48px; top: 268px; width: 0; height: 8px; border-radius: 4px; background: var(--accent, #4d6bfe); }
+      #tagline { position: absolute; left: 46px; top: 330px; font-size: 34px; opacity: 0; color: color-mix(in srgb, #eef1f8 72%, transparent); font-style: italic; }
+      #badges { position: absolute; left: 46px; top: 430px; display: flex; gap: 22px; opacity: 0; }
+      .badge { border-radius: 14px; padding: 12px 26px; font-size: 28px; font-weight: 700; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); }
+      .badge b { color: var(--accent, #4d6bfe); }
+      /* SC2 定义 */
+      #defcard { position: absolute; left: 30px; top: 0px; width: 100%; border-radius: 26px; background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12); border-left: 10px solid var(--accent, #4d6bfe); padding: 30px 44px; opacity: 0; z-index: 22; }
+      #defcard .t { font-size: 30px; opacity: 0.55; margin-bottom: 10px; }
+      #defcard .d { font-size: 56px; font-weight: 800; line-height: 1.3; }
+      #defcard .d em { color: var(--accent, #4d6bfe); font-style: normal; }
+      #harness { position: absolute; left: 30px; top: 180px; font-size: 34px; opacity: 0; color: color-mix(in srgb, #eef1f8 78%, transparent); z-index: 22; }
+      #harness b { color: var(--accent, #4d6bfe); }
+      /* 来源双卡 */
+      #sources { position: absolute; left: 30px; top: 268px; width: 100%; display: flex; gap: 26px; opacity: 0; z-index: 21; }
+      .src { flex: 1; border-radius: 22px; padding: 26px 32px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); }
+      .src .h { font-size: 40px; font-weight: 800; margin-bottom: 8px; }
+      .src .h span { color: var(--accent, #4d6bfe); }
+      .src .s { font-size: 28px; opacity: 0.65; }
+      /* 四步流程 */
+      #steps { position: absolute; left: 30px; top: 470px; width: 100%; opacity: 0; z-index: 21; }
+      #steps svg { width: 100%; height: 10px; }
+      #steps .nodes { display: flex; justify-content: space-between; margin-top: -34px; }
+      .node { width: 210px; text-align: center; opacity: 0; }
+      .node .c { width: 92px; height: 92px; margin: 0 auto 12px; border-radius: 50%; background: #1a2130; border: 3px solid rgba(255,255,255,0.18);
+        display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 800; }
+      .node .l { font-size: 26px; opacity: 0.75; }
+      .node.on .c { background: var(--accent, #4d6bfe); border-color: var(--accent, #4d6bfe); color: #fff; }
+      /* SC3 理念 */
+      #quote { position: absolute; left: 0px; top: 10px; width: 100%; opacity: 0; z-index: 22; }
+      #quote .q { position: relative; border-radius: 30px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+        padding: 46px 60px; }
+      #quote .row { display: flex; align-items: center; gap: 30px; font-size: 58px; font-weight: 800; line-height: 1.42; }
+      #quote .row + .row { margin-top: 20px; }
+      #quote .k { flex: none; width: 150px; height: 64px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; }
+      #quote .k1 { background: rgba(255,255,255,0.12); }
+      #quote .k2 { background: var(--accent, #4d6bfe); color: #fff; }
+      #quote .vs { flex: none; font-size: 40px; color: var(--accent, #4d6bfe); font-weight: 800; width: 90px; text-align: center; }
+      .rule { position: absolute; left: 0; width: 100%; height: 108px; border-radius: 22px; background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 26px; padding: 0 40px; opacity: 0; z-index: 21; }
+      .rule .dot { width: 54px; height: 54px; border-radius: 16px; background: color-mix(in srgb, var(--accent, #4d6bfe) 24%, transparent); flex: none;
+        display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--accent, #4d6bfe); font-size: 28px; }
+      .rule .t { font-size: 42px; font-weight: 700; }
+      /* SC4 流水线 */
+      #pipe { position: absolute; left: 0px; top: 40px; width: 100%; height: 300px; opacity: 0; z-index: 22; }
+      #pipe svg.links { position: absolute; left: 0; top: 64px; width: 100%; height: 90px; }
+      #pipe .pnodes { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; }
+      .pnode { width: 150px; text-align: center; opacity: 0; }
+      .pnode .c { width: 118px; height: 118px; margin: 0 auto; border-radius: 30px; background: #141a26; border: 3px solid rgba(255,255,255,0.16);
+        display: flex; align-items: center; justify-content: center; font-size: 25px; font-weight: 800; }
+      .pnode .en { font-size: 24px; font-weight: 800; letter-spacing: 0.02em; }
+      .pnode .zh { font-size: 22px; opacity: 0.6; margin-top: 4px; }
+      .pnode.on .c { border-color: var(--accent, #4d6bfe); background: color-mix(in srgb, var(--accent, #4d6bfe) 20%, #141a26); box-shadow: 0 0 34px color-mix(in srgb, var(--accent, #4d6bfe) 30%, transparent); }
+      #panel-card { position: absolute; left: 90px; right: 90px; top: 400px; border-radius: 24px; background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.12); padding: 26px 40px; opacity: 0; z-index: 22; display: flex; align-items: center; gap: 28px; }
+      #panel-card .ic { width: 60px; height: 60px; border-radius: 16px; background: var(--accent, #4d6bfe); flex: none; }
+      #panel-card .t { font-size: 38px; font-weight: 700; }
+      #panel-card .t span { color: var(--accent, #4d6bfe); }
+      /* SC5 数据+边界 */
+      #data-card { position: absolute; left: 0px; top: 0px; width: 100%; border-radius: 26px; background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12); padding: 34px 46px; opacity: 0; z-index: 22; }
+      #data-row { display: flex; align-items: baseline; gap: 26px; }
+      #star-num { font-size: 150px; font-weight: 800; color: var(--accent, #4d6bfe); line-height: 1; font-variant-numeric: tabular-nums; }
+      #star-label { font-size: 40px; font-weight: 700; }
+      #data-meta { display: flex; gap: 18px; margin-top: 22px; flex-wrap: wrap; }
+      .meta-chip { border-radius: 12px; background: rgba(255,255,255,0.07); padding: 10px 22px; font-size: 28px; font-weight: 600; opacity: 0; }
+      #data-note { margin-top: 18px; font-size: 24px; opacity: 0.45; }
+      #warn-card { position: absolute; left: 0px; top: 516px; width: 100%; border-radius: 26px; padding: 30px 44px; opacity: 0; z-index: 22;
+        background: linear-gradient(0deg, rgba(19,19,22,0.97), rgba(19,19,22,0.97)), color-mix(in srgb, var(--warn, #f59e0b) 12%, #131316); border: 2px solid var(--warn, #f59e0b); box-shadow: 0 18px 60px rgba(0,0,0,.5); }
+      #warn-card .h { font-size: 34px; font-weight: 800; color: var(--warn, #f59e0b); margin-bottom: 16px; }
+      #warn-card .i { font-size: 36px; font-weight: 600; line-height: 1.65; }
+      #warn-card .i::before { content: "— "; color: var(--warn, #f59e0b); font-weight: 800; }
+      /* ===== 氛围层与暗角（全片，最底层） ===== */
+      #orb1, #orb2 { position: absolute; border-radius: 50%; filter: blur(110px); pointer-events: none; z-index: 2; opacity: 0; }
+      #orb1 { width: 900px; height: 900px; left: -260px; top: -220px; background: radial-gradient(circle, color-mix(in srgb, var(--accent, #4d6bfe) 40%, transparent), transparent 65%); }
+      #orb2 { width: 760px; height: 760px; right: -220px; bottom: -240px; background: radial-gradient(circle, color-mix(in srgb, #7c5cff 32%, transparent), transparent 65%); }
+      #vignette { position: absolute; inset: 0; pointer-events: none; z-index: 3;
+        background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.48) 100%); }
+      /* SC1 标题扫光 */
+      #shine-wrap { position: absolute; left: 30px; top: 86px; width: 740px; height: 160px; overflow: hidden; pointer-events: none; z-index: 23; opacity: 0; }
+      #shine-bar { position: absolute; top: -30px; bottom: -30px; width: 200px; left: -280px; transform: skewX(-18deg);
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent); }
+      /* ===== SC5 增长图表 v2 ===== */
+      #chart-panel { position: absolute; left: 0px; top: 0px; width: 100%; border-radius: 26px; background: rgba(255,255,255,0.055);
+        border: 1px solid rgba(255,255,255,0.12); padding: 28px 38px 20px; opacity: 0; z-index: 22; }
+      #chart-head { display: flex; align-items: flex-start; justify-content: space-between; }
+      #chart-title { font-size: 31px; font-weight: 800; }
+      #chart-title span { color: var(--accent, #4d6bfe); }
+      #chart-sub { font-size: 21px; opacity: 0.5; margin-top: 5px; }
+      #star-big { text-align: right; line-height: 1; }
+      #star-big .v { font-size: 100px; font-weight: 800; color: var(--accent, #4d6bfe); font-variant-numeric: tabular-nums;
+        text-shadow: 0 0 36px color-mix(in srgb, var(--accent, #4d6bfe) 45%, transparent); }
+      #star-big .star-ico { font-size: 50px; vertical-align: 20px; margin-right: 8px; }
+      #star-big .l { font-size: 23px; opacity: 0.6; margin-top: 8px; font-weight: 600; }
+      #chart-wrap { position: relative; margin-top: 8px; width: 1170px; height: 316px; }
+      #chart-svg { position: absolute; inset: 0; overflow: visible; }
+      .grid-l { stroke: rgba(255,255,255,0.09); stroke-width: 1; }
+      .grid-t { fill: rgba(238,241,248,0.4); font-size: 19px; font-family: inherit; }
+      .ms { position: absolute; background: #182338; border: 1.5px solid var(--accent, #4d6bfe);
+        color: #dfe7ff; border-radius: 10px; padding: 3px 13px; font-size: 21px; font-weight: 800; opacity: 0; white-space: nowrap; }
+      .ms::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--accent, #4d6bfe); }
+      #particles { position: absolute; width: 0; height: 0; pointer-events: none; }
+      .pt { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+        background: var(--accent, #4d6bfe); box-shadow: 0 0 10px var(--accent, #4d6bfe); opacity: 0; }
+      #end-ripple { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 3px solid var(--accent, #4d6bfe);
+        border-radius: 50%; opacity: 0; pointer-events: none; }
+      #chips-row { display: flex; gap: 14px; margin-top: 12px; }
+      /* SC6 文档序列+结论 */
+      #docs { position: absolute; left: 0px; top: 20px; width: 100%; display: flex; gap: 14px; opacity: 0; z-index: 22; }
+      .doc { flex: 1; text-align: center; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+        padding: 16px 0 14px; opacity: 0; }
+      .doc .n { font-size: 30px; font-weight: 800; color: var(--accent, #4d6bfe); }
+      .doc .t { font-size: 21px; opacity: 0.6; margin-top: 4px; }
+      #sum-card { position: absolute; left: 60px; right: 60px; top: 200px; border-radius: 28px; background: rgba(255,255,255,0.08);
+        border: 1.5px solid rgba(255,255,255,0.16); padding: 40px 60px; font-size: 52px; font-weight: 800; text-align: center; opacity: 0; z-index: 22; }
+      #sum-card span { color: var(--accent, #4d6bfe); }
+      #cta-final { position: absolute; left: 0px; right: 0px; top: 430px; display: flex; justify-content: center; z-index: 22; }
+      #cta-btn { font-size: 44px; font-weight: 800; color: #fff; background: var(--accent, #4d6bfe); border-radius: 999px; padding: 26px 86px; opacity: 0; }
+      /* 字幕 */
+      #caps { position: absolute; left: 0; right: 0; bottom: 44px; height: 110px; z-index: 50; }
+      .cap { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; background: rgba(0,0,0,0.66);
+        border-radius: 16px; padding: 18px 46px; font-size: 40px; font-weight: 600; opacity: 0; }
+      #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 80; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="dsh-superagent" data-width="1920" data-height="1080" data-duration="84">
+      <div id="progress"><div id="progress-fill"></div></div>
+      <div id="orb1"></div>
+      <div id="orb2"></div>
+      <div id="vignette"></div>
+
+      <div id="speaker">
+        <div id="avatar"><div id="wave"></div></div>
+        <div id="namecard"><div id="name">阿聂</div><div id="role">AI 工具链观察</div></div>
+      </div>
+
+      <div id="stage">
+        <div id="kw"></div>
+
+        <!-- SC1 开场钩子 0-6.5 -->
+        <div id="kicker"></div>
+        <div id="repo-title"></div>
+        <div id="title-rule"></div>
+        <div id="tagline"></div>
+        <div id="badges">
+          <div class="badge">MIT License</div>
+          <div class="badge">TypeScript · <b>research prototype</b></div>
+        </div>
+        <div id="shine-wrap"><div id="shine-bar"></div></div>
+
+        <!-- SC2 是什么 6.5-25.2 -->
+        <div id="defcard"><div class="t">它是什么</div><div class="d">针对单个 GitHub 仓库的<em>主动式编程智能体</em></div></div>
+        <div id="harness">打包为 <b>DeepSeek Harness</b> 套件 · 监听仓库事件，也可接入飞书</div>
+        <div id="sources">
+          <div class="src"><div class="h"><span>GitHub</span> 仓库事件</div><div class="s">Issue / PR / CI / 通知</div></div>
+          <div class="src"><div class="h">飞书<span>（可选）</span></div><div class="s">话题消息接入</div></div>
+        </div>
+        <div id="steps">
+          <svg viewBox="0 0 1000 10" preserveAspectRatio="none"><line id="steps-line" x1="105" y1="5" x2="895" y2="5" stroke="var(--accent, #4d6bfe)" stroke-width="4" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/></svg>
+          <div class="nodes">
+            <div class="node" id="st1"><div class="c">1</div><div class="l">有人授权</div></div>
+            <div class="node" id="st2"><div class="c">2</div><div class="l">开工单</div></div>
+            <div class="node" id="st3"><div class="c">3</div><div class="l">独立会话完成</div></div>
+            <div class="node" id="st4"><div class="c">4</div><div class="l">回复 · Pull Request</div></div>
+          </div>
+        </div>
+
+        <!-- SC3 理念 25.2-41 -->
+        <div id="quote">
+          <div class="q">
+            <div class="row"><div class="k k1">占用</div>尽可能少的<b style="color:var(--accent,#4d6bfe);margin:0 10px">人类注意力</b></div>
+            <div class="row"><div class="k k2">产出</div>尽可能多的<b style="margin:0 10px">价值</b><div class="vs">←原则</div></div>
+          </div>
+        </div>
+        <div class="rule" id="rule1" style="top: 360px;"><div class="dot">1</div><div class="t">只在被明确请求、或团队规则允许时才行动</div></div>
+        <div class="rule" id="rule2" style="top: 490px;"><div class="dot">2</div><div class="t">干活期间保持安静</div></div>
+        <div class="rule" id="rule3" style="top: 620px;"><div class="dot">3</div><div class="t">有人需要拍板、或结果可用时才说话</div></div>
+
+        <!-- SC4 流水线 41-58.3 -->
+        <div id="pipe">
+          <svg class="links" viewBox="0 0 1000 90" preserveAspectRatio="none">
+            <path id="pipe-path" d="M75 45 H 925" fill="none" stroke="var(--accent, #4d6bfe)" stroke-width="4" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/>
+          </svg>
+          <div class="pnodes">
+            <div class="pnode" id="pn1"><div class="c en">Source</div><div class="zh">事件源</div></div>
+            <div class="pnode" id="pn2"><div class="c en">Trigger</div><div class="zh">触发事件</div></div>
+            <div class="pnode" id="pn3"><div class="c en">Eval</div><div class="zh">评估</div></div>
+            <div class="pnode" id="pn4"><div class="c en">Mandate</div><div class="zh">授权</div></div>
+            <div class="pnode" id="pn5"><div class="c en">Ticket</div><div class="zh">工单</div></div>
+            <div class="pnode" id="pn6"><div class="c en">Executor</div><div class="zh">执行器</div></div>
+            <div class="pnode" id="pn7"><div class="c en">Channel</div><div class="zh">回到源头</div></div>
+          </div>
+        </div>
+        <div id="panel-card"><div class="ic"></div><div class="t">Web 面板只显示一件事：<span>现在有什么需要人处理</span></div></div>
+
+        <!-- SC5 热度+边界 58.3-73.3（v2：真实星标增长曲线） -->
+        <div id="chart-panel">
+          <div id="chart-head">
+            <div>
+              <div id="chart-title">GitHub <span>Star</span> 增长曲线</div>
+              <div id="chart-sub">真实锚点：开源首日 0 ★（2026-10-31）→ 20,254 ★（2026-11-07 查询）；中间趋势为示意</div>
+            </div>
+            <div id="star-big">
+              <div class="v"><span class="star-ico">★</span><span id="star-num">0</span></div>
+              <div class="l">七天破两万 · 持续增长</div>
+            </div>
+          </div>
+          <div id="chart-wrap" style="height:276px">
+            <svg id="chart-svg" width="1170" height="276" viewBox="0 0 1170 276"></svg>
+            <div id="milestones"></div>
+            <div id="end-ripple"></div>
+            <div id="particles"></div>
+          </div>
+          <div id="chips-row">
+            <div class="meta-chip">开源日 2026-10-31</div>
+            <div class="meta-chip">Fork 2,352</div>
+            <div class="meta-chip">MIT License</div>
+            <div class="meta-chip">TypeScript</div>
+          </div>
+        </div>
+        <div id="warn-card">
+          <div class="h">官方原话：研究原型，仅作参考</div>
+          <div class="i">不是 DeepSeek 官方产品；大部分代码由智能体编写</div>
+          <div class="i">上生产前，需要自己审查和改造</div>
+        </div>
+
+        <!-- SC6 收尾 73.3-84 -->
+        <div id="docs"></div>
+        <div id="sum-card">少占用一点注意力，<span>多产出一点价值</span></div>
+        <div id="cta-final"><div id="cta-btn">GitHub 搜索 · dsh-superagent</div></div>
+      </div>
+
+      <div id="caps"></div>
+      <div id="fade"></div>
+    </div>
+
+    <script>
+      (function () {
+        function readVars() {
+          var out = {};
+          try {
+            var raw = document.documentElement.getAttribute("data-composition-variables") || "[]";
+            JSON.parse(raw).forEach(function (v) { out[v.id] = v.default; });
+          } catch (e) {}
+          return out;
+        }
+        var V = readVars();
+        var ACC = V.accent || "#4d6bfe";
+        document.getElementById("kicker").textContent = V.brandKicker;
+        document.getElementById("tagline").textContent = V.tagline;
+
+        /* 仓库名逐字 */
+        var rt = document.getElementById("repo-title");
+        var chars = [];
+        String(V.repo).split("").forEach(function (ch) {
+          var s = document.createElement("span"); s.className = "w"; s.textContent = ch;
+          rt.appendChild(s); chars.push(s);
+        });
+        document.getElementById("title-rule").style.background = ACC;
+
+        /* 声波 */
+        var wave = document.getElementById("wave"), bars = [];
+        [30, 52, 70, 48, 36, 60, 76, 44, 32, 56, 72, 40].forEach(function (h) {
+          var b = document.createElement("div"); b.className = "bar"; b.style.height = h + "px";
+          wave.appendChild(b); bars.push(b);
+        });
+
+        /* 四步节点连线 */
+        var stepsLine = document.getElementById("steps-line");
+
+        /* 流水线节点亮灭辅助 */
+        var PNODES = ["pn1","pn2","pn3","pn4","pn5","pn6","pn7"];
+        function lightNode(id, at) { tl.to("#"+id, { opacity: 1, duration: 0.25, onStart: function(){ document.getElementById(id).classList.add("on"); } }, at); }
+
+        /* 文档 000-008 */
+        var DOCS = [["000","理念"],["001","领域"],["002","授权"],["003","执行"],["004","提示词"],["005","面板"],["006","部署"],["007","架构"],["008","食谱"]];
+        var docsEl = document.getElementById("docs");
+        DOCS.forEach(function (d) {
+          var div = document.createElement("div"); div.className = "doc";
+          div.innerHTML = '<div class="n">' + d[0] + '</div><div class="t">' + d[1] + '</div>';
+          docsEl.appendChild(div);
+        });
+
+        /* 字幕 25 条（词级时间戳对齐，窗口互不重叠） */
+        var CAPS = [
+[0.39,4.84,"DeepSeek 开源了一个新东西：dsh-superagent，"],
+[5.09,6.5,"一个超级智能体原型。"],
+[6.75,8.27,"它是什么？"],
+[8.52,12.27,"一个针对单个 GitHub 仓库的主动式编程智能体，"],
+[12.52,15.2,"打包成 DeepSeek Harness 的套件。"],
+[15.45,18,"它监听仓库事件，也能接入飞书。"],
+[18.25,22.74,"有人授权它干活，它就开一张工单，在自己的会话和目录里独立完成，"],
+[22.99,24.76,"再把结果发回原来的对话——比如直接给你一个 Pull Request。"],
+[25.44,30.34,"它的设计原则只有一句话：占用尽可能少的人类注意力，"],
+[30.59,32.69,"产出尽可能多的价值。"],
+[32.94,36.95,"所以它只在被明确请求、或者团队规则允许时才行动；"],
+[37.2,38.4,"干活期间保持安静；"],
+[38.65,40.18,"只在有人需要拍板、或者结果可用时才说话。"],
+[41.25,43.39,"内部怎么运转？"],
+[43.64,46.06,"事件从 Source 进来，变成 Trigger；"],
+[46.31,49.3,"Eval 评估后签发授权 Mandate，"],
+[49.55,52.99,"生成工单 Ticket，交给执行器在独立目录开工，"],
+[53.24,56.67,"产物再通过 Channel 回到源头。"],
+[56.92,58.68,"一个 Web 面板只显示一件事：现在有什么需要人处理。"],
+[58.93,62.83,"热度方面，仓库 10 月 31 号开源，"],
+[63.08,65.79,"七天破了两万星，MIT 协议。"],
+[66.04,70.18,"但要注意：官方明确说这是研究原型，不是官方产品，"],
+[70.43,72.41,"大部分代码由智能体编写，上生产前需要自己审查改造。"],
+[73.5,79.03,"九篇编号文档，从理念一直写到部署，按顺序读就行。"],
+[79.28,80.74,"项目地址在 GitHub，搜 dsh-superagent 就能找到。"]
+        ];
+        var capZone = document.getElementById("caps");
+        var capEls = CAPS.map(function (c) {
+          var d = document.createElement("div"); d.className = "cap"; d.textContent = c[2];
+          capZone.appendChild(d); return d;
+        });
+
+        var tl = gsap.timeline({ paused: true });
+        var DUR = 84;
+
+        /* ===== SC1 开场钩子 0-6.5 ===== */
+        tl.fromTo("#progress-fill", { width: "0%" }, { width: "100%", duration: DUR - 0.3, ease: "none" }, 0.15);
+        /* 氛围层：光斑缓漂（确定性 yoyo） */
+        tl.to("#orb1", { opacity: 1, duration: 1.4 }, 0.2);
+        tl.to("#orb2", { opacity: 1, duration: 1.4 }, 0.5);
+        tl.to("#orb1", { x: 150, y: 100, duration: 14, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.2);
+        tl.to("#orb2", { x: -130, y: -80, duration: 12, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.5);
+        tl.fromTo("#speaker", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 0.7);
+        bars.forEach(function (b, i) {
+          tl.fromTo(b, { scaleY: 0.4 }, { scaleY: 1, duration: 0.6, repeat: 130, yoyo: true, ease: "sine.inOut" }, 0.9 + (i % 4) * 0.15);
+        });
+        tl.fromTo("#kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.4);
+        chars.forEach(function (s, i) { tl.to(s, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.7 + i * 0.05); });
+        tl.fromTo("#title-rule", { width: 0 }, { width: 560, duration: 0.5, ease: "power2.inOut" }, 1.7);
+        tl.fromTo("#tagline", { opacity: 0 }, { opacity: 0.8, duration: 0.5 }, 2.3);
+        tl.fromTo("#badges", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.9);
+        /* 标题扫光 */
+        tl.set("#shine-wrap", { opacity: 1 }, 2.45);
+        tl.fromTo("#shine-bar", { left: -280 }, { left: 780, duration: 0.7, ease: "power2.inOut" }, 2.45);
+        tl.set("#shine-wrap", { opacity: 0 }, 3.3);
+        /* SC1→SC2：标题上收为角标 */
+        tl.to(chars, { opacity: 0, duration: 0.4, stagger: 0.008, ease: "power2.in" }, 6.15);
+        tl.to(["#title-rule", "#tagline", "#badges", "#kicker"], { opacity: 0, duration: 0.4 }, 6.2);
+
+        /* ===== SC2 是什么 6.5-25.2 ===== */
+        tl.fromTo("#defcard", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 6.7);
+        tl.fromTo("#harness", { opacity: 0, y: 16 }, { opacity: 0.85, y: 0, duration: 0.45, ease: "power2.out" }, 12.6);
+        tl.fromTo("#sources", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 15.5);
+        tl.fromTo("#steps", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 18.35);
+        tl.to(stepsLine, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 19.2);
+        [["#st1", 18.5], ["#st2", 19.5], ["#st3", 20.7], ["#st4", 22.2]].forEach(function (p) {
+          tl.to(p[0], { opacity: 1, duration: 0.3, onStart: function () { document.getElementById(p[0].slice(1)).classList.add("on"); } }, p[1]);
+        });
+        tl.to("#speaker", { scale: 1.03, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 19.0);
+
+        /* SC2 论据退场 24.9-25.2 */
+        tl.to(["#defcard", "#harness", "#sources"], { opacity: 0, y: -36, duration: 0.35, ease: "power2.in" }, 24.85);
+        tl.to("#steps", { opacity: 0, duration: 0.3 }, 24.95);
+
+        /* ===== SC3 理念 25.2-41 ===== */
+        tl.set("#kw", { textContent: "注意力" }, 25.4);
+        tl.fromTo("#kw", { opacity: 0, scale: 0.72 }, { opacity: 0.13, scale: 1, duration: 0.6, ease: "power2.out" }, 25.6);
+        tl.fromTo("#quote", { opacity: 0, y: 50, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 25.55);
+        tl.fromTo("#rule1", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 32.94);
+        tl.fromTo("#rule2", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 37.15);
+        tl.fromTo("#rule3", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 38.6);
+        tl.to("#speaker", { scale: 1.03, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 30.6);
+        /* SC3 退场 */
+        tl.to(["#quote", "#rule1", "#rule2", "#rule3"], { opacity: 0, y: -34, duration: 0.35, ease: "power2.in" }, 40.55);
+        tl.to("#kw", { opacity: 0, duration: 0.3 }, 40.6);
+
+        /* ===== SC4 流水线 41-58.3 ===== */
+        tl.set("#kw", { textContent: "流水线" }, 41.3);
+        tl.fromTo("#kw", { opacity: 0, scale: 0.72 }, { opacity: 0.12, scale: 1, duration: 0.6, ease: "power2.out" }, 41.5);
+        tl.fromTo("#pipe", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 41.35);
+        /* 灰链先就位，讲到谁点亮谁（词级锚点） */
+        PNODES.forEach(function (id) { tl.set("#" + id, { opacity: 0.35 }, 41.6); });
+        var pipePath = document.getElementById("pipe-path");
+        lightNode("pn1", 43.64); lightNode("pn2", 44.9); lightNode("pn3", 46.31);
+        lightNode("pn4", 47.6); lightNode("pn5", 49.55); lightNode("pn6", 51.3); lightNode("pn7", 53.24);
+        tl.to(pipePath, { strokeDashoffset: 0, duration: 10.0, ease: "none" }, 43.6);
+        tl.fromTo("#panel-card", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 56.9);
+        tl.to("#speaker", { scale: 1.03, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 44.0);
+        /* SC4 退场 */
+        tl.to(["#pipe", "#panel-card"], { opacity: 0, y: -34, duration: 0.35, ease: "power2.in" }, 57.95);
+        tl.to("#kw", { opacity: 0, duration: 0.3 }, 58.0);
+
+        /* ===== SC5 热度+边界 58.3-73.3（v2 增长曲线） =====
+           真实锚点：开源首日(2026-10-31) 0★ → 查询日(2026-11-07) 20254★（GitHub API）。
+           逐日史不可得（stargazers 列表被仓库方禁用），中间趋势为示意插值，画面已标注。 */
+        var ANCHOR_END = parseInt(V.stars, 10) || 20254;
+        var CH = { L: 64, R: 24, T: 14, B: 36, W: 1170, H: 276, DAYS: 7, MAXV: 22000 };
+        CH.plotW = CH.W - CH.L - CH.R; CH.plotH = CH.H - CH.T - CH.B;
+        function cumAt(i) { return Math.round(ANCHOR_END * Math.pow(i / CH.DAYS, 2.8)); }
+        function px(i) { return CH.L + (i * CH.plotW) / CH.DAYS; }
+        function py(v) { return CH.T + CH.plotH - (v / CH.MAXV) * CH.plotH; }
+        var chart = document.getElementById("chart-svg");
+        var NS = "http://www.w3.org/2000/svg";
+        function el(n, attrs, parent) {
+          var e = document.createElementNS(NS, n);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          (parent || chart).appendChild(e); return e;
+        }
+        /* 网格 + 轴标签 */
+        [0, 5000, 10000, 15000, 20000].forEach(function (v) {
+          var y = py(v);
+          el("line", { x1: CH.L, y1: y, x2: CH.W - CH.R, y2: y, "class": "grid-l" });
+          var t = el("text", { x: CH.L - 10, y: y + 6, "text-anchor": "end", "class": "grid-t" });
+          t.textContent = v === 0 ? "0" : (v / 1000) + "k";
+        });
+        ["10-31", "11-02", "11-04", "11-06", "11-07"].forEach(function (d, idx) {
+          var i = [0, 2, 4, 6, 7][idx];
+          var t = el("text", { x: px(i), y: CH.H - 12, "text-anchor": "middle", "class": "grid-t" });
+          t.textContent = d;
+        });
+        /* 曲线（平滑 cubic，中点控制柄）+ 渐变面积 */
+        var pts = [];
+        for (var i = 0; i <= CH.DAYS; i++) pts.push([px(i), py(cumAt(i))]);
+        var dLine = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+        for (var i2 = 1; i2 < pts.length; i2++) {
+          var dx = (pts[i2][0] - pts[i2 - 1][0]) / 2;
+          dLine += " C" + (pts[i2 - 1][0] + dx).toFixed(1) + " " + pts[i2 - 1][1].toFixed(1) +
+                   " " + (pts[i2][0] - dx).toFixed(1) + " " + pts[i2][1].toFixed(1) +
+                   " " + pts[i2][0].toFixed(1) + " " + pts[i2][1].toFixed(1);
+        }
+        var defs = el("defs", {});
+        var grad = el("linearGradient", { id: "gradA", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+        el("stop", { offset: "0", "stop-color": ACC, "stop-opacity": 0.4 }, grad);
+        el("stop", { offset: "1", "stop-color": ACC, "stop-opacity": 0.02 }, grad);
+        var linePath = el("path", { d: dLine, fill: "none", stroke: ACC, "stroke-width": 5, "stroke-linecap": "round",
+          "stroke-linejoin": "round", filter: "drop-shadow(0 0 10px " + ACC + "88)", pathLength: 1,
+          "stroke-dasharray": 1, "stroke-dashoffset": 1 });
+        var baseY = py(0), endPt = pts[pts.length - 1];
+        var areaPath = el("path", { d: dLine + " L" + endPt[0].toFixed(1) + " " + baseY + " L" + pts[0][0].toFixed(1) + " " + baseY + " Z",
+          fill: "url(#gradA)", opacity: 0 });
+        /* 里程碑（示意插值上的读取点） */
+        var MS = [["≈1万", 10000], ["≈2万", 20000]];
+        var msWrap = document.getElementById("milestones");
+        var msInfo = MS.map(function (m) {
+          var frac = Math.pow(m[1] / ANCHOR_END, 1 / 2.8);
+          var x = CH.L + frac * CH.plotW, y = py(m[1]);
+          var dot = el("circle", { cx: x, cy: y, r: 6, fill: "#fff", stroke: ACC, "stroke-width": 3, opacity: 0 });
+          var lab = document.createElement("div");
+          lab.className = "ms"; lab.textContent = m[0];
+          lab.style.left = Math.min(Math.max(x, 60), CH.W - 60) + "px"; lab.style.top = y + "px";
+          msWrap.appendChild(lab);
+          gsap.set(lab, { xPercent: -50, yPercent: -130 });
+          return { frac: frac, dot: dot, lab: lab, y: y, x: x };
+        });
+        /* 末端粒子（固定种子，确定性） */
+        var seed = 42;
+        function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+        var partWrap = document.getElementById("particles");
+        partWrap.style.left = endPt[0] + "px"; partWrap.style.top = endPt[1] + "px";
+        var parts = [];
+        for (var pi = 0; pi < 26; pi++) {
+          var p = document.createElement("div"); p.className = "pt";
+          if (pi % 3 === 0) { p.style.width = "11px"; p.style.height = "11px"; }
+          partWrap.appendChild(p); parts.push(p);
+        }
+        var ripple = document.getElementById("end-ripple");
+        ripple.style.left = endPt[0] + "px"; ripple.style.top = endPt[1] + "px";
+
+        tl.fromTo("#chart-panel", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 58.6);
+        /* 数字与曲线同步滚动 */
+        var star = document.getElementById("star-num");
+        var cnt = { v: 0 };
+        tl.to(cnt, { v: ANCHOR_END, duration: 2.7, ease: "power2.out", snap: { v: 1 },
+          onUpdate: function () { star.textContent = cnt.v.toLocaleString("en-US"); } }, 59.3);
+        tl.to(linePath, { strokeDashoffset: 0, duration: 2.7, ease: "power2.out" }, 59.3);
+        tl.to(areaPath, { opacity: 0.6, duration: 0.6, ease: "power1.inOut" }, 61.55);
+        /* 里程碑随曲线经过弹出 */
+        msInfo.forEach(function (m) {
+          var at = 59.3 + 2.7 * m.frac;
+          tl.to(m.lab, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.7)", startAt: { y: 10 } }, at);
+          tl.to(m.dot, { opacity: 1, duration: 0.2 }, at);
+        });
+        /* 末端：实心点亮 + 双涟漪 + 星点迸发 */
+        tl.fromTo("#end-ripple", { opacity: 0.85, scale: 0.4 }, { opacity: 0, scale: 3.4, duration: 0.8, ease: "power2.out", repeat: 1, repeatDelay: 0.25 }, 62.0);
+        tl.fromTo(parts, { opacity: 0.95, x: 0, y: 0, scale: 1 }, {
+          opacity: 0, duration: 1.15, ease: "power2.out",
+          x: function () { var a = rnd() * Math.PI * 2, d = 46 + rnd() * 118; return Math.cos(a) * d; },
+          y: function () { var a = rnd() * Math.PI * 2, d = 46 + rnd() * 118; return Math.sin(a) * d * 0.85 - 24; },
+          scale: 0.3,
+        }, 62.08);
+        tl.to("#chips-row .meta-chip", { opacity: 1, duration: 0.3, stagger: 0.26 }, 62.9);
+        tl.fromTo("#warn-card", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 66.1);
+        tl.to("#speaker", { scale: 1.03, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 66.2);
+        /* SC5 退场 */
+        tl.to(["#chart-panel", "#warn-card"], { opacity: 0, y: -34, duration: 0.35, ease: "power2.in" }, 72.9);
+
+        /* ===== SC6 收尾 73.3-84 ===== */
+        tl.fromTo("#docs", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 73.6);
+        tl.to("#docs .doc", { opacity: 1, duration: 0.22, stagger: 0.11, ease: "power2.out" }, 73.75);
+        tl.fromTo("#sum-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 76.9);
+        tl.fromTo("#cta-btn", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 79.2);
+        tl.to("#speaker", { scale: 1.05, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, 79.5);
+        tl.to("#fade", { opacity: 1, duration: 0.9, ease: "power2.in" }, 82.8);
+
+        /* 字幕（独立元素，窗口互不重叠） */
+        capEls.forEach(function (el, i) {
+          var w = CAPS[i];
+          tl.fromTo(el, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, w[0]);
+          tl.to(el, { opacity: 0, duration: 0.22, ease: "power2.in" }, w[1]);
+        });
+
+        tl.set({}, {}, DUR);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["dsh-superagent"] = tl;
+      })();
+    </script>
+  </body>
+</html>

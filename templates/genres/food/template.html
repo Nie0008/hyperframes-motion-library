@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- 场景驱动示范 A：美食探店（暖纸底）
+     场景选型（docs/scene-driven-templates.md）：钩子=S5砸入抖屏 → 三家店逐家不同表达
+     （图卡/编号下划线/斜贴纸）→ 价格=S2建议卡 → CTA=S5黑幕标章。S5/S2/S3 三族混用。
+     配音资产复用（6 句，时间轴同旧版）。 -->
+<html lang="zh-CN" data-composition-id="gfood-sd" data-width="1920" data-height="1080" data-duration="27">
+<head><meta charset="UTF-8"/><title>美食探店 · 场景驱动版</title>
+<script src="../../styles/S3-sticker/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#f6efe3;color:#1c1712;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#grain{position:absolute;inset:0;z-index:1;opacity:.6;background:repeating-linear-gradient(0deg,rgba(28,23,18,.025) 0 1px,transparent 1px 4px)}
+/* SC1 钩子：S5 砸入 */
+#h1t{position:absolute;left:150px;top:300px;font-size:150px;font-weight:900;line-height:1.2;z-index:10;opacity:0}
+#h1t .r{color:#d8492b;text-shadow:10px 10px 0 #1c1712}
+#h1k{position:absolute;left:158px;top:660px;background:#1c1712;color:#f6efe3;font-size:44px;font-weight:900;padding:16px 40px;transform:rotate(-1.6deg);opacity:0;z-index:10}
+/* SC2 店1：大图卡 */
+#s1{position:absolute;left:170px;top:180px;width:1580px;height:600px;background:#fff;border:5px solid #1c1712;border-radius:22px;box-shadow:18px 18px 0 rgba(28,23,18,.85);opacity:0;z-index:10;display:flex;overflow:hidden}
+#s1 .ph{width:620px;flex:none;background:#e8dcc8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;border-right:5px solid #1c1712}
+#s1 .ph .pan{width:250px;height:250px;border-radius:50%;background:#f6efe3;border:6px dashed #b59a72;display:flex;align-items:center;justify-content:center;font-size:90px}
+#s1 .ph .t{font-size:24px;font-weight:700;color:#8a7452;letter-spacing:.15em}
+#s1 .tx{padding:70px 80px;display:flex;flex-direction:column;gap:26px;justify-content:center}
+#s1 .no{font-size:30px;font-weight:800;color:#fff;background:#d8492b;border-radius:10px;padding:8px 24px;width:max-content;transform:rotate(-1.5deg)}
+#s1 .nm{font-size:110px;font-weight:900}
+#s1 .ds{font-size:42px;font-weight:600;color:rgba(28,23,18,.65)}
+/* SC2 店2：S2 编号下划线行 */
+#s2{position:absolute;left:150px;top:330px;display:flex;align-items:center;gap:60px;opacity:0;z-index:10}
+#s2 .no{font-size:220px;font-weight:800;color:#d8492b;line-height:1}
+#s2 .tt{font-size:92px;font-weight:800}
+#s2 .uu{position:absolute;left:0;bottom:-38px;width:0;height:12px;background:#d8492b}
+#s2 .wrap{position:relative}
+#s2 .ds{font-size:38px;font-weight:600;color:rgba(28,23,18,.6);margin-top:34px}
+/* SC2 店3：斜贴纸 */
+#s3{position:absolute;left:560px;top:210px;width:800px;background:#fff;border:6px solid #1c1712;border-radius:26px;box-shadow:16px 16px 0 rgba(28,23,18,.85);padding:60px 70px;transform:rotate(-5deg);opacity:0;z-index:10}
+#s3 .no{display:inline-block;background:#1c1712;color:#f6efe3;font-size:28px;font-weight:800;border-radius:10px;padding:6px 22px;transform:rotate(1.5deg)}
+#s3 .nm{font-size:96px;font-weight:900;margin-top:20px}
+#s3 .ds{font-size:40px;font-weight:700;color:#d8492b;margin-top:14px}
+#s3 .tape{position:absolute;left:50%;top:-26px;width:190px;height:52px;background:rgba(216,73,43,.32);transform:translateX(-50%) rotate(-3deg)}
+/* SC3 价格：S2 建议卡 */
+#price{position:absolute;left:250px;top:250px;width:1420px;background:#fffdf8;border:4px solid #1c1712;box-shadow:18px 18px 0 rgba(28,23,18,.14);border-radius:10px;padding:70px 90px;opacity:0;z-index:10}
+#price .t{font-size:100px;font-weight:800}
+#price .t em{font-style:normal;color:#d8492b}
+#price .c{display:inline-block;margin-top:30px;font-size:28px;font-weight:700;color:#d8492b;border:3px solid #d8492b;border-radius:999px;padding:10px 28px}
+/* SC4 CTA：S5 黑幕标章 */
+#blk{position:absolute;left:0;right:0;top:250px;height:460px;background:#1c1712;opacity:0;z-index:10;display:flex;align-items:center;justify-content:center}
+#blk .t{font-size:100px;font-weight:900;color:#f6efe3}
+#blk .t .y{color:#ffd400}
+/* 统一字幕：白底墨边 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:5px solid #1c1712;border-radius:16px;padding:15px 40px;font-size:37px;font-weight:800;opacity:0;box-shadow:8px 8px 0 rgba(28,23,18,.85)}
+#fade{position:absolute;inset:0;background:#1c1712;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="gfood-sd">
+  <div id="grain"></div>
+  <div id="h1t">这条街<br/><span class="r">替你吃过了</span></div>
+  <div id="h1k">实测三天 · 三家</div>
+  <div id="s1"><div class="ph"><div class="pan">🥟</div><div class="t">占位图 · 可替换实拍</div></div>
+    <div class="tx"><div class="no">第一家</div><div class="nm">现烤烧饼</div><div class="ds">酥到掉渣，趁热咬第一口</div></div></div>
+  <div id="s2"><div class="no">02</div><div class="wrap"><div class="tt">老式锅贴</div><div class="uu"></div></div>
+    <div class="ds">底脆得能听见响</div></div>
+  <div id="s3"><div class="tape"></div><span class="no">第三家</span><div class="nm">甜品铺子</div><div class="ds">吃完记得打包</div></div>
+  <div id="price"><div class="t">三家加起来，人均<em>不过百</em></div><br/><span class="c">价格为示例 · 以到店为准</span></div>
+  <div id="blk"><div class="t">地址都在 <span class="y">评论区</span></div></div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,3.90,"这条街的宝藏小店，我替你试了三天。"],[3.90,7.06,"第一家：现烤烧饼，酥到掉渣。"],[7.06,10.67,"第二家：老式锅贴，底脆得能听见响。"],[10.67,14.07,"第三家：甜品铺子，吃完记得打包。"],[14.07,19.24,"三家加起来，人均不过百。价格为示例，以到店为准。"],[19.24,22.11,"地址和营业时间，都在评论区。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=27;
+/* SC1 钩子（S5 砸入+抖屏）0.45-3.75 */
+tl.fromTo("#h1t",{opacity:0,scale:2.2,y:-60,rotation:-5},{opacity:1,scale:1,y:0,rotation:0,duration:0.32,ease:"power4.in"},0.45);
+tl.to("#root",{x:12,duration:0.05,ease:"none",yoyo:true,repeat:5},0.77);
+tl.fromTo("#h1k",{opacity:0,x:-160},{opacity:1,x:0,duration:0.4,ease:"power3.out"},2.0);
+tl.to(["#h1t","#h1k"],{opacity:0,y:-90,scale:0.9,duration:0.3,ease:"power3.in",stagger:0.05},3.7);
+/* SC2 店1 图卡（滑入）3.95-7.0 */
+tl.fromTo("#s1",{opacity:0,x:120},{opacity:1,x:0,duration:0.45,ease:"power3.out"},3.95);
+tl.to("#s1",{opacity:0,x:-90,duration:0.3,ease:"power2.in"},6.9);
+/* 店2 编号下划线行 7.05-10.6 */
+tl.fromTo("#s2",{opacity:0,y:40},{opacity:1,y:0,duration:0.4,ease:"power3.out"},7.05);
+tl.fromTo("#s2 .uu",{width:0},{width:560,duration:0.45,ease:"power2.inOut"},7.35);
+tl.to("#s2",{opacity:0,y:-40,duration:0.3,ease:"power2.in"},10.5);
+/* 店3 斜贴纸（拍上+回正一点）10.65-14.0 */
+tl.fromTo("#s3",{opacity:0,y:-200,scale:1.2,rotation:-10},{opacity:1,y:0,scale:1,rotation:-5,duration:0.4,ease:"power3.in"},10.65);
+tl.to("#s3",{opacity:0,scale:0.85,y:-80,rotation:-8,duration:0.3,ease:"power2.in"},13.9);
+/* SC3 价格卡（S2 建议卡升起）14.05-19.0 */
+tl.fromTo("#price",{opacity:0,y:90},{opacity:1,y:0,duration:0.45,ease:"power3.out"},14.1);
+tl.to("#price",{opacity:0,y:-60,duration:0.32,ease:"power2.in"},18.85);
+/* SC4 黑幕标章（S5 砸落）19.1- */
+tl.fromTo("#blk",{opacity:0,y:-520},{opacity:1,y:0,duration:0.4,ease:"power3.in"},19.1);
+tl.to("#root",{x:12,duration:0.05,ease:"none",yoyo:true,repeat:5},19.5);
+tl.to("#fade",{opacity:1,duration:0.8,ease:"power2.in"},25.6);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["gfood-sd"]=tl;
+})();
+</script>
+</body></html>

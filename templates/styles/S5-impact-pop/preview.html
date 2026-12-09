@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- S5 大字报综艺（Impact Pop）· 52s 预览
+     内容：dsh-superagent 同款解说 seg1+seg2+seg5+seg6（与 S1-S4 同内容可比）。
+     结构语言：高饱和黄黑海报字 + 逐词砸入 + 速度线 + 爆炸星 + 甩入白条卡；快节奏 power4/back。
+     契约：单 paused timeline 注册 __timelines["s5-impact-preview"]，末尾 set({},{},DUR)，确定性可 seek。 -->
+<html lang="zh-CN" data-composition-id="s5-impact-preview" data-width="1920" data-height="1080" data-duration="52">
+<head><meta charset="UTF-8"/><title>S5 大字报综艺 · dsh 52s 预览</title>
+<script src="gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#ffd400;color:#111;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#speed{position:absolute;inset:0;opacity:.5;background:
+ repeating-linear-gradient(115deg,transparent 0 120px,rgba(17,17,17,.06) 120px 128px),
+ repeating-linear-gradient(-65deg,transparent 0 200px,rgba(17,17,17,.05) 200px 206px);z-index:1}
+.bar{position:absolute;background:#111;z-index:2}
+#bar1{left:-60px;top:120px;width:560px;height:34px;transform:rotate(-8deg)}
+#bar2{right:-40px;bottom:150px;width:480px;height:26px;transform:rotate(7deg)}
+.burst{position:absolute;background:#111;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);opacity:0;z-index:3}
+#burst1{width:300px;height:300px;left:1290px;top:180px;background:#ff3b30}
+#burst2{width:220px;height:220px;left:1350px;top:520px}
+/* SC1 钩子 */
+#kick{position:absolute;left:140px;top:190px;background:#111;color:#ffd400;font-size:32px;font-weight:900;padding:12px 32px;transform:rotate(-2deg);opacity:0;z-index:10}
+#head{position:absolute;left:130px;top:300px;font-size:170px;font-weight:900;line-height:1.12;z-index:10}
+#head .w{display:inline-block;opacity:0}
+#head .red{color:#ff3b30;text-shadow:10px 10px 0 #111}
+#sub{position:absolute;left:140px;top:770px;font-size:52px;font-weight:900;background:#111;color:#fff;padding:14px 34px;transform:rotate(-1.4deg);opacity:0;z-index:10}
+/* SC2 列表 */
+#lt{position:absolute;left:140px;top:110px;font-size:76px;font-weight:900;background:#111;color:#ffd400;padding:10px 36px;transform:rotate(-1.6deg);opacity:0;z-index:10}
+.item{position:absolute;left:130px;display:flex;align-items:center;gap:36px;opacity:0;z-index:10}
+.item .no{font-size:130px;font-weight:900;color:#ff3b30;text-shadow:8px 8px 0 #111;width:150px;flex:none;transform:rotate(-4deg)}
+.item .tx{background:#fff;border:7px solid #111;box-shadow:14px 14px 0 #111;font-size:52px;font-weight:900;padding:20px 40px;transform:skewX(-3deg)}
+/* SC3 数据 */
+#date{position:absolute;left:140px;top:120px;font-size:44px;font-weight:900;background:#111;color:#fff;padding:12px 30px;transform:rotate(-2deg);opacity:0;z-index:10}
+#cnt{position:absolute;left:110px;top:280px;font-size:230px;font-weight:900;color:#111;letter-spacing:-.02em;opacity:0;z-index:10}
+#cnt .up{color:#ff3b30;font-size:150px;vertical-align:60px;margin-right:20px}
+#star7{position:absolute;left:1180px;top:250px;font-size:88px;font-weight:900;color:#111;opacity:0;z-index:12}
+#warn{position:absolute;left:140px;top:640px;background:#111;color:#ffd400;font-size:60px;font-weight:900;padding:26px 46px;transform:rotate(-1.6deg);box-shadow:16px 16px 0 rgba(17,17,17,.25);opacity:0;z-index:10}
+#recall{position:absolute;left:150px;top:850px;font-size:36px;font-weight:700;opacity:0;z-index:10}
+/* SC4 收尾 */
+#panel{position:absolute;left:0;right:0;top:270px;height:520px;background:#111;z-index:10;opacity:0}
+#panel .t{position:absolute;left:50%;transform:translateX(-50%);top:100px;font-size:96px;font-weight:900;color:#fff;white-space:nowrap}
+#panel .t .y{color:#ffd400}
+#panel .m{position:absolute;left:50%;transform:translateX(-50%);top:270px;font-size:52px;font-weight:900;color:#111;background:#ffd400;padding:14px 44px;white-space:nowrap;opacity:0}
+#panel .s{position:absolute;left:50%;transform:translateX(-50%);bottom:60px;font-size:32px;color:rgba(255,255,255,.75);font-weight:700;letter-spacing:.3em;opacity:0}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:6px solid #111;border-radius:6px;padding:14px 36px;font-size:36px;font-weight:800;opacity:0;box-shadow:10px 10px 0 rgba(17,17,17,.85)}
+#fade{position:absolute;inset:0;background:#111;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="s5-impact-preview">
+  <div id="speed"></div><div class="bar" id="bar1"></div><div class="bar" id="bar2"></div>
+  <div class="burst" id="burst1"></div><div class="burst" id="burst2"></div>
+  <div id="kick">DeepSeek 新开源</div>
+  <div id="head"><span class="w">超级</span><span class="w">智能体</span><br/><span class="w red">原型</span><span class="w">来了！</span></div>
+  <div id="sub">dsh-superagent · 针对 GitHub 仓库</div>
+  <div id="lt">它是什么？</div>
+  <div class="item" id="i1" style="top:290px"><div class="no">1</div><div class="tx">监听仓库事件</div></div>
+  <div class="item" id="i2" style="top:460px;left:220px"><div class="no">2</div><div class="tx">接入飞书协作</div></div>
+  <div class="item" id="i3" style="top:630px"><div class="no">3</div><div class="tx">独立会话开工单</div></div>
+  <div class="item" id="i4" style="top:800px;left:220px"><div class="no">4</div><div class="tx">直接产出 Pull Request</div></div>
+  <div id="date">10.31 开源</div>
+  <div id="cnt"><span class="up">↗</span><span id="num">0</span></div>
+  <div id="star7">七天<br/>两万星！</div>
+  <div id="warn">注意！研究原型 · 非官方产品</div>
+  <div id="recall">大部分代码由智能体编写——上生产前，自己审查改造。</div>
+  <div id="panel">
+    <div class="t">GitHub 搜：<span class="y">dsh-superagent</span></div>
+    <div class="m">九篇编号文档 · 从理念到部署</div>
+    <div class="s">按顺序读就行</div>
+  </div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,6.00,"DeepSeek 开源了一个新东西：dsh-superagent，一个超级智能体原型。"],
+[6.50,12.40,"它是什么？一个针对 GitHub 仓库的主动式编程智能体，监听仓库事件，也能接入飞书。"],
+[12.50,18.50,"有人授权它干活，它就开一张工单，在自己的会话和目录里独立完成。"],
+[18.60,24.90,"再把结果发回原来的对话——比如直接给你一个 Pull Request。"],
+[25.40,30.30,"热度方面，仓库 10 月 31 号开源，七天破了两万星，MIT 协议。"],
+[30.40,39.80,"但要注意：官方明确说这是研究原型，不是官方产品，上生产前需要自己审查改造。"],
+[40.30,44.40,"九篇编号文档，从理念一直写到部署，按顺序读就行。"],
+[44.50,49.30,"项目地址在 GitHub，搜 dsh-superagent 就能找到。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=52;
+/* SC1 钩子：逐词砸入 + 闪光 + 抖屏 0-6.2 */
+tl.fromTo("#kick",{opacity:0,scale:2,rotation:6},{opacity:1,scale:1,rotation:-2,duration:0.3,ease:"power4.in"},0.45);
+var words=document.querySelectorAll("#head .w");
+words.forEach(function(w,i){
+ tl.fromTo(w,{opacity:0,scale:2.2,y:-60,rotation:i%2?7:-7},{opacity:1,scale:1,y:0,rotation:0,duration:0.32,ease:"power4.in"},0.8+i*0.32);
+ tl.fromTo(w,{x:0},{x:i%2?10:-10,duration:0.07,ease:"none",yoyo:true,repeat:3},0.8+i*0.32+0.32);});
+tl.fromTo("#burst1",{opacity:0,scale:0.2,rotation:-30},{opacity:1,scale:1,rotation:0,duration:0.3,ease:"back.out(2.2)"},1.75);
+tl.fromTo("#sub",{opacity:0,x:-160},{opacity:1,x:0,duration:0.4,ease:"power3.out"},2.9);
+tl.to("#root",{x:12,duration:0.05,ease:"none",yoyo:true,repeat:5},1.72);
+tl.to(["#kick","#head","#sub","#burst1"],{opacity:0,scale:0.9,y:-80,rotation:-4,duration:0.35,ease:"power3.in",stagger:0.04},5.85);
+/* SC2 列表：标题拍上，四条甩入 6.5-25.1 */
+tl.fromTo("#lt",{opacity:0,scale:1.8,rotation:3},{opacity:1,scale:1,rotation:-1.6,duration:0.3,ease:"power4.in"},6.6);
+tl.fromTo("#burst2",{opacity:0,scale:0.2,rotation:20},{opacity:1,scale:1,rotation:0,duration:0.28,ease:"back.out(2)"},6.9);
+[["#i1",9.3,-6],["#i2",11.2,4],["#i3",14.0,-5],["#i4",18.6,3]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,x:-420,rotation:p[2]-6},{opacity:1,x:0,rotation:0,duration:0.38,ease:"power3.in"},p[1]);});
+tl.to(["#lt","#burst2","#i1","#i2","#i3","#i4"],{opacity:0,y:-90,scale:0.85,duration:0.35,ease:"power3.in",stagger:0.04},24.85);
+/* SC3 数据：日期拍上 → 计数器飙 → 警示条砸下 25.4-40.1 */
+tl.fromTo("#date",{opacity:0,scale:2,rotation:2},{opacity:1,scale:1,rotation:-2,duration:0.3,ease:"power4.in"},25.45);
+var num={v:0};
+tl.fromTo("#cnt",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.3,ease:"back.out(1.8)"},25.9);
+tl.to(num,{v:20254,duration:2.2,ease:"power3.in",onUpdate:function(){document.getElementById("num").textContent=Math.round(num.v).toLocaleString();}},25.9);
+tl.fromTo("#star7",{opacity:0,scale:2.4,rotation:-12},{opacity:1,scale:1,rotation:-4,duration:0.32,ease:"back.out(2.4)"},28.3);
+tl.to("#root",{x:14,duration:0.05,ease:"none",yoyo:true,repeat:5},28.3);
+tl.fromTo("#warn",{opacity:0,y:-320,scale:1.1},{opacity:1,y:0,scale:1,duration:0.4,ease:"power3.in"},30.6);
+tl.to("#root",{x:10,duration:0.05,ease:"none",yoyo:true,repeat:5},30.95);
+tl.fromTo("#recall",{opacity:0,x:-60},{opacity:1,x:0,duration:0.4,ease:"power2.out"},32.6);
+tl.to(["#date","#cnt","#star7","#warn","#recall"],{opacity:0,y:-70,duration:0.35,ease:"power3.in",stagger:0.03},39.8);
+/* SC4 收尾：黑幕砸落 + 高亮章 40.3- */
+tl.fromTo("#panel",{opacity:0,y:-560},{opacity:1,y:0,duration:0.42,ease:"power3.in"},40.45);
+tl.to("#root",{x:12,duration:0.05,ease:"none",yoyo:true,repeat:5},40.87);
+tl.fromTo("#panel .m",{opacity:0,scale:2,rotation:-6},{opacity:1,scale:1,rotation:0,duration:0.3,ease:"power4.in"},44.6);
+tl.fromTo("#panel .s",{opacity:0},{opacity:1,duration:0.4},46.2);
+tl.fromTo("#panel .t",{scale:1},{scale:1.05,duration:0.5,ease:"sine.inOut",yoyo:true,repeat:3},45.5);
+tl.to("#fade",{opacity:1,duration:0.7,ease:"power2.in"},51.0);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["s5-impact-preview"]=tl;
+})();
+</script>
+</body></html>

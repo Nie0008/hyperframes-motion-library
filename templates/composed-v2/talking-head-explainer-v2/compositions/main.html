@@ -1,0 +1,358 @@
+<!doctype html>
+<!--
+  talking-head-explainer v2 · 多元素场景组合版 (1920x1080, 26s)
+
+  与 v1 同一口播文案、同一总时长；差别在场景组织：
+  - 每个场景 3~6 个元素同时在台，按"入场→保持→回应→退场"编舞，不再排队式单元素动画；
+  - 用画面关系表达内容关系：漏斗图形（开头流失）、对比卡+节奏条（新旧节奏）、
+    连接线（要点→论据）、聚合动画（三要点收拢成结论徽章）；
+  - 字幕改为 6 个独立元素，窗口互不重叠（消除 v1 的字幕交叠故障）；
+  - 关键词水印限定在内容舞台空区、置于卡片层之下，不再与要点卡抢读；
+  - 人物窗全程在场（声波持续律动），摘要阶段聚合为回应动作。
+  确定性：无随机、无时钟依赖；时长由末尾 set 标记。
+-->
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+  { "id": "headline", "type": "string", "role": "content", "label": "开场标题", "default": "为什么你的视频没人看完", "maxLength": 16 },
+  { "id": "speakerName", "type": "string", "role": "content", "label": "讲解人名字", "default": "阿聂", "maxLength": 8 },
+  { "id": "speakerRole", "type": "string", "role": "content", "label": "讲解人身份", "default": "视频增长顾问", "maxLength": 12 },
+  { "id": "statValue", "type": "string", "role": "content", "label": "钩子数字", "default": "90%", "maxLength": 6 },
+  { "id": "statLabel", "type": "string", "role": "content", "label": "钩子说明", "default": "视频死在开头三秒", "maxLength": 16 },
+  { "id": "p1", "type": "string", "role": "content", "label": "要点 1", "default": "前 3 秒没有钩子", "maxLength": 14 },
+  { "id": "p2", "type": "string", "role": "content", "label": "要点 2", "default": "节奏拖沓信息密度低", "maxLength": 14 },
+  { "id": "p3", "type": "string", "role": "content", "label": "要点 3", "default": "结尾没有行动号召", "maxLength": 14 },
+  { "id": "oldWay", "type": "string", "role": "content", "label": "旧做法", "default": "匀速念稿", "maxLength": 10 },
+  { "id": "newWay", "type": "string", "role": "content", "label": "新做法", "default": "15 秒一个小高潮", "maxLength": 12 },
+  { "id": "c1", "type": "string", "role": "content", "label": "字幕 1", "default": "90% 的视频死在开头三秒", "maxLength": 24 },
+  { "id": "c2", "type": "string", "role": "content", "label": "字幕 2", "default": "观众划走只需要一瞬间", "maxLength": 24 },
+  { "id": "c3", "type": "string", "role": "content", "label": "字幕 3", "default": "把最炸的信息放在最前面", "maxLength": 24 },
+  { "id": "c4", "type": "string", "role": "content", "label": "字幕 4", "default": "每 15 秒制造一次小高潮", "maxLength": 24 },
+  { "id": "c5", "type": "string", "role": "content", "label": "字幕 5", "default": "讲完价值要给下一步动作", "maxLength": 24 },
+  { "id": "c6", "type": "string", "role": "content", "label": "字幕 6", "default": "关注点赞收藏都要明确说", "maxLength": 24 },
+  { "id": "conclusion", "type": "string", "role": "content", "label": "结论", "default": "开头抓人 · 中段紧凑 · 结尾引导", "maxLength": 22 },
+  { "id": "cta", "type": "string", "role": "content", "label": "行动号召", "default": "关注看下期", "maxLength": 10 },
+  { "id": "accent", "type": "color", "role": "style", "label": "强调色", "default": "#ef4444" },
+  { "id": "ground", "type": "color", "role": "style", "label": "背景色", "default": "#131316" }
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>口播讲解 v2 · 多元素场景组合</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      body {
+        background: var(--ground, #131316);
+        color: #f4f4f6;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+      }
+      #th-root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      /* 顶部进度条 */
+      #th-progress { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: rgba(255,255,255,0.08); z-index: 40; }
+      #th-progress-fill { height: 100%; width: 0%; background: var(--accent, #ef4444); }
+      /* 人物窗（左侧，全程在场） */
+      #th-speaker { position: absolute; left: 110px; top: 190px; width: 420px; opacity: 0; z-index: 10; }
+      #th-avatar { width: 420px; height: 420px; border-radius: 48px; background:
+        radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent, #ef4444) 38%, #26262b), #202024 70%);
+        border: 6px solid color-mix(in srgb, var(--accent, #ef4444) 55%, transparent);
+        display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+      #th-avatar-wave { width: 100%; height: 120px; display: flex; align-items: flex-end; justify-content: center; gap: 14px; padding-bottom: 46px; }
+      .th-bar { width: 12px; border-radius: 6px; background: color-mix(in srgb, var(--accent, #ef4444) 85%, white); }
+      #th-name-card { margin-top: 22px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 20px 34px; }
+      #th-name { font-size: 40px; font-weight: 800; }
+      #th-role { font-size: 28px; opacity: 0.6; }
+      /* 内容舞台（右侧） */
+      #th-stage { position: absolute; left: 640px; right: 90px; top: 130px; bottom: 260px; z-index: 20; }
+      /* S1 钩子 */
+      #th-title { position: absolute; left: 40px; top: 60px; font-size: 92px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.14; }
+      #th-title .w { display: inline-block; opacity: 0; transform: translateY(46px); }
+      #th-title-rule { position: absolute; left: 46px; top: 340px; width: 0; height: 8px; background: var(--accent, #ef4444); border-radius: 4px; }
+      #th-stat { position: absolute; left: 46px; top: 420px; opacity: 0; display: flex; align-items: baseline; gap: 16px; }
+      #th-stat-value { font-size: 200px; font-weight: 800; color: var(--accent, #ef4444); line-height: 1; }
+      #th-stat-label { font-size: 42px; opacity: 0.8; }
+      /* 要点卡（S2-S4 逐个进入，保持在场） */
+      .th-point { position: absolute; left: 0; width: 100%; height: 130px; border-radius: 24px;
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
+        border-left: 10px solid var(--accent, #ef4444); display: flex; align-items: center; gap: 30px;
+        padding: 0 44px; opacity: 0; z-index: 22; }
+      .th-point-idx { font-size: 40px; color: var(--accent, #ef4444); font-weight: 800; flex: none; }
+      .th-point-text { font-size: 52px; font-weight: 700; }
+      /* 关键词水印（舞台空区，卡片层之下） */
+      #th-keyword { position: absolute; right: 20px; bottom: 10px; font-size: 210px; font-weight: 800;
+        color: var(--accent, #ef4444); opacity: 0; z-index: 5; letter-spacing: 0.05em; }
+      /* S2 漏斗图形（表达"开头流失"） */
+      #th-funnel { position: absolute; right: 60px; top: 300px; width: 480px; height: 300px; opacity: 0; z-index: 12;
+        display: flex; align-items: flex-end; gap: 26px; }
+      .fn-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+      .fn-bar { width: 100%; border-radius: 12px; background: linear-gradient(180deg, var(--accent, #ef4444), color-mix(in srgb, var(--accent, #ef4444) 35%, transparent)); transform: scaleY(0); transform-origin: bottom; }
+      .fn-num { font-size: 34px; font-weight: 700; opacity: 0; }
+      /* S3 对比组 */
+      #th-compare { position: absolute; right: 30px; top: 320px; width: 640px; height: 260px; opacity: 0; z-index: 12; display: flex; gap: 24px; align-items: stretch; }
+      .cmp-card { flex: 1; border-radius: 24px; padding: 30px 32px; position: relative; }
+      .cmp-old { background: rgba(255,255,255,0.05); border: 1.5px dashed rgba(255,255,255,0.25); }
+      .cmp-new { background: color-mix(in srgb, var(--accent, #ef4444) 14%, transparent); border: 2px solid var(--accent, #ef4444); }
+      .cmp-label { font-size: 30px; opacity: 0.6; margin-bottom: 14px; }
+      .cmp-title { font-size: 44px; font-weight: 800; }
+      .cmp-rhythm { margin-top: 22px; height: 34px; display: flex; align-items: flex-end; gap: 8px; }
+      .cmp-rhythm i { flex: 1; border-radius: 5px; background: rgba(255,255,255,0.18); height: 12px; }
+      .cmp-new .cmp-rhythm i.hot { background: var(--accent, #ef4444); }
+      #th-arrow { position: absolute; right: 660px; top: 430px; opacity: 0; z-index: 13; font-size: 54px; color: var(--accent, #ef4444); font-weight: 800; }
+      /* 要点→论据 连接线 */
+      #th-link1 { position: absolute; left: 10px; top: 150px; z-index: 11; opacity: 0; }
+      /* S4 CTA 演示 */
+      #th-cta-demo { position: absolute; right: 80px; top: 330px; width: 520px; height: 280px; opacity: 0; z-index: 12;
+        border-radius: 28px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+      #th-cta-btn { position: relative; font-size: 44px; font-weight: 800; color: #16161a; background: var(--accent, #ef4444);
+        border-radius: 999px; padding: 22px 70px; overflow: visible; }
+      #th-cta-ripple { position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px;
+        border: 4px solid var(--accent, #ef4444); border-radius: 50%; opacity: 0; }
+      #th-cta-bubble { position: absolute; right: 90px; top: 40px; background: #fff; color: #16161a; font-size: 34px;
+        font-weight: 800; border-radius: 18px; padding: 12px 26px; opacity: 0; }
+      #th-cta-bubble::after { content: ""; position: absolute; left: 34px; bottom: -12px; border: 12px solid transparent; border-top-color: #fff; border-bottom: 0; }
+      /* S5 归纳聚合 */
+      #th-summon { position: absolute; left: 0; top: 40px; width: 100%; height: 500px; z-index: 24; opacity: 0; }
+      #th-conclusion-card { position: absolute; left: 50%; top: 150px; transform: translateX(-50%);
+        background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 32px;
+        padding: 54px 80px; font-size: 64px; font-weight: 800; white-space: nowrap; }
+      #th-conclusion-badge { position: absolute; left: 50%; top: 60px; transform: translateX(-50%) scale(0);
+        width: 96px; height: 96px; }
+      /* 字幕（6 个独立元素，窗口不重叠） */
+      #th-caption-zone { position: absolute; left: 0; right: 0; bottom: 60px; height: 120px; z-index: 30; }
+      .th-cap { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap;
+        background: rgba(0,0,0,0.62); border-radius: 18px; padding: 22px 56px; font-size: 45px; font-weight: 600;
+        opacity: 0; }
+      /* CTA 终幕按钮 */
+      #th-cta-final { position: absolute; left: 640px; right: 90px; top: 700px; display: flex; justify-content: center; z-index: 26; }
+      #th-cta-final-btn { font-size: 50px; font-weight: 800; color: #16161a; background: var(--accent, #ef4444);
+        border-radius: 999px; padding: 30px 96px; opacity: 0; }
+      /* 结尾暗角 */
+      #th-fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="th-root"
+      data-composition-id="talking-head-explainer-v2"
+      data-width="1920"
+      data-height="1080"
+      data-duration="26"
+    >
+      <div id="th-progress"><div id="th-progress-fill"></div></div>
+
+      <div id="th-speaker">
+        <div id="th-avatar"><div id="th-avatar-wave"></div></div>
+        <div id="th-name-card"><div id="th-name"></div><div id="th-role"></div></div>
+      </div>
+
+      <div id="th-stage">
+        <!-- S1 钩子：标题 + 数字 + 人物窗（三个元素同台入场） -->
+        <div id="th-title"></div>
+        <div id="th-title-rule"></div>
+        <div id="th-stat"><div id="th-stat-value"></div><div id="th-stat-label"></div></div>
+
+        <!-- 关键词水印（舞台空区、卡片层下） -->
+        <div id="th-keyword"></div>
+
+        <!-- S2 问题段：要点01 + 漏斗 -->
+        <div class="th-point" id="th-point1" style="top: 0;"><span class="th-point-idx">01</span><span class="th-point-text" id="th-p1t"></span></div>
+        <div id="th-funnel">
+          <div class="fn-col"><div class="fn-num">100%</div><div class="fn-bar" style="height: 240px;"></div></div>
+          <div class="fn-col"><div class="fn-num">62%</div><div class="fn-bar" style="height: 150px;"></div></div>
+          <div class="fn-col"><div class="fn-num">21%</div><div class="fn-bar" style="height: 66px;"></div></div>
+        </div>
+
+        <!-- S3 方法段：要点02 + 对比组 + 箭头 + 连线 -->
+        <div class="th-point" id="th-point2" style="top: 160px;"><span class="th-point-idx">02</span><span class="th-point-text" id="th-p2t"></span></div>
+        <svg id="th-link1" width="120" height="240" viewBox="0 0 120 240">
+          <path id="th-link1-path" d="M14 0 C 14 120, 106 120, 106 236" fill="none" stroke="var(--accent, #ef4444)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/>
+        </svg>
+        <div id="th-compare">
+          <div class="cmp-card cmp-old"><div class="cmp-label">旧做法</div><div class="cmp-title" id="th-oldt"></div>
+            <div class="cmp-rhythm"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="cmp-card cmp-new"><div class="cmp-label">新做法</div><div class="cmp-title" id="th-newt"></div>
+            <div class="cmp-rhythm"><i class="hot"></i><i></i><i></i><i class="hot"></i><i></i><i></i><i class="hot"></i><i></i></div></div>
+        </div>
+        <div id="th-arrow">→</div>
+
+        <!-- S4 号召段：要点03 + CTA 演示 -->
+        <div class="th-point" id="th-point3" style="top: 320px;"><span class="th-point-idx">03</span><span class="th-point-text" id="th-p3t"></span></div>
+        <div id="th-cta-demo">
+          <div id="th-cta-btn"><span id="th-cta-btn-t"></span><div id="th-cta-ripple"></div></div>
+          <div id="th-cta-bubble">+1 关注</div>
+        </div>
+
+        <!-- S5 归纳：三卡聚合 + 结论卡 + 终幕 CTA -->
+        <div id="th-summon">
+          <svg id="th-conclusion-badge" viewBox="0 0 96 96" fill="none">
+            <circle cx="48" cy="48" r="44" stroke="var(--accent, #ef4444)" stroke-width="6"/>
+            <path id="th-sum-check" d="M26 50 L42 66 L70 32" stroke="var(--accent, #ef4444)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div id="th-conclusion-card"></div>
+        </div>
+      </div>
+
+      <div id="th-cta-final"><div id="th-cta-final-btn"></div></div>
+
+      <div id="th-caption-zone"></div>
+      <div id="th-fade"></div>
+    </div>
+
+    <script>
+      (function () {
+        function readVars() {
+          var out = {};
+          try {
+            var raw = document.documentElement.getAttribute("data-composition-variables") || "[]";
+            JSON.parse(raw).forEach(function (v) { out[v.id] = v.default; });
+          } catch (e) {}
+          return out;
+        }
+        var V = readVars();
+        document.getElementById("th-name").textContent = V.speakerName;
+        document.getElementById("th-role").textContent = V.speakerRole;
+        document.getElementById("th-stat-value").textContent = V.statValue;
+        document.getElementById("th-stat-label").textContent = V.statLabel;
+        document.getElementById("th-p1t").textContent = V.p1;
+        document.getElementById("th-p2t").textContent = V.p2;
+        document.getElementById("th-p3t").textContent = V.p3;
+        document.getElementById("th-oldt").textContent = V.oldWay;
+        document.getElementById("th-newt").textContent = V.newWay;
+        document.getElementById("th-conclusion-card").textContent = V.conclusion;
+        document.getElementById("th-cta-btn-t").textContent = V.cta;
+        document.getElementById("th-cta-final-btn").textContent = V.cta;
+
+        /* 标题逐字 */
+        var titleEl = document.getElementById("th-title");
+        var words = String(V.headline || "").split("");
+        var wordEls = [];
+        words.forEach(function (ch) {
+          var s = document.createElement("span");
+          s.className = "w";
+          s.textContent = ch;
+          titleEl.appendChild(s);
+          wordEls.push(s);
+        });
+
+        /* 声波条（固定高度序列） */
+        var wave = document.getElementById("th-avatar-wave");
+        var bars = [];
+        [34, 58, 76, 52, 40, 66, 82, 48, 36, 62, 78, 44].forEach(function (h) {
+          var b = document.createElement("div");
+          b.className = "th-bar";
+          b.style.height = h + "px";
+          wave.appendChild(b);
+          bars.push(b);
+        });
+
+        /* 6 条独立字幕（窗口互不重叠：前一条完全退出后一条才进入） */
+        var caps = [V.c1, V.c2, V.c3, V.c4, V.c5, V.c6];
+        var capWindows = [[1.2, 4.3], [4.9, 8.6], [9.4, 12.6], [13.2, 16.9], [17.4, 20.4], [21.2, 24.4]];
+        var capZone = document.getElementById("th-caption-zone");
+        var capEls = caps.map(function (t) {
+          var d = document.createElement("div");
+          d.className = "th-cap";
+          d.textContent = t;
+          capZone.appendChild(d);
+          return d;
+        });
+
+        /* 勾徽章路径长度 */
+        var check = document.getElementById("th-sum-check");
+        var checkLen = check.getTotalLength();
+        check.style.strokeDasharray = checkLen;
+        check.style.strokeDashoffset = checkLen;
+
+        var tl = gsap.timeline({ paused: true });
+        var DUR = 26;
+
+        /* ============ S1 钩子 0–3.2：标题+数字+人物窗 三元素编舞 ============ */
+        tl.fromTo("#th-progress-fill", { width: "0%" }, { width: "100%", duration: DUR - 0.2, ease: "none" }, 0.1);
+        tl.fromTo("#th-speaker", { opacity: 0, x: -90 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 0.35);
+        bars.forEach(function (b, i) {
+          tl.fromTo(b, { scaleY: 0.4 }, { scaleY: 1, duration: 0.62, repeat: 40, yoyo: true, ease: "sine.inOut" }, 0.5 + (i % 4) * 0.16);
+        });
+        wordEls.forEach(function (s, i) {
+          tl.to(s, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.15 + i * 0.055);
+        });
+        tl.fromTo("#th-title-rule", { width: 0 }, { width: 420, duration: 0.5, ease: "power2.inOut" }, 0.15 + words.length * 0.055);
+        /* 数字砸落（与标题下划线重叠期开始，属编舞内的第二声部） */
+        tl.fromTo("#th-stat", { opacity: 0, y: 90, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 0.9);
+        /* S1→S2 过渡：标题完全退场，数字角标收进舞台内安全位 */
+        tl.to(wordEls, { opacity: 0, duration: 0.45, ease: "power2.inOut", stagger: 0.01 }, 2.9);
+        tl.to("#th-title-rule", { opacity: 0, duration: 0.35 }, 2.9);
+        tl.to("#th-stat", { top: 30, scale: 0.34, duration: 0.7, ease: "power3.inOut" }, 3.0);
+        tl.to("#th-stat", { opacity: 0, duration: 0.3 }, 8.7);
+
+        /* ============ S2 问题段 3.2–9.2：要点01 + 漏斗 + 水印 + 字幕 ============ */
+        tl.fromTo("#th-point1", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 3.5);
+        tl.set("#th-keyword", { textContent: "钩子" }, 3.6);
+        tl.fromTo("#th-keyword", { opacity: 0, scale: 0.7 }, { opacity: 0.14, scale: 1, duration: 0.6, ease: "power2.out" }, 3.7);
+        tl.fromTo("#th-funnel", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 4.1);
+        tl.to("#th-funnel .fn-bar", { scaleY: 1, duration: 0.6, ease: "power3.out", stagger: 0.22 }, 4.3);
+        tl.to("#th-funnel .fn-num", { opacity: 0.85, duration: 0.3, stagger: 0.22 }, 4.9);
+        /* 人物窗回应：轻微前倾强调 */
+        tl.to("#th-speaker", { scale: 1.03, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.2);
+
+        /* ============ S3 方法段 9.2–15：要点02 + 对比组 + 连线 ============ */
+        /* S2 论据退场，避免与对比组叠影 */
+        tl.to("#th-funnel", { opacity: 0, y: -40, duration: 0.4, ease: "power2.in" }, 8.9);
+        tl.set("#th-keyword", { textContent: "节奏" }, 9.3);
+        tl.to("#th-keyword", { opacity: 0, duration: 0.3 }, 9.2);
+        tl.fromTo("#th-keyword", { opacity: 0, scale: 0.7 }, { opacity: 0.14, scale: 1, duration: 0.6, ease: "power2.out" }, 9.7);
+        tl.fromTo("#th-point2", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 9.5);
+        tl.fromTo("#th-link1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 10.1);
+        tl.to("#th-link1-path", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 10.1);
+        tl.fromTo("#th-compare", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 10.5);
+        tl.fromTo("#th-arrow", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 10.9);
+        /* 新做法节奏条逐格点亮（表达"每15秒一次高潮"） */
+        tl.to(".cmp-new .cmp-rhythm i.hot", { height: 34, duration: 0.28, ease: "back.out(2)", stagger: 0.35 }, 11.2);
+        tl.to("#th-speaker", { scale: 1.03, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 10.6);
+
+        /* ============ S4 号召段 15–20.6：要点03 + CTA 演示 ============ */
+        /* S3 论据退场（对比组、箭头、连线），给 CTA 演示腾出舞台 */
+        tl.to("#th-compare", { opacity: 0, y: -40, duration: 0.4, ease: "power2.in" }, 14.5);
+        tl.to("#th-arrow", { opacity: 0, x: 30, duration: 0.35 }, 14.5);
+        tl.to("#th-link1", { opacity: 0, duration: 0.3 }, 14.4);
+        tl.set("#th-keyword", { textContent: "号召" }, 15.1);
+        tl.to("#th-keyword", { opacity: 0, duration: 0.3 }, 15.0);
+        tl.fromTo("#th-keyword", { opacity: 0, scale: 0.7 }, { opacity: 0.14, scale: 1, duration: 0.6, ease: "power2.out" }, 15.6);
+        tl.fromTo("#th-point3", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 15.3);
+        tl.fromTo("#th-cta-demo", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 15.9);
+        tl.to("#th-cta-btn", { scale: 1.08, duration: 0.35, yoyo: true, repeat: 1, ease: "power2.inOut" }, 16.6);
+        tl.fromTo("#th-cta-ripple", { opacity: 0.85, scale: 0.3 }, { opacity: 0, scale: 1.8, duration: 0.55, ease: "power2.out" }, 16.95);
+        tl.fromTo("#th-cta-bubble", { opacity: 0, y: 26, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 17.25);
+        tl.to("#th-speaker", { scale: 1.03, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 16.0);
+
+        /* ============ S5 归纳 20.6–26：三卡聚合 + 结论 + 终幕 CTA ============ */
+        tl.to("#th-keyword", { opacity: 0, duration: 0.3 }, 20.5);
+        tl.to("#th-cta-demo", { opacity: 0, y: -30, duration: 0.4, ease: "power2.in" }, 20.8);
+        /* 三张要点卡向中心收拢（聚合成结论） */
+        tl.to("#th-point1", { x: 120, y: 190, scale: 0.6, opacity: 0, duration: 0.7, ease: "power3.in" }, 21.0);
+        tl.to("#th-point2", { x: 120, y: 60, scale: 0.6, opacity: 0, duration: 0.7, ease: "power3.in" }, 21.08);
+        tl.to("#th-point3", { x: 120, y: -70, scale: 0.6, opacity: 0, duration: 0.7, ease: "power3.in" }, 21.16);
+        tl.fromTo("#th-summon", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 21.6);
+        tl.fromTo("#th-conclusion-badge", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, 21.7);
+        tl.to(check, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 22.0);
+        tl.fromTo("#th-conclusion-card", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 21.9);
+        tl.fromTo("#th-cta-final-btn", { opacity: 0, y: 56 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 22.6);
+        tl.to("#th-speaker", { scale: 1.06, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, 22.8);
+        tl.to("#th-fade", { opacity: 1, duration: 0.8, ease: "power2.in" }, 25.0);
+
+        /* 字幕：独立元素，窗口互不重叠 */
+        capEls.forEach(function (el, i) {
+          var w = capWindows[i];
+          tl.fromTo(el, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, w[0]);
+          tl.to(el, { opacity: 0, y: -14, duration: 0.26, ease: "power2.in" }, w[1]);
+        });
+
+        tl.set({}, {}, DUR);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["talking-head-explainer-v2"] = tl;
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- 场景模板：学习方法 · S6 极简杂志语言 · 20s
+     序列：提问钩子 → 原理句（居中）→ 三方法行 → 金句细框。
+     配音：say Tingting 离线 6 句 18.10s。确定性时间线。 -->
+<html lang="zh-CN" data-composition-id="gs-s6" data-width="1920" data-height="1080" data-duration="20">
+<head><meta charset="UTF-8"/><title>学习方法模板 · S6</title>
+<script src="../../styles/S6-minimal-serif/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#faf7f2;color:#1a1a1a;font-family:"Songti SC","STSongti-SC","STSong",Georgia,"Times New Roman",serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.hair{position:absolute;left:120px;right:120px;height:1px;background:rgba(26,26,26,.16)}
+#hairTop{top:96px}
+#folio{position:absolute;left:120px;top:56px;font-size:20px;letter-spacing:.42em;color:rgba(26,26,26,.5)}
+#pgno{position:absolute;right:120px;top:56px;font-size:20px;letter-spacing:.3em;color:rgba(26,26,26,.5)}
+#kick{position:absolute;left:124px;top:250px;font-family:"PingFang SC",sans-serif;font-size:22px;letter-spacing:.5em;color:#c8102e;font-weight:600;opacity:0}
+#head{position:absolute;left:120px;top:330px;font-size:116px;font-weight:600;line-height:1.4;opacity:0}
+#head em{font-style:normal;color:#c8102e}
+#why{position:absolute;left:0;right:0;top:400px;text-align:center;font-size:76px;font-weight:600;opacity:0}
+#why b{color:#c8102e;font-weight:600}
+.mrow{position:absolute;left:120px;right:120px;height:140px;display:flex;align-items:baseline;gap:50px;opacity:0}
+.mrow .ix{font-size:28px;color:#c8102e;letter-spacing:.18em;width:66px;flex:none}
+.mrow .tx{font-size:52px;font-weight:600}
+#r1{top:280px}
+#hair1{top:430px}
+#r2{top:450px}
+#hair2{top:600px}
+#r3{top:620px}
+#quote{position:absolute;left:360px;right:360px;top:330px;height:400px;border:1px solid rgba(26,26,26,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;opacity:0}
+#quote .qm{font-size:110px;color:#c8102e;line-height:.5}
+#quote .t{font-size:76px;font-weight:600;text-align:center;line-height:1.5}
+#quote .t em{font-style:normal;color:#c8102e}
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"PingFang SC",sans-serif;font-size:32px;font-weight:500;color:rgba(26,26,26,.85);background:rgba(250,247,242,.92);border-bottom:1px solid rgba(26,26,26,.25);padding:12px 30px 14px;opacity:0}
+#fade{position:absolute;inset:0;background:#faf7f2;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="gs-s6">
+  <div class="hair" id="hairTop"></div>
+  <div id="folio">STUDY · METHOD</div><div id="pgno">08 — QUIET</div>
+  <div id="kick">学习方法 · 输出</div>
+  <div id="head">为什么看懂了，<br/>一做题就<em>废？</em></div>
+  <div id="why">看懂是<b>输入</b>，会做是<b>输出</b>。</div>
+  <div class="mrow" id="r1"><div class="ix">01</div><div class="tx">合上书，凭记忆复述三分钟</div></div>
+  <div class="hair" id="hair1"></div>
+  <div class="mrow" id="r2"><div class="ix">02</div><div class="tx">错题只抄题干，第二天重做</div></div>
+  <div class="hair" id="hair2"></div>
+  <div class="mrow" id="r3"><div class="ix">03</div><div class="tx">每周，给自己出一张卷子</div></div>
+  <div id="quote"><div class="qm">“</div>
+    <div class="t">输出，<br/>才是最深的<em>输入</em>。</div></div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,2.77,"为什么看懂了，一做题就废？"],[2.77,5.67,"因为看懂是输入，会做是输出。"],[5.67,9.30,"学完立刻合上书，凭记忆复述三分钟。"],[9.30,12.10,"错题只抄题干，第二天重做。"],[12.10,14.49,"每周，给自己出一张卷子。"],[14.49,16.68,"输出，才是最深的输入。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=20;
+tl.fromTo("#kick",{opacity:0,y:12},{opacity:1,y:0,duration:0.7,ease:"power2.out"},0.5);
+tl.fromTo("#head",{opacity:0,y:26,letterSpacing:"0.06em"},{opacity:1,y:0,letterSpacing:"0.01em",duration:0.9,ease:"power2.out"},0.9);
+tl.to(["#kick","#head"],{opacity:0,y:-18,duration:0.5,ease:"power2.in",stagger:0.04},2.55);
+tl.fromTo("#why",{opacity:0,y:20},{opacity:1,y:0,duration:0.7,ease:"power2.out"},2.8);
+tl.to("#why",{opacity:0,y:-14,duration:0.45,ease:"power2.in"},5.25);
+[["#r1",5.7,"#hair1"],["#r2",9.35,"#hair2"],["#r3",12.15,null]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:22},{opacity:1,y:0,duration:0.65,ease:"power2.out"},p[1]);
+ if(p[2])tl.fromTo(p[2],{scaleX:0,transformOrigin:"left"},{scaleX:1,duration:0.6,ease:"power2.inOut"},p[1]+0.25);});
+tl.to(["#r1","#r2","#r3","#hair1","#hair2"],{opacity:0,y:-16,duration:0.45,ease:"power2.in",stagger:0.03},14.0);
+tl.fromTo("#quote",{opacity:0,y:22},{opacity:1,y:0,duration:0.8,ease:"power2.out"},14.55);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:0.9,ease:"power2.in"},18.6);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:12},{opacity:1,y:0,duration:0.3,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.24},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["gs-s6"]=tl;
+})();
+</script>
+</body></html>

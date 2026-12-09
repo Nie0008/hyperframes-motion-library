@@ -1,0 +1,227 @@
+<!doctype html>
+<!-- S3 · 鲜活贴纸 Vivid Sticker —— 样式预览 47.5s
+     人物框：右上"贴纸相框"（胶带+倾斜），数据幕被"甩出"离场，内容全宽重排。
+     结构差异：卡片=厚墨边+硬投影+交替旋转；入场全部 back.out 过冲；标题带错位印刷阴影；
+     转场=贴纸"拍上"与"甩出"。漂浮装饰点层永动。确定性时间线。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<title>S3 · Vivid Sticker</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#fff1cf;color:#17130c;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#deco{position:absolute;inset:0;z-index:2;pointer-events:none}
+.fl{position:absolute;opacity:0}
+#stripes{position:absolute;inset:0;z-index:1;opacity:.5;background:repeating-linear-gradient(-24deg,transparent 0 46px,rgba(255,61,129,.05) 46px 92px)}
+/* 贴纸相框人物 */
+#spk{position:absolute;right:110px;top:100px;width:300px;z-index:40;opacity:0;transform:rotate(2.2deg)}
+#spk .frame{width:300px;height:300px;border-radius:26px;border:7px solid #17130c;background:radial-gradient(circle at 50% 30%,#ffd9e8,#ffe9b6 78%);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:12px 12px 0 rgba(23,19,12,.9);position:relative}
+#spk .tape{position:absolute;left:50%;top:-16px;width:120px;height:34px;margin-left:-60px;background:rgba(158,240,26,.85);transform:rotate(-4deg);border:3px solid #17130c;border-radius:4px;z-index:2}
+#spk .w{width:100%;height:90px;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding-bottom:22px}
+#spk .bar{width:11px;border-radius:5px;background:#ff3d81}
+#spk .nm{margin-top:16px;display:inline-block;background:#17130c;color:#fff1cf;font-size:24px;font-weight:800;padding:8px 22px;border-radius:12px;transform:rotate(-1.6deg)}
+/* 舞台 */
+#stage{position:absolute;left:110px;right:520px;top:130px;bottom:230px;z-index:20;transition:none}
+#stage.full{right:110px}
+/* SC-A */
+#kick{display:inline-block;position:absolute;left:6px;top:8px;background:#17130c;color:#9ef01a;font-size:27px;font-weight:800;padding:9px 26px;border-radius:14px;transform:rotate(-1.6deg);opacity:0}
+#head{position:absolute;left:2px;top:96px;font-size:122px;font-weight:800;line-height:1.1;color:#17130c;text-shadow:7px 7px 0 #ff3d81}
+#head .w{display:inline-block;opacity:0;transform:translateY(50px) scale(.7)}
+#badges{position:absolute;left:8px;top:470px;display:flex;gap:26px;opacity:0}
+.bd{font-size:30px;font-weight:800;background:#fff;border:5px solid #17130c;border-radius:16px;padding:12px 28px;box-shadow:8px 8px 0 rgba(23,19,12,.9)}
+.bd.y{background:#9ef01a;transform:rotate(-2deg)}
+.bd.m{background:#ff3d81;color:#fff;transform:rotate(1.6deg)}
+/* SC-B 贴纸卡 */
+.scard{position:absolute;width:560px;border:6px solid #17130c;border-radius:24px;background:#fff;box-shadow:12px 12px 0 rgba(23,19,12,.9);padding:34px 38px;opacity:0}
+.scard .no{display:inline-block;background:#ff3d81;color:#fff;font-size:30px;font-weight:800;border-radius:12px;padding:6px 20px;border:4px solid #17130c;transform:rotate(-3deg)}
+.scard .t{font-size:44px;font-weight:800;margin-top:18px;line-height:1.3}
+.scard .ck{position:absolute;right:-24px;top:-26px;width:64px;height:64px;border-radius:50%;background:#9ef01a;border:5px solid #17130c;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;opacity:0}
+#s1{left:0;top:110px;transform:rotate(-1.6deg)}
+#s2{left:640px;top:110px;transform:rotate(1.4deg)}
+#s3{left:320px;top:420px;transform:rotate(-1deg)}
+#pr-b{position:absolute;left:8px;top:6px;font-size:52px;font-weight:800;opacity:0;text-shadow:5px 5px 0 rgba(255,61,129,.5)}
+/* SC-C 图表（贴纸风） */
+#chart3{position:absolute;left:0;top:0;width:100%;background:#fff;border:7px solid #17130c;border-radius:30px;box-shadow:16px 16px 0 rgba(23,19,12,.9);padding:30px 42px 20px;opacity:0;transform:rotate(-.8deg)}
+#chart3 .hd{display:flex;justify-content:space-between;align-items:flex-start}
+#chart3 .ti{font-size:32px;font-weight:800}
+#chart3 .su{font-size:20px;color:rgba(23,19,12,.55);margin-top:6px}
+#big3{background:#9ef01a;border:5px solid #17130c;border-radius:18px;padding:10px 26px;transform:rotate(1.8deg);text-align:center}
+#big3 .v{font-size:66px;font-weight:800;font-variant-numeric:tabular-nums}
+#big3 .l{font-size:20px;font-weight:800}
+#w3{position:relative;margin-top:10px;width:100%;height:280px}
+#c3{position:absolute;inset:0;overflow:visible}
+.msk{position:absolute;background:#17130c;color:#fff1cf;font-size:20px;font-weight:800;border-radius:12px;padding:4px 16px;opacity:0;transform:rotate(-2deg);white-space:nowrap}
+#rip3{position:absolute;width:18px;height:18px;margin:-9px;border:4px solid #ff3d81;border-radius:50%;opacity:0}
+#pts3{position:absolute;width:0;height:0}
+.pt3{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#ff3d81;border:2.5px solid #17130c;opacity:0}
+/* SC-D 贴纸堆结论 */
+#pile{position:absolute;left:40px;right:40px;top:150px;height:420px;opacity:0}
+.pk{position:absolute;border:6px solid #17130c;border-radius:28px;background:#fff;box-shadow:14px 14px 0 rgba(23,19,12,.9)}
+#pk1{left:60px;top:50px;width:80%;height:320px;transform:rotate(-1.6deg);background:#ffd9e8}
+#pk2{left:18%;top:110px;width:82%;height:300px;transform:rotate(1.2deg);background:#fff;display:flex;align-items:center;justify-content:center;padding:0 70px}
+#pk2 .t{font-size:56px;white-space:nowrap;}font-weight:800;line-height:1.4}
+#pk2 .t span{color:#ff3d81}
+#ck-big{position:absolute;right:-30px;top:-40px;width:110px;height:110px;border-radius:50%;background:#9ef01a;border:6px solid #17130c;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;transform:rotate(8deg);opacity:0}
+#cta3{position:absolute;left:0;right:0;top:592px;display:flex;justify-content:center;z-index:22}
+#cta3 .b{font-size:44px;font-weight:800;background:#ff3d81;color:#fff;border:6px solid #17130c;border-radius:22px;padding:24px 78px;box-shadow:12px 12px 0 rgba(23,19,12,.9);transform:rotate(-1.2deg);opacity:0}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:104px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:5px solid #17130c;border-radius:16px;padding:15px 42px;font-size:38px;font-weight:800;opacity:0;box-shadow:8px 8px 0 rgba(23,19,12,.85)}
+#fade{position:absolute;inset:0;background:#17130c;opacity:0;pointer-events:none;z-index:80}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="s3-sticker" data-width="1920" data-height="1080" data-duration="47.5">
+  <div id="stripes"></div><div id="deco"></div>
+
+  <div id="spk">
+    <div class="frame"><div class="tape"></div><div class="w"></div></div>
+    <div class="nm">阿聂 · AI 工具链观察</div>
+  </div>
+
+  <div id="stage">
+    <!-- SC-A -->
+    <div id="kick">DEEPSEEK 开源 · 新东西！</div>
+    <div id="head"></div>
+    <div id="badges"><div class="bd y">MIT License</div><div class="bd m">TypeScript · research prototype</div></div>
+    <!-- SC-B -->
+    <div id="pr-b">设计原则，拍在桌上：</div>
+    <div class="scard" id="s1"><span class="no">1</span><div class="t">占用尽可能少的<br/>人类注意力</div><div class="ck">✓</div></div>
+    <div class="scard" id="s2"><span class="no">2</span><div class="t">只在被请求或规则允许时行动，干活时安静</div><div class="ck">✓</div></div>
+    <div class="scard" id="s3"><span class="no">3</span><div class="t">有人要拍板、或结果可用时才说话</div><div class="ck">✓</div></div>
+    <!-- SC-C -->
+    <div id="chart3">
+      <div class="hd">
+        <div><div class="ti">GitHub ★ 增长曲线</div>
+        <div class="su">真实锚点：开源首日 0 ★（10-31）→ 20,254 ★（11-07 查询）；中间趋势为示意</div></div>
+        <div id="big3"><div class="v">★ <span id="sn3">0</span></div><div class="l">七天破两万！</div></div>
+      </div>
+      <div id="w3"><svg id="c3" width="1180" height="280" viewBox="0 0 1180 280"></svg><div id="msk"></div><div id="rip3"></div><div id="pts3"></div></div>
+    </div>
+    <!-- SC-D -->
+    <div id="pile">
+      <div class="pk" id="pk1"></div>
+      <div class="pk" id="pk2"><div class="t">少占用一点注意力，<span>多产出一点价值</span></div><div id="ck-big">✓</div></div>
+    </div>
+    <div id="cta3"><div class="b">GitHub 搜 · dsh-superagent</div></div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+/* 漂浮装饰（固定种子） */
+var seed=7;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+var deco=document.getElementById("deco"),fls=[];
+for(var i=0;i<16;i++){var d=document.createElement("div");d.className="fl";
+ d.style.left=(rnd()*1800)+"px";d.style.top=(rnd()*1000)+"px";
+ var s2=10+rnd()*22;d.style.width=s2+"px";d.style.height=s2+"px";
+ d.style.borderRadius=rnd()>.5?"50%":"6px";d.style.border="3px solid "+(rnd()>.5?"#ff3d81":"#17130c");
+ d.style.background=rnd()>.6?"#9ef01a":"transparent";deco.appendChild(d);fls.push(d);}
+/* 标题逐词 */
+var h=document.getElementById("head");
+"DeepSeek 开源\n超级智能体原型".split("\n").forEach(function(line,li){
+ line.split(" ").forEach(function(word){
+  var s=document.createElement("span");s.className="w";s.style.display="inline-block";
+  s.textContent=word;s.style.marginRight="26px";h.appendChild(s);
+ });h.appendChild(document.createElement("br"));
+});
+/* 声波 */
+var w=document.getElementById("spk").querySelector(".w"),bars=[];
+[26,42,56,38,30,46,58,34].forEach(function(x){var b=document.createElement("div");b.className="bar";b.style.height=x+"px";w.appendChild(b);bars.push(b);});
+/* 图表（贴纸风） */
+var CH={L:64,R:22,T:12,B:34,W:1180,H:280,DAYS:7,MAXV:22000};
+CH.pw=CH.W-CH.L-CH.R;CH.ph=CH.H-CH.T-CH.B;
+function X(i){return CH.L+i*CH.pw/7;}function Y(v){return CH.T+CH.ph-(v/CH.MAXV)*CH.ph;}
+var svg=document.getElementById("c3"),NS="http://www.w3.org/2000/svg";
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+[0,5000,10000,15000,20000].forEach(function(v){var y=Y(v);
+ el("line",{x1:CH.L,y1:y,x2:CH.W-CH.R,y2:y,stroke:"rgba(23,19,12,.22)","stroke-width":2.5});
+ var t=el("text",{x:CH.L-10,y:y+6,"text-anchor":"end",fill:"rgba(23,19,12,.6)","font-size":18,"font-weight":"800"});t.textContent=v?v/1000+"k":"0";});
+["10-31","11-02","11-04","11-06","11-07"].forEach(function(d,k){var i=[0,2,4,6,7][k];var t=el("text",{x:X(i),y:CH.H-8,"text-anchor":"middle",fill:"rgba(23,19,12,.6)","font-size":18,"font-weight":"800"});t.textContent=d;});
+var pts=[];for(var i2=0;i2<=7;i2++)pts.push([X(i2),Y(Math.round(20254*Math.pow(i2/7,2.8)))]);
+var d="M"+pts[0][0]+" "+pts[0][1];for(var j=1;j<pts.length;j++){var dx=(pts[j][0]-pts[j-1][0])/2;d+=" C"+(pts[j-1][0]+dx)+" "+pts[j-1][1]+" "+(pts[j][0]-dx)+" "+pts[j][1]+" "+pts[j][0]+" "+pts[j][1];}
+var defs=el("defs",{});var g=el("linearGradient",{id:"g3",x1:0,y1:0,x2:0,y2:1},defs);
+el("stop",{offset:"0","stop-color":"#ff3d81","stop-opacity":.55},g);el("stop",{offset:"1","stop-color":"#ff3d81","stop-opacity":.06},g);
+var line=el("path",{d:d,fill:"none",stroke:"#17130c","stroke-width":6,"stroke-linecap":"round",pathLength:1,"stroke-dasharray":1,"stroke-dashoffset":1});
+var end=pts[7];
+var area=el("path",{d:d+" L"+end[0]+" "+Y(0)+" L"+pts[0][0]+" "+Y(0)+" Z",fill:"url(#g3)",opacity:0});
+var msW=document.getElementById("msk");
+var MS=[["\u22481\u4e07",10000],["\u22482\u4e07",20000]].map(function(m){
+ var fr=Math.pow(m[1]/20254,1/2.8),x=CH.L+fr*CH.pw,y=Y(m[1]);
+ var lab=document.createElement("div");lab.className="msk";lab.textContent=m[0];
+ lab.style.left=(x-44)+"px";lab.style.top=(y-60)+"px";msW.appendChild(lab);
+ var dot=el("circle",{cx:x,cy:y,r:8,fill:"#9ef01a",stroke:"#17130c","stroke-width":3.5,opacity:0});
+ return{fr:fr,lab:lab,dot:dot};
+});
+var rip=document.getElementById("rip3");rip.style.left=end[0]+"px";rip.style.top=end[1]+"px";
+var pw=document.getElementById("pts3");pw.style.left=end[0]+"px";pw.style.top=end[1]+"px";
+var parts=[];for(var p3=0;p3<24;p3++){var e3=document.createElement("div");e3.className="pt3";pw.appendChild(e3);parts.push(e3);}
+/* 字幕 */
+var CAPS=[[0.39,4.84,"DeepSeek 开源了一个新东西：dsh-superagent，"],[5.09,6.35,"一个超级智能体原型。"],
+[6.58,11.48,"它的设计原则只有一句话：占用尽可能少的人类注意力，"],[11.73,13.83,"产出尽可能多的价值。"],[14.08,18.09,"所以它只在被明确请求、或者团队规则允许时才行动；"],[18.34,19.54,"干活期间保持安静；"],[19.79,21.32,"只在有人需要拍板、或者结果可用时才说话。"],
+[22.77,26.67,"热度方面，仓库 10 月 31 号开源，"],[26.92,29.63,"七天破了两万星，MIT 协议。"],[29.88,34.02,"但要注意：官方明确说这是研究原型，不是官方产品，"],[34.27,36.25,"大部分代码由智能体编写，上生产前需要自己审查改造。"],
+[37.34,42.87,"九篇编号文档，从理念一直写到部署，按顺序读就行。"],[43.12,44.58,"项目地址在 GitHub，搜 dsh-superagent 就能找到。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d3=document.createElement("div");d3.className="cap";d3.textContent=c[2];cz.appendChild(d3);return d3;});
+
+var tl=gsap.timeline({paused:true});
+var DUR=47.5;
+fls.forEach(function(f,i){tl.fromTo(f,{opacity:0},{opacity:.8,duration:0.6},0.2+i*0.05);
+ tl.to(f,{x:(rnd()-.5)*160,y:(rnd()-.5)*120,rotation:(rnd()-.5)*40,duration:8+rnd()*4,ease:"sine.inOut",yoyo:true,repeat:4},0.2);});
+tl.fromTo("#progress-fill-dummy",{},{},0);
+/* SC-A */
+tl.fromTo("#spk",{opacity:0,x:200,rotation:10},{opacity:1,x:0,rotation:2.2,duration:0.6,ease:"back.out(1.6)"},0.35);
+bars.forEach(function(b,i){tl.fromTo(b,{scaleY:0.4},{scaleY:1,duration:0.6,repeat:70,yoyo:true,ease:"sine.inOut"},0.5+(i%3)*0.18);});
+tl.fromTo("#kick",{opacity:0,scale:1.6,rotation:6},{opacity:1,scale:1,rotation:-1.6,duration:0.4,ease:"power4.in"},0.5);
+document.querySelectorAll("#head .w").forEach(function(s,i){tl.to(s,{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(2)"},0.75+i*0.09);});
+tl.fromTo("#badges .bd",{opacity:0,y:40,scale:1.3},{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(2)",stagger:0.16},2.8);
+tl.to("#spk",{scale:1.05,duration:0.4,yoyo:true,repeat:1,ease:"sine.inOut"},3.2);
+/* SC-A→B：标题甩出，贴纸卡拍上 */
+tl.to(["#kick","#head","#badges"],{y:-110,opacity:0,scale:0.9,rotation:-4,duration:0.4,ease:"power2.in",stagger:0.03},5.7);
+tl.set("#pr-b",{opacity:0},6.2);
+tl.fromTo("#pr-b",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.35,ease:"power4.in"},6.35);
+[["#s1",7.0,-1.6],["#s2",7.35,1.4],["#s3",7.7,-1.0]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:-160,scale:1.25,rotation:p[2]+6},{opacity:1,y:0,scale:1,rotation:p[2],duration:0.45,ease:"power3.in"},p[1]);
+ tl.fromTo(p[0]+" .ck",{opacity:0,scale:2,rotation:-20},{opacity:1,scale:1,rotation:0,duration:0.3,ease:"back.out(2.5)"},p[1]+0.5);
+});
+tl.to("#spk",{scale:1.06,rotation:3.4,duration:0.4,yoyo:true,repeat:1,ease:"sine.inOut"},11.73);
+/* SC-B→C：贴纸卡甩走 + 人物框甩出，图表全宽拍上 */
+tl.to(["#pr-b","#s1","#s2","#s3"],{y:-140,opacity:0,rotation:-6,scale:0.9,duration:0.4,ease:"power2.in",stagger:0.04},21.5);
+tl.to("#spk",{x:760,rotation:36,opacity:0,duration:0.55,ease:"power3.in"},21.55);
+tl.set("#stage",{className:"full"},21.9);
+tl.fromTo("#chart3",{opacity:0,y:60,scale:1.06,rotation:1.6},{opacity:1,y:0,scale:1,rotation:-0.8,duration:0.5,ease:"power3.out"},22.3);
+var sn=document.getElementById("sn3");var cnt={v:0};
+tl.to(cnt,{v:20254,duration:2.7,ease:"power2.out",snap:{v:1},onUpdate:function(){sn.textContent=cnt.v.toLocaleString("en-US");}},22.9);
+tl.to(line,{strokeDashoffset:0,duration:2.7,ease:"power2.out"},22.9);
+tl.to(area,{opacity:1,duration:0.5},25.2);
+MS.forEach(function(m){var at=22.9+2.7*m.frac;
+ tl.fromTo(m.lab,{opacity:0,scale:1.7,rotation:-8},{opacity:1,scale:1,rotation:-2,duration:0.3,ease:"back.out(2)"},at);
+ tl.to(m.dot,{opacity:1,duration:0.2},at);});
+tl.fromTo("#rip3",{opacity:0.9,scale:0.4},{opacity:0,scale:3.2,duration:0.8,ease:"power2.out",repeat:1,repeatDelay:0.25},25.75);
+tl.fromTo(parts,{opacity:1,x:0,y:0,scale:1},{opacity:0,duration:1.1,ease:"power2.out",
+ x:function(){var a=rnd()*Math.PI*2,d2=50+rnd()*115;return Math.cos(a)*d2;},
+ y:function(){var a=rnd()*Math.PI*2,d2=50+rnd()*115;return Math.sin(a)*d2*0.85-24;},scale:0.3},25.82);
+/* SC-C→D */
+tl.to("#chart3",{y:-130,opacity:0,rotation:2,scale:0.94,duration:0.4,ease:"power2.in"},36.5);
+/* SC-D：贴纸堆叠 */
+tl.fromTo("#pile",{opacity:0},{opacity:1,duration:0.2},36.95);
+tl.fromTo("#pk1",{opacity:0,y:-180,rotation:-8},{opacity:1,y:0,rotation:-1.6,duration:0.45,ease:"power3.in"},37.15);
+tl.fromTo("#pk2",{opacity:0,y:-200,rotation:7},{opacity:1,y:0,rotation:1.2,duration:0.45,ease:"power3.in"},37.45);
+tl.fromTo("#ck-big",{opacity:0,scale:2.2,rotation:-14},{opacity:1,scale:1,rotation:8,duration:0.35,ease:"back.out(2.4)"},38.1);
+tl.fromTo("#cta3 .b",{opacity:0,y:60,scale:1.25,rotation:3},{opacity:1,y:0,scale:1,rotation:-1.2,duration:0.45,ease:"back.out(1.8)"},43.2);
+tl.to("#cta3 .b",{scale:1.05,duration:0.5,yoyo:true,repeat:3,ease:"sine.inOut"},44.2);
+tl.to("#fade",{opacity:1,duration:0.8,ease:"power2.in"},46.4);
+/* 字幕 */
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["s3-sticker"]=tl;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- S6 极简杂志（Minimal Serif）· 52s 预览
+     内容：dsh-superagent 同款解说 seg1+seg2+seg5+seg6（与 S1-S5 同内容可比）。
+     结构语言：暖白纸面 + 衬线大字 + 细发丝线 + 大留白 + 克制淡入；节奏慢，以"读得完"为停顿依据。
+     契约：单 paused timeline 注册 __timelines["s6-minimal-preview"]，末尾 set({},{},DUR)，确定性可 seek。 -->
+<html lang="zh-CN" data-composition-id="s6-minimal-preview" data-width="1920" data-height="1080" data-duration="52">
+<head><meta charset="UTF-8"/><title>S6 极简杂志 · dsh 52s 预览</title>
+<script src="gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#faf7f2;color:#1a1a1a;font-family:"Songti SC","STSongti-SC","STSong",Georgia,"Times New Roman",serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.hair{position:absolute;left:120px;right:120px;height:1px;background:rgba(26,26,26,.16)}
+#hairTop{top:96px}
+#folio{position:absolute;left:120px;top:56px;font-size:20px;letter-spacing:.42em;color:rgba(26,26,26,.5)}
+#pgno{position:absolute;right:120px;top:56px;font-size:20px;letter-spacing:.3em;color:rgba(26,26,26,.5)}
+/* SC1 钩子 */
+#kick{position:absolute;left:124px;top:250px;font-family:"PingFang SC",sans-serif;font-size:22px;letter-spacing:.5em;color:#c8102e;font-weight:600;opacity:0}
+#head{position:absolute;left:120px;top:330px;font-size:120px;font-weight:600;line-height:1.35;opacity:0}
+#head em{font-style:normal;color:#c8102e}
+#hair1{position:absolute;left:124px;top:760px;width:0;height:2px;background:#1a1a1a}
+#sub{position:absolute;left:124px;top:820px;font-size:32px;color:rgba(26,26,26,.62);opacity:0}
+/* SC2 列表 */
+#lt{position:absolute;left:124px;top:200px;font-size:72px;font-weight:600;opacity:0}
+.mrow{position:absolute;left:120px;right:120px;height:170px;display:flex;align-items:baseline;gap:56px;opacity:0}
+.mrow .ix{font-size:30px;color:#c8102e;letter-spacing:.18em;width:70px;flex:none}
+.mrow .tx{font-size:54px;font-weight:600}
+.mrow .dt{margin-left:auto;font-family:"PingFang SC",sans-serif;font-size:24px;color:rgba(26,26,26,.45);letter-spacing:.1em}
+/* SC3 数据 */
+#fig{position:absolute;left:120px;top:230px;width:1680px;opacity:0}
+#fig .cap1{font-size:40px;font-weight:600}
+#fig .num{position:absolute;right:0;top:-14px;font-size:96px;font-weight:600;color:#c8102e;letter-spacing:-.01em}
+#fig svg{position:absolute;left:0;top:150px}
+#fig .axis{font-family:"PingFang SC",sans-serif;font-size:22px;fill:rgba(26,26,26,.45)}
+#fnote{position:absolute;left:124px;top:700px;font-family:"PingFang SC",sans-serif;font-size:26px;color:rgba(26,26,26,.6);line-height:1.9;opacity:0}
+#fnote .r{color:#c8102e;font-weight:700}
+/* SC4 收尾 */
+#end{position:absolute;left:360px;right:360px;top:250px;height:560px;border:1px solid rgba(26,26,26,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;opacity:0}
+#end .qm{font-size:130px;color:#c8102e;line-height:.5}
+#end .t{font-size:78px;font-weight:600;text-align:center;line-height:1.5}
+#end .gh{font-family:"PingFang SC",sans-serif;font-size:26px;letter-spacing:.35em;color:rgba(26,26,26,.6)}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"PingFang SC",sans-serif;font-size:32px;font-weight:500;color:rgba(26,26,26,.85);background:rgba(250,247,242,.92);border-bottom:1px solid rgba(26,26,26,.25);padding:12px 30px 14px;opacity:0}
+#fade{position:absolute;inset:0;background:#faf7f2;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="s6-minimal-preview">
+  <div class="hair" id="hairTop"></div>
+  <div id="folio">DM · TEMPLATE</div><div id="pgno">06 — QUIET</div>
+  <div id="kick">DEEPSEEK · OPENSOURCE</div>
+  <div id="head">DeepSeek 开源了<br/>一个<em>超级智能体</em>原型。</div>
+  <div class="hair" id="hair1"></div>
+  <div id="sub">dsh-superagent —— 针对 GitHub 仓库的主动式编程智能体</div>
+  <div id="lt">它是什么</div>
+  <div class="mrow" id="m1" style="top:320px"><div class="ix">01</div><div class="tx">监听仓库事件</div><div class="dt">ISSUE / PUSH</div></div>
+  <div class="hair" id="h2" style="top:485px"></div>
+  <div class="mrow" id="m2" style="top:490px"><div class="ix">02</div><div class="tx">接入飞书协作</div><div class="dt">对话即入口</div></div>
+  <div class="hair" id="h3" style="top:655px"></div>
+  <div class="mrow" id="m3" style="top:660px"><div class="ix">03</div><div class="tx">独立会话开工单</div><div class="dt">不打扰任何人</div></div>
+  <div class="hair" id="h4" style="top:825px"></div>
+  <div class="mrow" id="m4" style="top:830px"><div class="ix">04</div><div class="tx">直接产出 Pull Request</div><div class="dt">结果发回原对话</div></div>
+  <div id="fig">
+    <div class="cap1">七天，破两万星</div>
+    <div class="num" id="cnt">0</div>
+    <svg width="1680" height="420" viewBox="0 0 1680 420">
+      <path id="mline" d="M10,395 C300,391 520,384 760,368 C1040,350 1220,250 1400,130 C1500,64 1580,26 1660,12" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+      <circle id="mdot" cx="1660" cy="12" r="8" fill="#c8102e" opacity="0"/>
+      <text class="axis" x="10" y="414">10.31</text>
+      <text class="axis" x="1580" y="414">11.07</text>
+    </svg>
+  </div>
+  <div id="fnote"><span class="r">*</span> MIT 协议 · 官方定位为研究原型，非官方产品<br/><span class="r">*</span> 大部分代码由智能体编写——上生产前，自己审查改造</div>
+  <div id="end">
+    <div class="qm">“</div>
+    <div class="t">九篇编号文档，<br/>从理念，写到部署。</div>
+    <div class="gh">GITHUB · DSH-SUPERAGENT</div>
+  </div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,6.00,"DeepSeek 开源了一个新东西：dsh-superagent，一个超级智能体原型。"],
+[6.50,12.40,"它是什么？一个针对 GitHub 仓库的主动式编程智能体，监听仓库事件，也能接入飞书。"],
+[12.50,18.50,"有人授权它干活，它就开一张工单，在自己的会话和目录里独立完成。"],
+[18.60,24.90,"再把结果发回原来的对话——比如直接给你一个 Pull Request。"],
+[25.40,30.30,"热度方面，仓库 10 月 31 号开源，七天破了两万星，MIT 协议。"],
+[30.40,39.80,"但要注意：官方明确说这是研究原型，不是官方产品，上生产前需要自己审查改造。"],
+[40.30,44.40,"九篇编号文档，从理念一直写到部署，按顺序读就行。"],
+[44.50,49.30,"项目地址在 GitHub，搜 dsh-superagent 就能找到。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=52;
+/* SC1 钩子：克制的淡入 + 发丝线绘制 0-6.2 */
+tl.fromTo("#kick",{opacity:0,y:12},{opacity:1,y:0,duration:0.7,ease:"power2.out"},0.5);
+tl.fromTo("#head",{opacity:0,y:26,letterSpacing:"0.06em"},{opacity:1,y:0,letterSpacing:"0.01em",duration:0.9,ease:"power2.out"},0.9);
+tl.fromTo("#hair1",{width:0},{width:1000,duration:0.8,ease:"power2.inOut"},2.5);
+tl.fromTo("#sub",{opacity:0,y:14},{opacity:1,y:0,duration:0.7,ease:"power2.out"},2.9);
+tl.to(["#kick","#head","#hair1","#sub"],{opacity:0,y:-18,duration:0.5,ease:"power2.in",stagger:0.04},5.8);
+/* SC2 列表：行式缓入，无下划线 6.5-25.1 */
+tl.fromTo("#lt",{opacity:0,y:20},{opacity:1,y:0,duration:0.6,ease:"power2.out"},6.7);
+[["#m1",9.3],["#m2",11.4],["#m3",14.2],["#m4",18.7]].forEach(function(p,i){
+ tl.fromTo(p[0],{opacity:0,y:22},{opacity:1,y:0,duration:0.65,ease:"power2.out"},p[1]);
+ if(i<3)tl.fromTo("#h"+(i+2),{scaleX:0,transformOrigin:"left"},{scaleX:1,duration:0.6,ease:"power2.inOut"},p[1]+0.25);});
+tl.to(["#lt","#m1","#m2","#m3","#m4","#h2","#h3","#h4"],{opacity:0,y:-16,duration:0.45,ease:"power2.in",stagger:0.03},24.8);
+/* SC3 数据：细线图 + 红点 + 脚注 25.4-40.1 */
+tl.fromTo("#fig",{opacity:0,y:18},{opacity:1,y:0,duration:0.6,ease:"power2.out"},25.5);
+var mp=document.getElementById("mline");
+var len=mp.getTotalLength();mp.style.strokeDasharray=len;mp.style.strokeDashoffset=len;
+tl.to(mp,{strokeDashoffset:0,duration:2.6,ease:"power2.inOut"},25.9);
+var cnt={v:0};
+tl.to(cnt,{v:20254,duration:2.6,ease:"power2.inOut",onUpdate:function(){document.getElementById("cnt").textContent=Math.round(cnt.v).toLocaleString();}},25.9);
+tl.fromTo("#mdot",{opacity:0,scale:2,transformOrigin:"center"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},28.4);
+tl.fromTo("#fnote",{opacity:0,y:14},{opacity:1,y:0,duration:0.6,ease:"power2.out"},31.0);
+tl.to(["#fig","#fnote"],{opacity:0,y:-14,duration:0.5,ease:"power2.in",stagger:0.05},39.7);
+/* SC4 收尾：细框引言 40.3- */
+tl.fromTo("#end",{opacity:0,y:22},{opacity:1,y:0,duration:0.8,ease:"power2.out"},40.5);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:0.9,ease:"power2.in"},50.8);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:12},{opacity:1,y:0,duration:0.3,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.24},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["s6-minimal-preview"]=tl;
+})();
+</script>
+</body></html>

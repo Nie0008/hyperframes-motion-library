@@ -1,0 +1,238 @@
+<!doctype html>
+<!-- S2 · 明亮编辑式 Editorial Light —— 样式预览 47.5s
+     人物框：右下"记者章"小圆常驻（内容全宽，不留左栏），数据幕缩为图表面板内的"头像印章"。
+     结构差异：SC-B 为纯排版编号列表（无卡片）；转场=整幅朱红色场擦切（385712 式色场语言）+ 印章式砸落。
+     硬阴影、粗墨线、纸纹为签名层。确定性时间线。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<title>S2 · Editorial Light</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#f6f2ea;color:#191512;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif-stack,-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#paper{position:absolute;inset:0;z-index:1;background:
+ repeating-linear-gradient(0deg,rgba(25,21,18,.022) 0 1px,transparent 1px 3px),
+ repeating-linear-gradient(90deg,rgba(25,21,18,.016) 0 1px,transparent 1px 4px),#f6f2ea}
+#sweep{position:absolute;top:-20%;bottom:-20%;width:520px;left:-600px;transform:skewX(-16deg);z-index:2;opacity:0;
+ background:linear-gradient(90deg,transparent,rgba(25,21,18,.05),transparent)}
+#field{position:absolute;inset:0;background:#d8492b;z-index:55;opacity:0;pointer-events:none}
+/* 顶部刊头规则线 */
+#masthead{position:absolute;left:90px;right:90px;top:52px;height:6px;background:#191512;z-index:30;opacity:0}
+#masthead-sub{position:absolute;left:90px;right:90px;top:66px;height:2px;background:rgba(25,21,18,.35);z-index:30;opacity:0}
+#folio{position:absolute;right:90px;top:84px;font-size:26px;letter-spacing:.28em;color:rgba(25,21,18,.55);z-index:30;opacity:0}
+/* 记者章（右下小圆常驻） */
+#press{position:absolute;right:84px;bottom:150px;width:150px;z-index:40;opacity:0;text-align:center}
+#press .av{width:150px;height:150px;border-radius:50%;border:5px solid #191512;background:radial-gradient(circle at 50% 30%,#fff, #e8e1d3 75%);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+#press .av .w{width:86%;height:52px;display:flex;align-items:flex-end;justify-content:center;gap:9px;padding-bottom:14px}
+#press .bar{width:9px;border-radius:4px;background:#d8492b}
+#press .nm{margin-top:10px;font-size:22px;font-weight:800;letter-spacing:.06em}
+#press .rl{font-size:17px;color:rgba(25,21,18,.55)}
+/* 舞台全宽 */
+#stage{position:absolute;left:90px;right:90px;top:130px;bottom:230px;z-index:20}
+/* SC-A */
+#kick{position:absolute;left:2px;top:6px;font-size:28px;letter-spacing:.42em;color:#d8492b;font-weight:800;opacity:0}
+#head{position:absolute;left:0;top:64px;font-size:118px;font-weight:800;letter-spacing:.01em;line-height:1.16}
+#head .w{display:inline-block;opacity:0;transform:translateY(40px)}
+#und{position:absolute;left:6px;top:250px;width:0;height:12px;background:#d8492b}
+#byline{position:absolute;left:8px;top:308px;font-size:30px;color:rgba(25,21,18,.6);opacity:0}
+#byline b{color:#d8492b}
+/* SC-B：纯排版编号列表 */
+#list-head{position:absolute;left:2px;top:0;font-size:52px;font-weight:800;opacity:0}
+.lit{position:absolute;left:0;width:100%;height:150px;display:flex;align-items:center;gap:40px;opacity:0;border-bottom:2px solid rgba(25,21,18,.18)}
+.lit .no{font-size:96px;font-weight:800;color:#d8492b;width:130px;flex:none;font-variant-numeric:tabular-nums}
+.lit .t{font-size:46px;font-weight:700}
+.lit .u{position:absolute;left:172px;bottom:26px;height:7px;width:0;background:#d8492b}
+/* SC-C 印章 + 图表 */
+#chartp{position:absolute;left:0;top:6px;width:100%;background:#fffdf8;border:3px solid #191512;box-shadow:14px 14px 0 rgba(25,21,18,.16);border-radius:6px;padding:30px 40px 20px;opacity:0;z-index:22}
+#chartp .hd{display:flex;justify-content:space-between;align-items:flex-start}
+#chartp .ti{font-size:30px;font-weight:800}
+#chartp .ti b{color:#d8492b}
+#chartp .su{font-size:19px;color:rgba(25,21,18,.55);margin-top:5px}
+#bign{ text-align:right;line-height:1}
+#bign .v{font-size:86px;font-weight:800;color:#191512;font-variant-numeric:tabular-nums}
+#bign .v i{font-style:normal;color:#d8492b;font-size:52px;vertical-align:16px;margin-right:6px}
+#bign .l{font-size:20px;color:rgba(25,21,18,.55);margin-top:6px}
+#cw{position:relative;margin-top:8px;width:100%;height:288px}
+#cs{position:absolute;inset:0;overflow:visible}
+.stamp{position:absolute;right:-24px;top:-74px;width:132px;height:132px;border-radius:50%;border:5px solid #d8492b;color:#d8492b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;transform:rotate(10deg);background:#fffdf8;opacity:0;z-index:30}
+.stamp .a{font-size:24px;letter-spacing:.1em}.stamp .b{font-size:20px}
+.msl{position:absolute;background:#191512;color:#f6f2ea;font-size:19px;font-weight:800;padding:3px 12px;border-radius:4px;opacity:0;white-space:nowrap}
+#rip2{position:absolute;width:18px;height:18px;margin:-9px;border:3px solid #d8492b;border-radius:50%;opacity:0}
+/* SC-D 色场后的拉引言 */
+#pull{position:absolute;left:40px;right:40px;top:70px;opacity:0}
+#pull .qm{font-size:170px;font-weight:800;color:#d8492b;line-height:.6;font-family:Georgia,serif}
+#pull .tx{font-size:76px;font-weight:800;line-height:1.4;margin-top:26px}
+#pull .tx span{border-bottom:10px solid #d8492b;padding-bottom:4px}
+#pull .src{margin-top:40px;font-size:30px;color:rgba(25,21,18,.6)}
+#link{position:absolute;left:40px;top:520px;font-size:38px;font-weight:800;opacity:0;display:flex;align-items:center;gap:18px}
+#link .ar{width:110px;height:6px;background:#191512;transform-origin:left}
+#link .ah{width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:22px solid #191512;opacity:0}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:104px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#191512;color:#f6f2ea;border-radius:6px;padding:17px 44px;font-size:39px;font-weight:600;opacity:0}
+#fade{position:absolute;inset:0;background:#191512;opacity:0;pointer-events:none;z-index:80}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="s2-editorial" data-width="1920" data-height="1080" data-duration="47.5">
+  <div id="paper"></div><div id="sweep"></div>
+  <div id="masthead"></div><div id="masthead-sub"></div>
+  <div id="folio">ISSUE 001 · 特稿</div>
+
+  <div id="press"><div class="av"><div class="w"></div></div><div class="nm">阿聂</div><div class="rl">AI 工具链观察</div></div>
+
+  <div id="stage">
+    <!-- SC-A -->
+    <div id="kick">DEEPSEEK · 开源特稿</div>
+    <div id="head"></div>
+    <div id="und"></div>
+    <div id="byline">文 / <b>阿聂</b> · 一个针对单个 GitHub 仓库的主动式编程智能体</div>
+    <!-- SC-B -->
+    <div id="list-head">设计原则，只有一句：</div>
+    <div class="lit" id="l1" style="top:110px"><div class="no">1</div><div class="t">占用尽可能少的<b style="color:#d8492b">人类注意力</b>，产出尽可能多的价值</div><div class="u"></div></div>
+    <div class="lit" id="l2" style="top:290px"><div class="no">2</div><div class="t">只在被请求、或规则允许时行动；干活期间保持安静</div><div class="u"></div></div>
+    <div class="lit" id="l3" style="top:470px"><div class="no">3</div><div class="t">有人需要拍板、或结果可用时才说话</div><div class="u"></div></div>
+    <!-- SC-C -->
+    <div id="chartp">
+      <div class="hd">
+        <div><div class="ti">GitHub <b>Star</b> 增长曲线</div>
+        <div class="su">真实锚点：开源首日 0 ★（10-31）→ 20,254 ★（11-07 查询）；中间趋势为示意</div></div>
+        <div id="bign"><div class="v"><i>★</i><span id="sn">0</span></div><div class="l">七天破两万</div></div>
+      </div>
+      <div id="cw"><svg id="cs" width="1656" height="288" viewBox="0 0 1656 288"></svg><div id="msl"></div><div id="rip2"></div></div>
+      <div class="stamp" id="stamp"><div class="a">记者</div><div class="b">在场</div></div>
+    </div>
+    <!-- SC-D（色场后） -->
+    <div id="pull">
+      <div class="qm">“</div>
+      <div class="tx">少占用一点注意力，<br/><span>多产出一点价值</span></div>
+      <div class="src">—— dsh-superagent 设计哲学 · docs/000</div>
+    </div>
+    <div id="link">延伸阅读 · GitHub 搜索 dsh-superagent<div class="ar"></div><div class="ah"></div></div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="field"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var INK="#191512",ACC="#d8492b";
+var h=document.getElementById("head");
+"dsh\u2011superagent".split("").forEach(function(c){var s=document.createElement("span");s.className="w";s.textContent=c;h.appendChild(s);});
+var w=document.getElementById("press").querySelector(".w"),bars=[];
+[22,34,44,30,24,38,46,28].forEach(function(x){var b=document.createElement("div");b.className="bar";b.style.height=x+"px";w.appendChild(b);bars.push(b);});
+/* 图表（墨线风） */
+var CH={L:70,R:26,T:12,B:34,W:1656,H:288,DAYS:7,MAXV:22000};
+CH.pw=CH.W-CH.L-CH.R;CH.ph=CH.H-CH.T-CH.B;
+function X(i){return CH.L+i*CH.pw/7;}function Y(v){return CH.T+CH.ph-(v/CH.MAXV)*CH.ph;}
+var svg=document.getElementById("cs"),NS="http://www.w3.org/2000/svg";
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+[0,5000,10000,15000,20000].forEach(function(v){var y=Y(v);
+ el("line",{x1:CH.L,y1:y,x2:CH.W-CH.R,y2:y,stroke:"rgba(25,21,18,.14)","stroke-width":1.5,"stroke-dasharray":"2 8"});
+ var t=el("text",{x:CH.L-12,y:y+6,"text-anchor":"end",fill:"rgba(25,21,18,.5)","font-size":18});t.textContent=v?v/1000+"k":"0";});
+["10-31","11-02","11-04","11-06","11-07"].forEach(function(d,k){var i=[0,2,4,6,7][k];var t=el("text",{x:X(i),y:CH.H-8,"text-anchor":"middle",fill:"rgba(25,21,18,.5)","font-size":18});t.textContent=d;});
+var pts=[];for(var i=0;i<=7;i++)pts.push([X(i),Y(Math.round(20254*Math.pow(i/7,2.8)))]);
+var d="M"+pts[0][0]+" "+pts[0][1];for(var j=1;j<pts.length;j++){var dx=(pts[j][0]-pts[j-1][0])/2;d+=" C"+(pts[j-1][0]+dx)+" "+pts[j-1][1]+" "+(pts[j][0]-dx)+" "+pts[j][1]+" "+pts[j][0]+" "+pts[j][1];}
+var line=el("path",{d:d,fill:"none",stroke:INK,"stroke-width":4,"stroke-linecap":"round",pathLength:1,"stroke-dasharray":1,"stroke-dashoffset":1});
+var end=pts[7];
+var hatch=el("defs",{});var pt2=el("pattern",{id:"hp",width:"12",height:"12",patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},hatch);
+el("rect",{width:"5",height:"12",fill:"rgba(216,73,43,.28)"},pt2);
+var area=el("path",{d:d+" L"+end[0]+" "+Y(0)+" L"+pts[0][0]+" "+Y(0)+" Z",fill:"url(#hp)",opacity:0});
+el("line",{x1:end[0],y1:end[1],x2:end[0],y2:Y(0),stroke:"rgba(25,21,18,.5)","stroke-width":2,"stroke-dasharray":"4 6",opacity:0,id:"drop"});
+el("circle",{cx:end[0],cy:end[1],r:9,fill:ACC,stroke:INK,"stroke-width":3,opacity:0,id:"enddot"});
+var msW=document.getElementById("msl");
+var MS=[["\u22481\u4e07",10000],["\u22482\u4e07",20000]].map(function(m){
+ var fr=Math.pow(m[1]/20254,1/2.8),x=CH.L+fr*CH.pw,y=Y(m[1]);
+ var lab=document.createElement("div");lab.className="msl";lab.textContent=m[0];
+ lab.style.left=(x-40)+"px";lab.style.top=(y-56)+"px";msW.appendChild(lab);
+ gsap.set(lab,{yPercent:0});
+ var dot=el("circle",{cx:x,cy:y,r:7,fill:"#fffdf8",stroke:INK,"stroke-width":3,opacity:0});
+ return{fr:fr,lab:lab,dot:dot};
+});
+var rip=document.getElementById("rip2");rip.style.left=end[0]+"px";rip.style.top=end[1]+"px";
+/* 字幕 */
+var CAPS=[[0.39,4.84,"DeepSeek 开源了一个新东西：dsh-superagent，"],[5.09,6.35,"一个超级智能体原型。"],
+[6.58,11.48,"它的设计原则只有一句话：占用尽可能少的人类注意力，"],[11.73,13.83,"产出尽可能多的价值。"],[14.08,18.09,"所以它只在被明确请求、或者团队规则允许时才行动；"],[18.34,19.54,"干活期间保持安静；"],[19.79,21.32,"只在有人需要拍板、或者结果可用时才说话。"],
+[22.77,26.67,"热度方面，仓库 10 月 31 号开源，"],[26.92,29.63,"七天破了两万星，MIT 协议。"],[29.88,34.02,"但要注意：官方明确说这是研究原型，不是官方产品，"],[34.27,36.25,"大部分代码由智能体编写，上生产前需要自己审查改造。"],
+[37.34,42.87,"九篇编号文档，从理念一直写到部署，按顺序读就行。"],[43.12,44.58,"项目地址在 GitHub，搜 dsh-superagent 就能找到。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d2=document.createElement("div");d2.className="cap";d2.textContent=c[2];cz.appendChild(d2);return d2;});
+
+var tl=gsap.timeline({paused:true});
+var DUR=47.5;
+tl.fromTo("#progress-fill-dummy",{},{},0);
+tl.fromTo("#sweep",{left:-600},{left:2100,duration:9,ease:"none",repeat:3,repeatDelay:3},0.2);
+tl.fromTo("#masthead",{scaleX:0,opacity:1,transformOrigin:"left"},{scaleX:1,duration:0.6,ease:"power3.out"},0.3);
+tl.fromTo("#masthead-sub",{scaleX:0,opacity:1,transformOrigin:"left"},{scaleX:1,duration:0.5},0.5);
+tl.fromTo("#folio",{opacity:0,y:-12},{opacity:1,y:0,duration:0.5},0.7);
+/* 记者章常驻右下 */
+tl.fromTo("#press",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"back.out(1.4)"},0.5);
+bars.forEach(function(b,i){tl.fromTo(b,{scaleY:0.4},{scaleY:1,duration:0.6,repeat:70,yoyo:true,ease:"sine.inOut"},0.7+(i%3)*0.2);});
+/* SC-A */
+tl.fromTo("#kick",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4},0.5);
+document.querySelectorAll("#head .w").forEach(function(s,i){tl.to(s,{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.75+i*0.045);});
+tl.fromTo("#und",{width:0},{width:640,duration:0.5,ease:"power2.inOut"},1.8);
+tl.fromTo("#byline",{opacity:0,y:14},{opacity:1,y:0,duration:0.45},2.4);
+tl.to("#press",{scale:1.06,duration:0.4,yoyo:true,repeat:1,ease:"sine.inOut"},3.2);
+/* SC-A→B：色场擦切（纸被朱红色场盖过再露出） */
+tl.to("#field",{opacity:1,duration:0.28,ease:"power2.in"},5.75);
+tl.set(["#kick","#head","#und","#byline"],{opacity:0},6.02);
+tl.set("#field",{opacity:0},6.2);
+tl.set("#progress-fill-dummy",{},6.2);
+/* SC-B */
+tl.fromTo("#list-head",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"power3.out"},6.45);
+[["#l1",7.0],["#l2",14.08],["#l3",19.79]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:34},{opacity:1,y:0,duration:0.45,ease:"power3.out"},p[1]);
+ tl.fromTo(p[0]+" .u",{width:0},{width:900,duration:0.5,ease:"power2.inOut"},p[1]+0.18);
+});
+tl.to("#press",{scale:1.06,duration:0.4,yoyo:true,repeat:1,ease:"sine.inOut"},11.73);
+/* SC-B→C：色场擦切 */
+tl.to("#field",{opacity:1,duration:0.28,ease:"power2.in"},21.55);
+tl.set(["#list-head","#l1","#l2","#l3"],{opacity:0},21.82);
+tl.set("#field",{opacity:0},22.05);
+/* SC-C：记者章收进图表面板，成为右上"头像印章" */
+tl.to("#press",{opacity:0,scale:0.5,duration:0.3,ease:"power2.in"},21.85);
+tl.fromTo("#chartp",{opacity:0,y:44},{opacity:1,y:0,duration:0.5,ease:"power3.out"},22.3);
+tl.fromTo("#stamp",{opacity:0,scale:1.8,rotation:30},{opacity:1,scale:1,rotation:10,duration:0.4,ease:"power4.in"},22.75);
+var sn=document.getElementById("sn");var cnt={v:0};
+tl.to(cnt,{v:20254,duration:2.7,ease:"power2.out",snap:{v:1},onUpdate:function(){sn.textContent=cnt.v.toLocaleString("en-US");}},22.9);
+tl.to(line,{strokeDashoffset:0,duration:2.7,ease:"power2.out"},22.9);
+tl.to(area,{opacity:1,duration:0.5},25.2);
+tl.to("#drop",{opacity:1,duration:0.3},25.5);
+tl.to("#enddot",{opacity:1,duration:0.2},25.55);
+MS.forEach(function(m){var at=22.9+2.7*m.frac;
+ tl.to(m.lab,{opacity:1,duration:0.25},at);tl.to(m.dot,{opacity:1,duration:0.2},at);});
+tl.fromTo("#rip2",{opacity:0.8,scale:0.4},{opacity:0,scale:3.2,duration:0.8,ease:"power2.out"},25.75);
+/* SC-C→D：色场擦切（朱红整场，拉引言在色场上揭示） */
+tl.to("#field",{opacity:1,duration:0.3,ease:"power2.in"},36.5);
+tl.set("#chartp",{opacity:0},36.75);
+tl.set("#field",{backgroundColor:INK},36.8);
+tl.set(["#pull .tx","#pull .src","#link"],{color:"#f6f2ea"},36.9);
+tl.set("#pull .tx span",{borderColor:"#d8492b"},36.9);
+tl.set("#field",{zIndex:1},37.0); /* 深墨场降为最底层背景，舞台浅字浮于其上 */
+tl.set(["#press .nm","#press .rl"],{color:"#f6f2ea"},37.05);
+tl.set("#press",{opacity:1,scale:1},37.05);
+/* SC-D：拉引言（深墨场上） */
+tl.fromTo("#pull",{opacity:0},{opacity:1,duration:0.2},37.05);
+tl.fromTo("#pull .qm",{opacity:0,scale:0.5,transformOrigin:"left top"},{opacity:1,scale:1,duration:0.45,ease:"back.out(1.5)"},37.15);
+tl.fromTo("#pull .tx",{opacity:0,y:30},{opacity:1,y:0,duration:0.55,ease:"power3.out"},37.35);
+tl.fromTo("#pull .src",{opacity:0},{opacity:1,duration:0.4},38.2);
+tl.fromTo("#link",{opacity:0,y:26},{opacity:1,y:0,duration:0.45,ease:"power3.out"},43.2);
+tl.fromTo("#link .ar",{scaleX:0},{scaleX:1,duration:0.4,ease:"power2.inOut"},43.5);
+tl.fromTo("#link .ah",{opacity:0,x:-10},{opacity:1,x:0,duration:0.2},43.9);
+tl.to("#press",{scale:1.07,duration:0.5,yoyo:true,repeat:1,ease:"sine.inOut"},43.4);
+tl.to("#fade",{opacity:1,duration:0.8,ease:"power2.in"},46.4);
+/* 字幕（深墨场上改浅色由 #field 覆盖期保障：37-44s 场景为深底，字幕本为深底浅字 chip，反转为浅底深字） */
+tl.set(ce,{backgroundColor:"rgba(246,242,234,0.92)",color:INK},37.0);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["s2-editorial"]=tl;
+})();
+</script>
+</body>
+</html>

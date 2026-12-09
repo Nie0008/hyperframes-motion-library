@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- 场景模板：财经解读 · S4 深空玻璃语言 · 24s
+     序列：提问钩子 → 三项影响玻璃卡 → 风险提示条（琥珀）→ 收尾卡。
+     规则：不出现具体数字与标的不点名；「历史规律不是承诺」为内置风险标注。
+     配音：say Tingting 离线 6 句 21.34s。确定性时间线。 -->
+<html lang="zh-CN" data-composition-id="gn-s4" data-width="1920" data-height="1080" data-duration="24">
+<head><meta charset="UTF-8"/><title>财经解读模板 · S4</title>
+<script src="../../styles/S4-aurora-glass/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:linear-gradient(135deg,#0b1026 0%,#141a3e 45%,#241647 100%);color:#eaf2ff;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+#orb1{width:640px;height:640px;left:-140px;top:-180px;background:radial-gradient(circle,#5b2bd9 0%,transparent 70%)}
+#orb2{width:720px;height:720px;right:-200px;bottom:-260px;background:radial-gradient(circle,#0088ff 0%,transparent 70%)}
+.glass{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);border-radius:20px;backdrop-filter:blur(6px)}
+.g{background:linear-gradient(92deg,#7c4dff 8%,#00e5ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#kick{position:absolute;left:150px;top:290px;font-size:26px;letter-spacing:.5em;color:#8ab4ff;opacity:0}
+#head{position:absolute;left:146px;top:360px;font-size:110px;font-weight:800;line-height:1.3;opacity:0}
+.feat{position:absolute;left:150px;width:1620px;height:170px;display:flex;align-items:center;gap:40px;padding:0 50px;opacity:0}
+.feat .ix{font-size:50px;font-weight:800;width:86px;flex:none}
+.feat .tx{font-size:46px;font-weight:600}
+.feat .dt{margin-left:auto;font-size:26px;color:rgba(234,242,255,.5);font-weight:300}
+#f1{top:180px}#f2{top:390px}#f3{top:600px}
+#warn{position:absolute;left:150px;top:330px;width:1620px;padding:44px 60px;border:1.5px solid rgba(255,210,125,.55);background:rgba(255,210,125,.08);border-radius:20px;opacity:0}
+#warn .t{font-size:60px;font-weight:800;color:#ffd27d}
+#warn .s{margin-top:16px;font-size:28px;color:rgba(255,210,125,.8)}
+#end{position:absolute;left:460px;top:280px;width:1000px;height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;opacity:0}
+#end .t{font-size:70px;font-weight:800;text-align:center;line-height:1.5}
+#end .s{font-size:26px;color:rgba(234,242,255,.55);font-weight:300;letter-spacing:.2em}
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:34px;font-weight:500;color:rgba(234,242,255,.92);background:rgba(10,14,36,.55);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 36px;opacity:0}
+#fade{position:absolute;inset:0;background:#05070f;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="gn-s4">
+  <div class="orb" id="orb1"></div><div class="orb" id="orb2"></div>
+  <div id="kick">财经解读 · 政策影响</div>
+  <div id="head">一次降息，<br/><span class="g">怎么影响你的钱包？</span></div>
+  <div class="glass feat" id="f1"><div class="ix g">01</div><div class="tx">房贷：浮动利率的，月供可能变少</div><div class="dt">负债端</div></div>
+  <div class="glass feat" id="f2"><div class="ix g">02</div><div class="tx">存款：利息变薄，现金在贬值的路上</div><div class="dt">储蓄端</div></div>
+  <div class="glass feat" id="f3"><div class="ix g">03</div><div class="tx">理财：债基价格，通常会往上走</div><div class="dt">资产端</div></div>
+  <div class="glass" id="warn"><div class="t">历史规律，不是未来承诺</div>
+    <div class="s">本片为方法演示 · 不构成任何投资建议</div></div>
+  <div class="glass" id="end">
+    <div class="t">看懂<span class="g">趋势</span>，<br/>才不会被消息牵着走</div>
+    <div class="s">FINANCE · PLAIN EXPLAINER</div>
+  </div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,2.95,"一次降息，怎么影响你的钱包？"],[2.95,6.28,"房贷：浮动利率的，月供可能变少。"],[6.28,9.95,"存款：利息变薄，现金在贬值的路上。"],[9.95,13.38,"理财：债基价格，通常会往上走。"],[13.38,16.21,"但记住：历史规律不是未来承诺。"],[16.21,19.40,"看懂趋势，才不会被消息牵着走。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=24;
+tl.fromTo("#orb1",{x:0,y:0},{x:120,y:80,duration:12,ease:"sine.inOut",yoyo:true,repeat:2},0);
+tl.fromTo("#orb2",{x:0,y:0},{x:-130,y:-90,duration:14,ease:"sine.inOut",yoyo:true,repeat:2},0);
+tl.fromTo("#kick",{opacity:0,letterSpacing:"1em"},{opacity:1,letterSpacing:"0.5em",duration:0.7,ease:"power2.out"},0.5);
+tl.fromTo("#head",{opacity:0,y:44},{opacity:1,y:0,duration:0.65,ease:"power3.out"},0.85);
+tl.to(["#kick","#head"],{opacity:0,y:-34,duration:0.42,ease:"power2.in",stagger:0.05},2.8);
+[["#f1",3.0,-70],["#f2",6.35,70],["#f3",10.0,-70]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,x:p[2]},{opacity:1,x:0,duration:0.55,ease:"power3.out"},p[1]);});
+tl.to(["#f1","#f2","#f3"],{opacity:0,y:-28,duration:0.4,ease:"power2.in",stagger:0.04},12.9);
+tl.fromTo("#warn",{opacity:0,y:60},{opacity:1,y:0,duration:0.45,ease:"power3.out"},13.4);
+tl.to("#warn",{opacity:0,y:-26,duration:0.4,ease:"power2.in"},15.75);
+tl.fromTo("#end",{opacity:0,scale:0.94,y:26},{opacity:1,scale:1,y:0,duration:0.6,ease:"power3.out"},16.25);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:0.8,ease:"power2.in"},22.6);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:14},{opacity:1,y:0,duration:0.3,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.24},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["gn-s4"]=tl;
+})();
+</script>
+</body></html>

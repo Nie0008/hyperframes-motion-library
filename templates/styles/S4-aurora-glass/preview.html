@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- S4 深空玻璃（Aurora Glass）· 52s 预览
+     内容：dsh-superagent 同款解说 seg1+seg2+seg5+seg6（与 S1/S2/S3 同内容可比）。
+     结构语言：深蓝紫渐变场 + 玻璃拟态卡 + 霓虹渐变字 + 发光面积图；缓动 power3，光斑持续漂移。
+     契约：单 paused timeline 注册 __timelines["s4-aurora-preview"]，末尾 set({},{},DUR)，确定性可 seek。 -->
+<html lang="zh-CN" data-composition-id="s4-aurora-preview" data-width="1920" data-height="1080" data-duration="52">
+<head><meta charset="UTF-8"/><title>S4 深空玻璃 · dsh 52s 预览</title>
+<script src="gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:linear-gradient(135deg,#0b1026 0%,#141a3e 45%,#241647 100%);color:#eaf2ff;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+#orb1{width:640px;height:640px;left:-140px;top:-180px;background:radial-gradient(circle,#5b2bd9 0%,transparent 70%)}
+#orb2{width:720px;height:720px;right:-200px;bottom:-260px;background:radial-gradient(circle,#0088ff 0%,transparent 70%)}
+.orb3{position:absolute;width:520px;height:520px;left:38%;top:30%;background:radial-gradient(circle,#00e5ff 0%,transparent 70%);opacity:.28;filter:blur(80px);pointer-events:none}
+.glass{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);border-radius:20px;backdrop-filter:blur(6px)}
+/* SC1 钩子 */
+#kick{position:absolute;left:150px;top:300px;font-size:26px;letter-spacing:.5em;color:#8ab4ff;opacity:0}
+#head{position:absolute;left:146px;top:370px;font-size:118px;font-weight:800;line-height:1.22;opacity:0}
+#head .g{background:linear-gradient(92deg,#7c4dff 8%,#00e5ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sub{position:absolute;left:152px;top:640px;font-size:40px;color:rgba(234,242,255,.75);font-weight:300;opacity:0}
+/* SC2 列表 */
+#lt{position:absolute;left:150px;top:130px;font-size:60px;font-weight:700;opacity:0}
+#lt .g{background:linear-gradient(92deg,#9d7bff,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{position:absolute;left:150px;width:1620px;height:150px;display:flex;align-items:center;gap:40px;padding:0 46px;opacity:0}
+.row .ix{font-size:56px;font-weight:800;width:96px;flex:none;background:linear-gradient(180deg,#a78bff,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row .tx{font-size:44px;font-weight:600}
+.row .dt{margin-left:auto;font-size:26px;color:rgba(234,242,255,.5);font-weight:300}
+/* SC3 数据 */
+#panel{position:absolute;left:150px;top:120px;width:1620px;height:660px;padding:44px 60px;opacity:0}
+#panel h3{font-size:40px;font-weight:700}
+#panel .big{position:absolute;right:64px;top:36px;font-size:76px;font-weight:800}
+#panel .big .g{background:linear-gradient(92deg,#7c4dff,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#panel svg{position:absolute;left:60px;top:130px}
+.chip{position:absolute;font-size:28px;font-weight:600;padding:12px 28px;border-radius:999px;opacity:0}
+#c-mit{left:170px;top:830px;color:#8ab4ff;border:1.5px solid rgba(138,180,255,.5);background:rgba(138,180,255,.08)}
+#c-warn{left:170px;top:830px;color:#ffd27d;border:1.5px solid rgba(255,210,125,.5);background:rgba(255,210,125,.08)}
+#warn2{position:absolute;left:150px;top:905px;font-size:28px;color:rgba(255,210,125,.85);opacity:0}
+/* SC4 收尾 */
+#end{position:absolute;left:460px;top:240px;width:1000px;height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;opacity:0}
+#end .t{font-size:64px;font-weight:800;line-height:1.5;text-align:center}
+#end .t .g{background:linear-gradient(92deg,#9d7bff,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#end .gh{font-family:"SF Mono",Menlo,monospace;font-size:34px;color:#8ab4ff;padding:16px 40px;letter-spacing:.06em}
+#end .s{font-size:26px;color:rgba(234,242,255,.55);font-weight:300;letter-spacing:.2em}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:34px;font-weight:500;color:rgba(234,242,255,.92);background:rgba(10,14,36,.55);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 36px;opacity:0}
+#fade{position:absolute;inset:0;background:#05070f;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="s4-aurora-preview">
+  <div class="orb" id="orb1"></div><div class="orb" id="orb2"></div><div class="orb3" id="orb3"></div>
+  <div id="kick">DEEPSEEK · OPEN SOURCE</div>
+  <div id="head">DeepSeek 开源了<br/><span class="g">dsh-superagent</span></div>
+  <div id="sub">一个针对 GitHub 仓库的超级智能体原型</div>
+  <div id="lt">它是什么？<span class="g">四件事</span></div>
+  <div class="glass row" id="r1" style="top:270px"><div class="ix">01</div><div class="tx">监听仓库事件</div><div class="dt">自动感知 Issue / Push</div></div>
+  <div class="glass row" id="r2" style="top:450px"><div class="ix">02</div><div class="tx">接入飞书协作</div><div class="dt">对话即入口</div></div>
+  <div class="glass row" id="r3" style="top:630px"><div class="ix">03</div><div class="tx">独立会话开工单</div><div class="dt">自己的目录，不打扰任何人</div></div>
+  <div class="glass row" id="r4" style="top:810px"><div class="ix">04</div><div class="tx">直接产出 Pull Request</div><div class="dt">结果发回原对话</div></div>
+  <div class="glass" id="panel">
+    <h3>热度：七天破两万星</h3>
+    <div class="big"><span class="g" id="cnt">0</span> ★</div>
+    <svg width="1500" height="470" viewBox="0 0 1500 470">
+      <defs>
+        <linearGradient id="lgS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#00e5ff"/></linearGradient>
+        <linearGradient id="lgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00e5ff" stop-opacity=".28"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path id="areaP" d="M0,440 C200,436 340,430 520,418 C760,400 920,300 1120,170 C1240,95 1360,40 1470,18 L1470,440 Z" fill="url(#lgA)" opacity="0"/>
+      <path id="lineP" d="M0,440 C200,436 340,430 520,418 C760,400 920,300 1120,170 C1240,95 1360,40 1470,18" fill="none" stroke="url(#lgS)" stroke-width="5" stroke-linecap="round"/>
+      <circle id="msDot" cx="1470" cy="18" r="12" fill="#00e5ff" opacity="0"/>
+      <text x="20" y="468" fill="rgba(234,242,255,.45)" font-size="22">10.31 开源</text>
+      <text x="1380" y="468" fill="rgba(234,242,255,.45)" font-size="22">11.07</text>
+    </svg>
+  </div>
+  <div class="chip glass" id="c-mit">MIT 协议</div>
+  <div class="chip" id="c-warn">研究原型 · 非官方产品</div>
+  <div id="warn2">大部分代码由智能体编写 · 上生产前需要自己审查改造</div>
+  <div class="glass" id="end">
+    <div class="t">九篇编号文档<br/><span class="g">从理念，写到部署</span></div>
+    <div class="gh glass">GitHub · 搜 dsh-superagent</div>
+    <div class="s">按顺序读就行</div>
+  </div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,6.00,"DeepSeek 开源了一个新东西：dsh-superagent，一个超级智能体原型。"],
+[6.50,12.40,"它是什么？一个针对 GitHub 仓库的主动式编程智能体，监听仓库事件，也能接入飞书。"],
+[12.50,18.50,"有人授权它干活，它就开一张工单，在自己的会话和目录里独立完成。"],
+[18.60,24.90,"再把结果发回原来的对话——比如直接给你一个 Pull Request。"],
+[25.40,30.30,"热度方面，仓库 10 月 31 号开源，七天破了两万星，MIT 协议。"],
+[30.40,39.80,"但要注意：官方明确说这是研究原型，不是官方产品，上生产前需要自己审查改造。"],
+[40.30,44.40,"九篇编号文档，从理念一直写到部署，按顺序读就行。"],
+[44.50,49.30,"项目地址在 GitHub，搜 dsh-superagent 就能找到。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=52;
+/* 光斑漂移（贯穿全片） */
+tl.fromTo("#orb1",{x:0,y:0},{x:120,y:80,duration:16,ease:"sine.inOut",yoyo:true,repeat:3},0);
+tl.fromTo("#orb2",{x:0,y:0},{x:-140,y:-90,duration:18,ease:"sine.inOut",yoyo:true,repeat:2},0);
+tl.fromTo("#orb3",{x:0,y:0,opacity:.28},{x:-100,y:60,opacity:.16,duration:14,ease:"sine.inOut",yoyo:true,repeat:3},0);
+/* SC1 钩子 0-6.2 */
+tl.fromTo("#kick",{opacity:0,letterSpacing:"1.1em"},{opacity:1,letterSpacing:"0.5em",duration:0.8,ease:"power2.out"},0.5);
+tl.fromTo("#head",{opacity:0,y:44},{opacity:1,y:0,duration:0.7,ease:"power3.out"},0.9);
+tl.fromTo("#sub",{opacity:0,y:22},{opacity:1,y:0,duration:0.6,ease:"power2.out"},2.4);
+tl.to(["#kick","#head","#sub"],{opacity:0,y:-36,duration:0.45,ease:"power2.in",stagger:0.05},5.85);
+/* SC2 列表 6.5-25.1 */
+tl.fromTo("#lt",{opacity:0,x:-40},{opacity:1,x:0,duration:0.55,ease:"power3.out"},6.6);
+[["#r1",9.3],["#r2",11.2],["#r3",14.0],["#r4",18.6]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,x:-90},{opacity:1,x:0,duration:0.55,ease:"power3.out"},p[1]);});
+tl.to(["#lt","#r1","#r2","#r3","#r4"],{opacity:0,y:-30,duration:0.4,ease:"power2.in",stagger:0.04},24.85);
+/* SC3 数据 25.4-40.1 */
+tl.fromTo("#panel",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},25.4);
+var lp=document.getElementById("lineP"),ap=document.getElementById("areaP");
+var len=lp.getTotalLength();lp.style.strokeDasharray=len;lp.style.strokeDashoffset=len;
+tl.to(lp,{strokeDashoffset:0,duration:2.4,ease:"power2.inOut"},25.7);
+tl.to(ap,{opacity:1,duration:0.8},27.6);
+var cnt={v:0};
+tl.to(cnt,{v:20254,duration:2.5,ease:"power2.inOut",onUpdate:function(){document.getElementById("cnt").textContent=Math.round(cnt.v).toLocaleString();}},25.8);
+tl.fromTo("#msDot",{opacity:0,scale:2.4,transformOrigin:"center"},{opacity:1,scale:1,duration:0.35,ease:"back.out(2)"},28.2);
+tl.fromTo("#c-mit",{opacity:0,y:16},{opacity:1,y:0,duration:0.4},30.6);
+tl.to("#c-mit",{opacity:0,duration:0.3},32.2);
+tl.fromTo("#c-warn",{opacity:0,y:16},{opacity:1,y:0,duration:0.4},32.5);
+tl.fromTo("#warn2",{opacity:0,y:14},{opacity:1,y:0,duration:0.45},34.2);
+tl.to(["#panel","#c-warn","#warn2"],{opacity:0,y:-28,duration:0.42,ease:"power2.in",stagger:0.04},39.8);
+/* SC4 收尾 40.3- */
+tl.fromTo("#end",{opacity:0,scale:0.94,y:26},{opacity:1,scale:1,y:0,duration:0.7,ease:"power3.out"},40.5);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:0.8,ease:"power2.in"},51.0);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:14},{opacity:1,y:0,duration:0.3,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.24},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["s4-aurora-preview"]=tl;
+})();
+</script>
+</body></html>

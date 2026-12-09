@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- 场景模板：知识讲解 · S3 贴纸语言 · 31s
+     序列：钩子问句 → 三误区贴纸卡（逐句拍上）→ 方法卡+对勾章 → 行动贴纸堆。
+     用法：改 CAPS 与卡片文字；重跑逐句 TTS 后按 timing.txt 平移场景时间（见 scenes.md SC-B/SC-D）。
+     配音：say Tingting 离线 7 句 28.16s（assets/audio/）。确定性时间线。 -->
+<html lang="zh-CN" data-composition-id="pk-knowledge" data-width="1920" data-height="1080" data-duration="27">
+<head><meta charset="UTF-8"/><!-- 推广视频（复用 knowledge-s3 模板，跨主题复用验证实例） -->
+<title>知识讲解模板 · S3</title>
+<script src="../../../templates/styles/S3-sticker/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#fff1cf;color:#17130c;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#stripes{position:absolute;inset:0;z-index:1;opacity:.5;background:repeating-linear-gradient(-24deg,transparent 0 46px,rgba(255,61,129,.05) 46px 92px)}
+/* SC1 钩子 */
+#kick{position:absolute;left:120px;top:170px;background:#17130c;color:#9ef01a;font-size:30px;font-weight:800;padding:10px 28px;border-radius:14px;transform:rotate(-1.6deg);opacity:0;z-index:10}
+#head{position:absolute;left:114px;top:280px;font-size:150px;font-weight:800;line-height:1.15;text-shadow:8px 8px 0 #ff3d81;opacity:0;z-index:10}
+/* SC2 误区贴纸卡 */
+.card{position:absolute;width:560px;border:6px solid #17130c;border-radius:24px;background:#fff;box-shadow:12px 12px 0 rgba(23,19,12,.9);padding:34px 38px;opacity:0;z-index:10}
+.card .no{display:inline-block;background:#ff3d81;color:#fff;font-size:26px;font-weight:800;border-radius:10px;padding:5px 18px;border:3.5px solid #17130c;transform:rotate(-2deg)}
+.card .t{font-size:44px;font-weight:800;margin-top:14px;line-height:1.4}
+.card .x{position:absolute;right:-20px;top:-24px;width:64px;height:64px;border-radius:50%;background:#ff3d81;border:5px solid #17130c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;opacity:0}
+#c1{left:110px;top:230px;transform:rotate(-1.3deg)}
+#c2{left:700px;top:420px;transform:rotate(1.1deg)}
+#c3{left:1250px;top:200px;transform:rotate(-.8deg)}
+/* SC3 方法卡 */
+#how{position:absolute;left:240px;top:230px;width:1440px;border:6px solid #17130c;border-radius:28px;background:#fff;box-shadow:16px 16px 0 rgba(23,19,12,.9);padding:60px 70px;opacity:0;z-index:10}
+#how .k{font-size:30px;font-weight:800;color:#ff3d81}
+#how .t{font-size:84px;font-weight:800;line-height:1.4;margin-top:16px}
+#how .t .n{background:#9ef01a;border-radius:12px;padding:2px 18px;display:inline-block;transform:rotate(-1deg)}
+#how .s{font-size:40px;font-weight:700;margin-top:26px;color:rgba(23,19,12,.75);opacity:0}
+#howck{position:absolute;right:-34px;top:-40px;width:110px;height:110px;border-radius:50%;background:#9ef01a;border:6px solid #17130c;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;transform:rotate(9deg);opacity:0}
+/* SC4 行动堆 */
+#pile{position:absolute;left:0;right:0;top:230px;height:500px;opacity:0;z-index:10}
+.pk{position:absolute;border:6px solid #17130c;border-radius:30px;background:#fff;box-shadow:16px 16px 0 rgba(23,19,12,.9)}
+#pk1{left:360px;top:40px;width:1200px;height:330px;transform:rotate(-1.3deg);background:#ffd9e8}
+#pk2{left:480px;top:110px;width:960px;height:270px;transform:rotate(1deg);display:flex;align-items:center;justify-content:center}
+#pk2 .t{font-size:72px;font-weight:800;text-align:center;line-height:1.45}
+#pk2 .t span{color:#ff3d81}
+#pkck{position:absolute;right:-30px;top:-44px;width:110px;height:110px;border-radius:50%;background:#9ef01a;border:6px solid #17130c;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;transform:rotate(9deg);opacity:0}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:5px solid #17130c;border-radius:16px;padding:15px 40px;font-size:37px;font-weight:800;opacity:0;box-shadow:8px 8px 0 rgba(23,19,12,.85)}
+#fade{position:absolute;inset:0;background:#17130c;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="pk-knowledge">
+  <div id="stripes"></div>
+  <div id="kick">开源模板库 · AI 视频工程</div>
+  <div id="head">AI 能出片吗？</div>
+  <div class="card" id="c1"><span class="no">开源</span><div class="t">我们的<br/>视频模板库</div><div class="x">✗</div></div>
+  <div class="card" id="c2"><span class="no">规模</span><div class="t">六套风格<br/>十四个场景模板</div><div class="x">✗</div></div>
+  <div class="card" id="c3"><span class="no">离线</span><div class="t">全程离线配音<br/>文案不出电脑</div><div class="x">✗</div></div>
+  <div id="how"><div id="howck">✓</div>
+    <div class="k">每个模板都过了什么</div>
+    <div class="t">机器检查，<span class="n">逐帧目检</span></div>
+    <div class="s">渲染、看片、修复，然后才交付。</div></div>
+  <div id="pile">
+    <div class="pk" id="pk1"></div>
+    <div class="pk" id="pk2"><div class="t">仓库在 <span>GitHub</span><br/>开源，可改</div><div id="pkck">✓</div></div>
+  </div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,3.83,"给 AI 一句主题，它能做出一条成片吗？"],[3.83,6.14,"这是我们的开源视频模板库。"],[6.14,10.87,"六套视觉风格，十四个场景模板，从讲解到历史。"],[10.87,14.13,"全程离线配音，文案不出你的电脑。"],[14.13,17.79,"每个模板，都过了机器检查和逐帧目检。"],[17.79,21.80,"仓库在 GitHub，开源可改，链接在评论区。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=27;
+/* SC1 钩子 0.3-3.1 */
+tl.fromTo("#kick",{opacity:0,scale:1.6,rotation:5},{opacity:1,scale:1,rotation:-1.6,duration:0.3,ease:"power4.in"},0.45);
+tl.fromTo("#head",{opacity:0,y:60,scale:0.94},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)"},0.75);
+tl.to(["#kick","#head"],{opacity:0,y:-110,scale:0.92,rotation:-4,duration:0.35,ease:"power2.in",stagger:0.04},3.7);
+/* SC2 误区卡逐句拍上 3.2-14.5 */
+[["#c1",3.95,-1.3],["#c2",6.25,1.1],["#c3",10.95,-0.8]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:-170,scale:1.2,rotation:p[2]+5},{opacity:1,y:0,scale:1,rotation:p[2],duration:0.4,ease:"power3.in"},p[1]);
+ tl.fromTo(p[0]+" .x",{opacity:0,scale:2,rotation:-20},{opacity:1,scale:1,rotation:0,duration:0.28,ease:"back.out(2.4)"},p[1]+0.9);});
+tl.to(["#c1","#c2","#c3"],{opacity:0,scale:0.82,y:-100,duration:0.32,ease:"power2.in",stagger:0.05},14.0);
+/* SC3 方法卡 14.65-21.75 */
+tl.fromTo("#how",{opacity:0,y:120,scale:0.96},{opacity:1,y:0,scale:1,duration:0.4,ease:"power3.in"},14.25);
+tl.fromTo("#howck",{opacity:0,scale:2.2,rotation:-16},{opacity:1,scale:1,rotation:9,duration:0.3,ease:"back.out(2.4)"},17.6);
+tl.fromTo("#how .s",{opacity:0,y:18},{opacity:1,y:0,duration:0.4},15.4);
+tl.to("#how",{opacity:0,scale:0.9,y:-80,duration:0.32,ease:"power2.in"},17.65);
+/* SC4 行动堆 22.05- */
+tl.fromTo("#pile",{opacity:0},{opacity:1,duration:0.2},17.95);
+tl.fromTo("#pk1",{opacity:0,y:-190,rotation:-7},{opacity:1,y:0,rotation:-1.3,duration:0.4,ease:"power3.in"},18.1);
+tl.fromTo("#pk2",{opacity:0,y:-210,rotation:6},{opacity:1,y:0,rotation:1,duration:0.4,ease:"power3.in"},18.5);
+tl.fromTo("#pkck",{opacity:0,scale:2.2,rotation:-14},{opacity:1,scale:1,rotation:9,duration:0.3,ease:"back.out(2.4)"},20.2);
+tl.to("#fade",{opacity:1,duration:0.8,ease:"power2.in"},25.0);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["pk-knowledge"]=tl;
+})();
+</script>
+</body></html>

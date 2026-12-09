@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- 场景模板：美食探店 · S3 贴纸语言 · 27s
+     序列：钩子 → 三家店卡（逐句拍上）→ 人均价格条（标注「价格为示例」）→ 地址收尾。
+     配音：say Tingting 离线 6 句 24.06s。确定性时间线。 -->
+<html lang="zh-CN" data-composition-id="gf-s3" data-width="1920" data-height="1080" data-duration="27">
+<head><meta charset="UTF-8"/><title>美食探店模板 · S3</title>
+<script src="../../styles/S3-sticker/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#fff1cf;color:#17130c;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#stripes{position:absolute;inset:0;z-index:1;opacity:.5;background:repeating-linear-gradient(-24deg,transparent 0 46px,rgba(255,61,129,.05) 46px 92px)}
+#kick{position:absolute;left:120px;top:170px;background:#17130c;color:#9ef01a;font-size:30px;font-weight:800;padding:10px 28px;border-radius:14px;transform:rotate(-1.6deg);opacity:0;z-index:10}
+#head{position:absolute;left:114px;top:280px;font-size:140px;font-weight:800;line-height:1.15;text-shadow:8px 8px 0 #ff3d81;opacity:0;z-index:10}
+.card{position:absolute;width:560px;border:6px solid #17130c;border-radius:24px;background:#fff;box-shadow:12px 12px 0 rgba(23,19,12,.9);padding:34px 38px;opacity:0;z-index:10}
+.card .no{display:inline-block;background:#9ef01a;color:#17130c;font-size:26px;font-weight:800;border-radius:10px;padding:5px 18px;border:3.5px solid #17130c;transform:rotate(-2deg)}
+.card .t{font-size:46px;font-weight:800;margin-top:14px;line-height:1.4}
+.card .s{font-size:30px;font-weight:600;color:rgba(23,19,12,.6);margin-top:10px}
+#c1{left:110px;top:250px;transform:rotate(-1.3deg)}
+#c2{left:700px;top:430px;transform:rotate(1.1deg)}
+#c3{left:1250px;top:220px;transform:rotate(-.8deg)}
+#price{position:absolute;left:240px;top:330px;width:1440px;border:6px solid #17130c;border-radius:28px;background:#fff;box-shadow:16px 16px 0 rgba(23,19,12,.9);padding:56px 70px;opacity:0;z-index:10}
+#price .t{font-size:88px;font-weight:800}
+#price .t span{color:#ff3d81}
+#price .demo{display:inline-block;margin-left:28px;font-size:26px;font-weight:700;color:#ff3d81;border:3px solid #ff3d81;border-radius:999px;padding:8px 22px;vertical-align:24px;transform:rotate(2deg)}
+#addr{position:absolute;left:0;right:0;top:330px;text-align:center;font-size:96px;font-weight:800;opacity:0;z-index:10}
+#addr .n{background:#17130c;color:#9ef01a;border-radius:16px;padding:4px 30px;display:inline-block;transform:rotate(-1.2deg)}
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:5px solid #17130c;border-radius:16px;padding:15px 40px;font-size:37px;font-weight:800;opacity:0;box-shadow:8px 8px 0 rgba(23,19,12,.85)}
+#fade{position:absolute;inset:0;background:#17130c;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="gf-s3">
+  <div id="stripes"></div>
+  <div id="kick">美食探店 · 实测三天</div>
+  <div id="head">这条街，<br/>替你吃过了</div>
+  <div class="card" id="c1"><span class="no">第一家</span><div class="t">现烤烧饼</div><div class="s">酥到掉渣</div></div>
+  <div class="card" id="c2"><span class="no">第二家</span><div class="t">老式锅贴</div><div class="s">底脆得能听见响</div></div>
+  <div class="card" id="c3"><span class="no">第三家</span><div class="t">甜品铺子</div><div class="s">吃完记得打包</div></div>
+  <div id="price"><div class="t">三家加起来，人均<span>不过百</span></div><div class="demo">价格为示例 · 以到店为准</div></div>
+  <div id="addr">地址都在 <span class="n">评论区</span></div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,3.90,"这条街的宝藏小店，我替你试了三天。"],[3.90,7.06,"第一家：现烤烧饼，酥到掉渣。"],[7.06,10.67,"第二家：老式锅贴，底脆得能听见响。"],[10.67,14.07,"第三家：甜品铺子，吃完记得打包。"],[14.07,19.24,"三家加起来，人均不过百。价格为示例，以到店为准。"],[19.24,22.11,"地址和营业时间，都在评论区。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=27;
+tl.fromTo("#kick",{opacity:0,scale:1.6,rotation:5},{opacity:1,scale:1,rotation:-1.6,duration:0.3,ease:"power4.in"},0.45);
+tl.fromTo("#head",{opacity:0,y:60,scale:0.94},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)"},0.75);
+tl.to(["#kick","#head"],{opacity:0,y:-110,scale:0.92,rotation:-4,duration:0.35,ease:"power2.in",stagger:0.04},3.75);
+[["#c1",3.95,-1.3],["#c2",7.05,1.1],["#c3",10.65,-0.8]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:-170,scale:1.2,rotation:p[2]+5},{opacity:1,y:0,scale:1,rotation:p[2],duration:0.4,ease:"power3.in"},p[1]);});
+tl.to(["#c1","#c2","#c3"],{opacity:0,scale:0.82,y:-100,duration:0.32,ease:"power2.in",stagger:0.05},13.55);
+tl.fromTo("#price",{opacity:0,y:120,scale:0.96},{opacity:1,y:0,scale:1,duration:0.4,ease:"power3.in"},14.05);
+tl.to("#price",{opacity:0,scale:0.9,y:-80,duration:0.32,ease:"power2.in"},18.65);
+tl.fromTo("#addr",{opacity:0,y:60,scale:0.9},{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(1.6)"},19.2);
+tl.to("#fade",{opacity:1,duration:0.8,ease:"power2.in"},26.0);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["gf-s3"]=tl;
+})();
+</script>
+</body></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- 主题A验证 · S2 明亮编辑 · 36s
+     输入：仅主题"为什么番茄工作法难坚持"→AI 梳理结构；三原因标"常见情况·非统计结论"，
+     建议标"通用思路·不是保证"；离线配音（macOS say·Tingting）。确定性时间线。 -->
+<html lang="zh-CN" data-composition-id="themeA-tomato-s2" data-width="1920" data-height="1080" data-duration="36">
+<head><meta charset="UTF-8"/><title>主题A · 番茄工作法 · S2</title>
+<script src="../../templates/styles/S2-editorial/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#f6f2ea;color:#191512;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#paper{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(25,21,18,.02) 0 1px,transparent 1px 3px),#f6f2ea}
+#masthead{position:absolute;left:90px;right:90px;top:44px;height:5px;background:#191512;z-index:30;opacity:0}
+#field{position:absolute;inset:0;background:#d8492b;z-index:55;opacity:0;pointer-events:none}
+#fieldInk{position:absolute;inset:0;background:#191512;z-index:54;opacity:0;pointer-events:none}
+/* S1 钩子 */
+#kick{position:absolute;left:90px;top:150px;font-size:28px;letter-spacing:.42em;color:#d8492b;font-weight:800;opacity:0}
+#head{position:absolute;left:88px;top:230px;font-size:120px;font-weight:800;line-height:1.2}
+#head .w{display:inline-block;opacity:0;transform:translateY(40px)}
+#und{position:absolute;left:94px;top:560px;width:0;height:12px;background:#d8492b}
+#chipA{position:absolute;left:94px;top:640px;font-size:28px;color:rgba(25,21,18,.6);opacity:0}
+/* S2 列表 */
+#lh{position:absolute;left:90px;top:120px;font-size:56px;font-weight:800;opacity:0}
+#lchip{position:absolute;right:90px;top:132px;font-size:24px;color:#d8492b;border:2.5px solid #d8492b;border-radius:6px;padding:6px 20px;font-weight:700;opacity:0}
+.lit{position:absolute;left:90px;width:100%;height:190px;display:flex;align-items:center;gap:44px;opacity:0;border-bottom:2px solid rgba(25,21,18,.16)}
+.lit .no{font-size:100px;font-weight:800;color:#d8492b;width:140px;flex:none}
+.lit .t{font-size:50px;font-weight:700}
+.lit .u{position:absolute;left:186px;bottom:34px;height:8px;width:0;background:#d8492b}
+/* S3 建议 */
+#advice{position:absolute;left:90px;right:90px;top:200px;background:#fffdf8;border:3px solid #191512;box-shadow:14px 14px 0 rgba(25,21,18,.14);border-radius:6px;padding:56px 70px;opacity:0}
+#advice .k{font-size:30px;font-weight:800;color:#d8492b;margin-bottom:24px}
+#advice .tx{font-size:64px;font-weight:800;line-height:1.5}
+#advice .nt{margin-top:30px;font-size:28px;color:rgba(25,21,18,.55)}
+/* S4 总结 */
+#pull{position:absolute;left:120px;top:280px;width:1500px;opacity:0}
+#pull .qm{font-size:170px;font-weight:800;color:#d8492b;line-height:.6;font-family:Georgia,serif}
+#pull .tx{font-size:84px;font-weight:800;line-height:1.45;margin-top:24px;color:#f6f2ea}
+#pull .tx span{border-bottom:10px solid #d8492b;padding-bottom:4px}
+#pull .src{margin-top:36px;font-size:28px;color:rgba(246,242,234,.6)}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#191512;color:#f6f2ea;border-radius:6px;padding:16px 42px;font-size:37px;font-weight:600;opacity:0}
+#fade{position:absolute;inset:0;background:#191512;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="themeA-tomato-s2">
+  <div id="paper"></div><div id="field"></div><div id="fieldInk"></div>
+  <div id="masthead"></div>
+  <div id="kick">时间管理 · 常见误区</div>
+  <div id="head"></div>
+  <div id="und"></div>
+  <div id="chipA">AI 梳理 · 常见情况，非统计结论</div>
+  <div id="lh">为什么难坚持？常见的原因有三个：</div>
+  <div id="lchip">常见情况 · 非统计结论</div>
+  <div class="lit" id="r1" style="top:250px"><div class="no">1</div><div class="t">打断太多——25 分钟里总有事找你</div><div class="u"></div></div>
+  <div class="lit" id="r2" style="top:470px"><div class="no">2</div><div class="t">粒度太粗——一个番茄装不下手头的活</div><div class="u"></div></div>
+  <div class="lit" id="r3" style="top:690px"><div class="no">3</div><div class="t">缺少恢复——连轴转几个番茄就累了</div><div class="u"></div></div>
+  <div id="advice"><div class="k">一个可行的调整（通用思路 · 不是保证）</div>
+    <div class="tx">把番茄切小一半，<br/>允许被打断后重新计时</div>
+    <div class="nt">按自己的节奏试，比硬扛更重要</div></div>
+  <div id="pull"><div class="qm">“</div>
+    <div class="tx">别把它当成纪律，<br/><span>把它当成工具</span></div>
+    <div class="src">—— 本期观点 · 欢迎评论区聊聊你的用法</div></div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var h=document.getElementById("head");
+"为什么你总是坚持不下去？".split("").forEach(function(c){var s=document.createElement("span");s.className="w";s.textContent=c;h.appendChild(s);});
+var CAPS=[[0.80,4.61,"番茄工作法，为什么你总是坚持不下去？"],[4.71,6.31,"常见的原因有三个。"],[6.61,10.84,"第一，打断太多，二十五分钟里总有事找你。"],[10.94,15.35,"第二，粒度太粗，一个番茄装不下手头的活。"],[15.45,19.72,"第三，缺少恢复，连轴转几个番茄就累了。"],[19.82,28.41,"一个可行的调整：把番茄切小一半，允许被打断后重新计时。这是通用思路，不是保证。"],[29.26,34.60,"方法没有错。别把它当成纪律，把它当成工具。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=36;
+tl.fromTo("#masthead",{scaleX:0,opacity:1,transformOrigin:"left"},{scaleX:1,duration:0.5,ease:"power3.out"},0.2);
+tl.fromTo("#kick",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4},0.5);
+document.querySelectorAll("#head .w").forEach(function(s,i){tl.to(s,{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.8+i*0.045);});
+tl.fromTo("#und",{width:0},{width:700,duration:0.5,ease:"power2.inOut"},2.4);
+tl.fromTo("#chipA",{opacity:0,y:12},{opacity:1,y:0,duration:0.4},2.9);
+/* →列表 色场擦切 */
+tl.to("#field",{opacity:1,duration:0.28,ease:"power2.in"},4.7);
+tl.set(["#kick","#head","#und","#chipA"],{opacity:0},4.97);tl.set("#field",{opacity:0},5.15);
+tl.fromTo("#lh",{opacity:0,y:28},{opacity:1,y:0,duration:0.45,ease:"power3.out"},5.3);
+tl.fromTo("#lchip",{opacity:0},{opacity:1,duration:0.35},5.5);
+[["#r1",6.61],["#r2",10.94],["#r3",15.45]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:34},{opacity:1,y:0,duration:0.45,ease:"power3.out"},p[1]);
+ tl.fromTo(p[0]+" .u",{width:0},{width:1180,duration:0.5,ease:"power2.inOut"},p[1]+0.2);});
+/* →建议 擦切 */
+tl.to("#field",{opacity:1,duration:0.28,ease:"power2.in"},19.15);
+tl.set(["#lh","#lchip","#r1","#r2","#r3"],{opacity:0},19.42);tl.set("#field",{opacity:0},19.6);
+tl.fromTo("#advice",{opacity:0,y:44},{opacity:1,y:0,duration:0.5,ease:"power3.out"},19.75);
+/* →总结 深墨场 */
+tl.to("#fieldInk",{opacity:1,duration:0.3,ease:"power2.in"},28.9);
+tl.set("#advice",{opacity:0},29.15);
+tl.set("#fieldInk",{zIndex:1},29.2);
+tl.fromTo("#pull",{opacity:0},{opacity:1,duration:0.2},29.3);
+tl.fromTo("#pull .qm",{opacity:0,scale:0.5,transformOrigin:"left top"},{opacity:1,scale:1,duration:0.4,ease:"back.out(1.5)"},29.35);
+tl.fromTo("#pull .tx",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out"},29.5);
+tl.fromTo("#pull .src",{opacity:0},{opacity:1,duration:0.4},30.6);
+tl.to("#fade",{opacity:1,duration:0.7,ease:"power2.in"},35.1);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["themeA-tomato-s2"]=tl;
+})();
+</script>
+</body></html>

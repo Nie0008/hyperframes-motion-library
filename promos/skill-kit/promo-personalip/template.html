@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- 场景模板：个人IP · S5 综艺语言 · 26s · 首次带人物框（占位标注，可接真人）
+     序列：砸入自我介绍+人物框大窗 → 人物框变焦为角落+三主张 → 金句黑幕冲击 → 关注 CTA。
+     用法：替换名字/主张/金句与 CAPS；「占位人设」标签在接真人后删除。
+     配音：say Tingting 离线 6 句 22.96s。确定性时间线。 -->
+<html lang="zh-CN" data-composition-id="pk-personalip" data-width="1920" data-height="1080" data-duration="21">
+<head><meta charset="UTF-8"/><title>个人IP模板 · S5</title>
+<script src="../../../templates/styles/S5-impact-pop/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#ffd400;color:#111;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#speed{position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(115deg,transparent 0 120px,rgba(17,17,17,.06) 120px 128px),repeating-linear-gradient(-65deg,transparent 0 200px,rgba(17,17,17,.05) 200px 206px);z-index:1}
+.bar{position:absolute;background:#111;z-index:2}
+#bar1{left:-60px;top:120px;width:560px;height:34px;transform:rotate(-8deg)}
+#bar2{right:-40px;bottom:150px;width:480px;height:26px;transform:rotate(7deg)}
+/* 人物框（占位） */
+#ph{position:absolute;right:150px;top:210px;width:460px;height:560px;background:#fff;border:8px solid #111;box-shadow:18px 18px 0 #111;border-radius:26px;overflow:hidden;transform:rotate(2deg);z-index:12;opacity:0}
+#ph .face{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:220px;height:220px;border-radius:50%;background:#ffd9e8;border:6px solid #17130c}
+#ph .body{position:absolute;left:50%;bottom:-130px;transform:translateX(-50%);width:380px;height:230px;border-radius:130px 130px 0 0;background:#9ef01a;border:6px solid #17130c;border-bottom:none}
+#ph .tag{position:absolute;left:0;right:0;bottom:0;background:#111;color:#ffd400;font-size:22px;font-weight:800;text-align:center;padding:12px 0;letter-spacing:.1em}
+#ph .wave{position:absolute;left:0;right:0;top:64%;display:flex;justify-content:center;gap:10px}
+#ph .wave i{width:9px;background:#ff3d81;border-radius:5px}
+/* SC1 名字 */
+#name{position:absolute;left:120px;top:240px;font-size:150px;font-weight:900;line-height:1.15;z-index:10;opacity:0}
+#name .r{color:#ff3b30;text-shadow:10px 10px 0 #111}
+#sub1{position:absolute;left:128px;top:560px;font-size:46px;font-weight:900;background:#111;color:#fff;padding:14px 34px;transform:rotate(-1.4deg);opacity:0;z-index:10}
+/* SC2 三主张 */
+.strip{position:absolute;left:120px;background:#fff;border:7px solid #111;box-shadow:14px 14px 0 #111;font-size:50px;font-weight:900;padding:22px 40px;transform:skewX(-3deg);opacity:0;z-index:10}
+#st1{top:220px}
+#st2{top:430px;left:220px}
+#st3{top:640px}
+/* SC3 金句 */
+/* SC4 CTA */
+#freq{position:absolute;left:120px;top:300px;font-size:64px;font-weight:900;background:#111;color:#ffd400;padding:24px 44px;transform:rotate(-1.6deg);opacity:0;z-index:10}
+#follow{position:absolute;left:120px;top:520px;background:#ff3b30;color:#fff;border:8px solid #111;box-shadow:16px 16px 0 #111;font-size:70px;font-weight:900;padding:26px 60px;transform:rotate(-2deg);opacity:0;z-index:10}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:6px solid #111;border-radius:6px;padding:14px 36px;font-size:36px;font-weight:800;opacity:0;box-shadow:10px 10px 0 rgba(17,17,17,.85);z-index:50}
+#quote{display:none}
+#fade{position:absolute;inset:0;background:#111;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="pk-personalip">
+  <div id="speed"></div><div class="bar" id="bar1"></div><div class="bar" id="bar2"></div>
+  <div id="ph">
+    <div class="face"></div><div class="body"></div>
+    <div class="wave"><i style="height:14px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:36px"></i><i style="height:16px"></i></div>
+    <div class="tag">占位人设 · 可替换真人</div>
+  </div>
+  <div id="name">我做了一套<br/><span class="r">开源模板</span></div>
+  <div id="sub1">给 AI 用的视频工程</div>
+  <div class="strip" id="st1">渲染 · 看片 · 修到能播</div>
+  <div class="strip" id="st2">场景跟着内容换</div>
+  <div class="strip" id="st3">配音全程离线</div>
+  <div id="quote"><div class="t">工具是拿来<span class="y">省时间</span>的，<br/>不是拿来供着的。</div></div>
+  <div id="freq">链接在评论区</div>
+  <div id="follow">拿去改</div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,2.64,"我做了一套开源视频模板。"],[2.64,6.99,"每一套都实拍过：渲染、看片、修到能播。"],[6.99,10.38,"数据图、大事年表，场景跟着内容换。"],[10.38,13.32,"配音全程离线，文案不出电脑。"],[13.32,15.96,"模板链接在评论区，拿去改。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=21;
+/* SC1 名字砸入+人物框拍上 0.4-3.4 */
+tl.fromTo("#name",{opacity:0,scale:2.2,y:-60,rotation:-6},{opacity:1,scale:1,y:0,rotation:0,duration:0.32,ease:"power4.in"},0.45);
+tl.to("#root",{x:12,duration:0.05,ease:"none",yoyo:true,repeat:5},0.77);
+tl.fromTo("#sub1",{opacity:0,x:-160},{opacity:1,x:0,duration:0.4,ease:"power3.out"},1.9);
+tl.fromTo("#ph",{opacity:0,x:420,rotation:8},{opacity:1,x:0,rotation:2,duration:0.45,ease:"power3.in"},0.9);
+/* →SC2：名字让位，人物框变焦角落 3.45（scale 0.5 + origin top right，内部随缩） */
+tl.to(["#name","#sub1"],{opacity:0,y:-80,scale:0.9,duration:0.3,ease:"power3.in",stagger:0.04},2.7);
+tl.to("#ph",{scale:0.5,top:50,right:50,transformOrigin:"top right",duration:0.55,ease:"power3.inOut"},2.8);
+[["#st1",2.85,-420,-5],["#st2",7.15,420,4],["#st3",10.85,-420,-6]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,x:p[2],rotation:p[3]-4},{opacity:1,x:0,rotation:0,duration:0.35,ease:"power3.in"},p[1]);});
+/* SC3 金句 12.7-17.4 */
+tl.to(["#st1","#st2","#st3"],{opacity:0,y:-70,duration:0.3,ease:"power3.in",stagger:0.04},13.25);
+tl.to("#root",{x:14,duration:0.05,ease:"none",yoyo:true,repeat:5},13.06);
+/* SC4 CTA 17.6- */
+tl.fromTo("#follow",{opacity:0,scale:1.9,rotation:-8},{opacity:1,scale:1,rotation:-2,duration:0.3,ease:"power4.in"},14.8);
+tl.to("#root",{x:12,duration:0.05,ease:"none",yoyo:true,repeat:5},15.2);
+tl.to("#follow",{scale:1.06,duration:0.5,ease:"sine.inOut",yoyo:true,repeat:3},16.4);
+tl.to("#fade",{opacity:1,duration:0.8,ease:"power2.in"},18.8);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["pk-personalip"]=tl;
+})();
+</script>
+</body></html>

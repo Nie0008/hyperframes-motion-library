@@ -1,0 +1,126 @@
+<!doctype html>
+<!--
+  brand-opener 品牌片头模板 (1920x1080, 8s)
+
+  结构：品牌字母标旋转缩放入场 → 品牌名展开 → 标语淡入 → 光扫 → 收黑。
+  纯内置图形 + GSAP，无外部素材；品牌名/标语/配色全部变量驱动。
+  时间线 seek 安全：无随机、无网络依赖（GSAP CDN 除外）、末尾 set 标记时长。
+-->
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+  { "id": "monogram", "type": "string", "role": "content", "label": "字母标", "description": "字母标文字，1-2 个字符，如品牌首字母。", "default": "N", "maxLength": 2 },
+  { "id": "brand", "type": "string", "role": "content", "label": "品牌名", "description": "品牌名全称，建议 12 字符以内。", "default": "NIE STUDIO" },
+  { "id": "tagline", "type": "string", "role": "content", "label": "标语", "description": "品牌标语，建议 16 字以内。", "default": "让每一个画面都有节奏" },
+  { "id": "accent", "type": "color", "role": "style", "label": "强调色", "description": "字母标、光扫与装饰线的强调色。", "default": "#f59e0b" },
+  { "id": "ground", "type": "color", "role": "style", "label": "背景色", "description": "背景色，建议深色。", "default": "#101014" }
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>品牌片头 · brand-opener</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      body {
+        background: var(--ground, #101014);
+        color: #f5f5f7;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+      }
+      #bo-root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #bo-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; }
+      #bo-mark-wrap { position: relative; width: 240px; height: 240px; }
+      #bo-ring { position: absolute; inset: 0; border: 3px solid color-mix(in srgb, var(--accent, #f59e0b) 65%, transparent); border-radius: 64px; }
+      #bo-mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 120px; font-weight: 800; color: var(--accent, #f59e0b); border-radius: 64px; background: color-mix(in srgb, var(--accent, #f59e0b) 12%, transparent); }
+      #bo-brand-row { display: flex; align-items: baseline; gap: 4px; height: 110px; }
+      #bo-brand { font-size: 96px; font-weight: 800; letter-spacing: 0.14em; }
+      #bo-brand .bo-ch { display: inline-block; opacity: 0; transform: translateY(46px); }
+      #bo-tagline { font-size: 40px; letter-spacing: 0.42em; padding-left: 0.42em; opacity: 0; color: color-mix(in srgb, #f5f5f7 78%, transparent); }
+      #bo-sweep { position: absolute; top: 0; bottom: 0; width: 420px; left: -500px; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent, #f59e0b) 26%, transparent), transparent); opacity: 0; }
+      #bo-rule { width: 0; height: 4px; background: var(--accent, #f59e0b); border-radius: 2px; }
+      /* 收黑幕 */
+      #bo-fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="bo-root"
+      data-composition-id="brand-opener"
+      data-width="1920"
+      data-height="1080"
+      data-duration="8"
+    >
+      <div id="bo-sweep"></div>
+      <div id="bo-center">
+        <div id="bo-mark-wrap">
+          <div id="bo-ring"></div>
+          <div id="bo-mark"></div>
+        </div>
+        <div id="bo-brand-row"><div id="bo-brand"></div></div>
+        <div id="bo-rule"></div>
+        <div id="bo-tagline"></div>
+      </div>
+      <div id="bo-fade"></div>
+    </div>
+
+    <script>
+      (function () {
+        function readVars() {
+          var out = {};
+          try {
+            var raw = document.documentElement.getAttribute("data-composition-variables") || "[]";
+            JSON.parse(raw).forEach(function (v) { out[v.id] = v.default; });
+          } catch (e) {}
+          return out;
+        }
+        var V = readVars();
+        document.getElementById("bo-mark").textContent = V.monogram;
+        document.getElementById("bo-tagline").textContent = V.tagline;
+
+        // 品牌名逐字拆分（确定性行为）
+        var brandEl = document.getElementById("bo-brand");
+        var brandText = String(V.brand || "");
+        brandEl.innerHTML = "";
+        var chars = [];
+        for (var i = 0; i < brandText.length; i++) {
+          var span = document.createElement("span");
+          span.className = "bo-ch";
+          span.textContent = brandText[i];
+          brandEl.appendChild(span);
+          chars.push(span);
+        }
+
+        var tl = gsap.timeline({ paused: true });
+        var DUR = 8;
+
+        // 0-1.4 字母标入场：旋转 + 弹性缩放
+        tl.fromTo("#bo-mark-wrap", { opacity: 0, scale: 0.4, rotation: -120 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.9, ease: "back.out(1.6)" }, 0.1);
+        tl.fromTo("#bo-ring", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.35);
+
+        // 1.2-2.4 品牌名逐字升起
+        chars.forEach(function (span, i) {
+          tl.to(span, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.2 + i * 0.07);
+        });
+        tl.fromTo("#bo-rule", { width: 0 }, { width: 420, duration: 0.55, ease: "power2.inOut" }, 1.2 + brandText.length * 0.07 + 0.1);
+
+        // 2.6-3.4 标语淡入
+        tl.to("#bo-tagline", { opacity: 0.9, duration: 0.7, ease: "power2.out" }, 2.6);
+
+        // 3.4-4.2 光扫
+        tl.fromTo("#bo-sweep", { opacity: 0, x: 0 }, { opacity: 1, x: 2400, duration: 0.85, ease: "power2.inOut" }, 3.4);
+
+        // 4.2-6.8 hold（呼吸微动）
+        tl.to("#bo-mark-wrap", { scale: 1.03, duration: 1.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.4);
+
+        // 6.8-8 收黑
+        tl.to("#bo-fade", { opacity: 1, duration: 0.9, ease: "power2.in" }, 7.0);
+
+        tl.set({}, {}, DUR);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["brand-opener"] = tl;
+      })();
+    </script>
+  </body>
+</html>

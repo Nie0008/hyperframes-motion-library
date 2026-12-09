@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- 场景驱动示范 B：旅行攻略（深蓝底）——与示范 A（美食）零同族
+     场景选型：钩子=S4渐变字+光斑 → 三日=SC-T轴线逐日点亮 → 住宿=S6衬线安静行 → CTA=S1 HUD verdict。
+     配音资产复用（6 句，时间轴同旧版）。 -->
+<html lang="zh-CN" data-composition-id="gtravel-sd" data-width="1920" data-height="1080" data-duration="24">
+<head><meta charset="UTF-8"/><title>旅行攻略 · 场景驱动版</title>
+<script src="../../styles/S4-aurora-glass/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:linear-gradient(135deg,#0b1026 0%,#141a3e 45%,#241647 100%);color:#eaf2ff;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+#orb1{width:640px;height:640px;left:-140px;top:-180px;background:radial-gradient(circle,#5b2bd9 0%,transparent 70%)}
+#orb2{width:720px;height:720px;right:-200px;bottom:-260px;background:radial-gradient(circle,#0088ff 0%,transparent 70%)}
+.glass{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);border-radius:20px;backdrop-filter:blur(6px)}
+.g{background:linear-gradient(92deg,#7c4dff 8%,#00e5ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* SC1 钩子：S4 渐变字 */
+#kick{position:absolute;left:150px;top:280px;font-size:26px;letter-spacing:.5em;color:#8ab4ff;opacity:0}
+#head{position:absolute;left:146px;top:350px;font-size:118px;font-weight:800;line-height:1.3;opacity:0}
+/* SC2 三日轴线：SC-T */
+#tl{position:absolute;left:140px;right:140px;top:470px;height:6px;background:rgba(138,180,255,.18);opacity:0}
+#tlf{position:absolute;left:140px;top:470px;height:6px;width:0;background:linear-gradient(90deg,#7c4dff,#00e5ff)}
+.node{position:absolute;width:26px;height:26px;border-radius:50%;background:#0b1026;border:5px solid #00e5ff;opacity:0}
+#n1{left:300px;top:462px}#n2{left:880px;top:462px}#n3{left:1420px;top:462px}
+.nyr{position:absolute;font-size:44px;font-weight:800;color:#00e5ff;font-family:"SF Mono",Menlo,monospace;opacity:0}
+.ntx{position:absolute;font-size:32px;font-weight:600;color:rgba(234,242,255,.92);opacity:0}
+.nsx{position:absolute;font-size:24px;color:rgba(234,242,255,.55);opacity:0}
+#y1{left:250px;top:340px}#x1{left:250px;top:535px}#z1{left:250px;top:590px}
+#y2{left:830px;top:340px}#x2{left:830px;top:535px}#z2{left:830px;top:590px}
+#y3{left:1330px;top:340px}#x3{left:1290px;top:535px}#z3{left:1290px;top:590px}
+/* SC3 住宿：S6 衬线安静行 */
+#stay{position:absolute;left:0;right:0;top:390px;text-align:center;font-family:"Songti SC","STSong",Georgia,serif;font-size:64px;font-weight:600;color:rgba(234,242,255,.95);opacity:0}
+#stay .em{color:#7ee0ff}
+#stay .hair{display:block;width:520px;height:1px;background:rgba(234,242,255,.3);margin:34px auto 0}
+/* SC4 CTA：S1 HUD verdict */
+.hud{position:absolute;width:56px;height:56px;border:3px solid #35a7ff;opacity:0}
+#htl{left:56px;top:150px;border-right:none;border-bottom:none}
+#htr{right:56px;top:150px;border-left:none;border-bottom:none}
+#hbl{left:56px;bottom:180px;border-right:none;border-top:none}
+#hbr{right:56px;bottom:180px;border-left:none;border-top:none}
+#vd{position:absolute;left:460px;top:290px;width:1000px;border:3px solid rgba(53,167,255,.55);background:rgba(53,167,255,.08);border-radius:10px;padding:64px 70px;opacity:0}
+#vd .k{font-size:24px;letter-spacing:.4em;color:#35a7ff}
+#vd .t{font-size:66px;font-weight:800;margin-top:22px;line-height:1.5}
+#vd .t .b{color:#00e5ff}
+/* 统一字幕：玻璃 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:34px;font-weight:500;color:rgba(234,242,255,.92);background:rgba(10,14,36,.55);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 36px;opacity:0}
+#fade{position:absolute;inset:0;background:#05070f;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="gtravel-sd">
+  <div class="orb" id="orb1"></div><div class="orb" id="orb2"></div>
+  <div id="kick">旅行攻略 · 三天行程</div>
+  <div id="head">这座城市<br/><span class="g">三天玩明白</span></div>
+  <div id="tl"></div><div id="tlf"></div>
+  <div class="node" id="n1"></div><div class="node" id="n2"></div><div class="node" id="n3"></div>
+  <div class="nyr" id="y1">DAY 1</div><div class="ntx" id="x1">老城区</div><div class="nsx" id="z1">从早市吃到黄昏</div>
+  <div class="nyr" id="y2">DAY 2</div><div class="ntx" id="x2">江边落日</div><div class="nsx" id="z2">骑行最美一段</div>
+  <div class="nyr" id="y3">DAY 3</div><div class="ntx" id="x3">博物馆半日</div><div class="nsx" id="z3">错峰更清净</div>
+  <div id="stay">住宿选在<span class="em">地铁沿线</span>，<br/>能省一半时间。<span class="hair"></span></div>
+  <div class="hud" id="htl"></div><div class="hud" id="htr"></div><div class="hud" id="hbl"></div><div class="hud" id="hbr"></div>
+  <div id="vd"><div class="k">ROUTE · 行程图</div>
+    <div class="t">完整路线图，<span class="b">评论区自取</span>。</div></div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,3.10,"这座城市，三天刚好玩明白。"],[3.10,6.80,"第一天：老城区，从早市吃到黄昏。"],[6.80,10.17,"第二天：江边落日，骑行最美一段。"],[10.17,13.37,"第三天：博物馆半日，错峰更清净。"],[13.67,16.85,"住宿选在地铁沿线，能省一半时间。"],[16.85,19.42,"完整路线图，评论区自取。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=24;
+tl.fromTo("#orb1",{x:0,y:0},{x:120,y:80,duration:12,ease:"sine.inOut",yoyo:true,repeat:2},0);
+tl.fromTo("#orb2",{x:0,y:0},{x:-130,y:-90,duration:14,ease:"sine.inOut",yoyo:true,repeat:2},0);
+/* SC1 钩子（S4）0.5-2.75 */
+tl.fromTo("#kick",{opacity:0,letterSpacing:"1em"},{opacity:1,letterSpacing:"0.5em",duration:0.6,ease:"power2.out"},0.5);
+tl.fromTo("#head",{opacity:0,y:40},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.8);
+tl.to(["#kick","#head"],{opacity:0,y:-30,duration:0.4,ease:"power2.in"},2.7);
+/* SC2 三日轴线（SC-T）2.85-13.35 */
+tl.fromTo("#tl",{opacity:0},{opacity:1,duration:0.3},2.85);
+tl.fromTo("#tlf",{width:0},{width:1440,duration:9.9,ease:"none"},3.0);
+[["#n1",3.05,"#y1","#x1","#z1"],["#n2",6.85,"#y2","#x2","#z2"],["#n3",10.25,"#y3","#x3","#z3"]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,scale:2.6,transformOrigin:"center"},{opacity:1,scale:1,duration:0.32,ease:"back.out(2)"},p[1]);
+ tl.fromTo(p[2],{opacity:0,y:14},{opacity:1,y:0,duration:0.35,ease:"power2.out"},p[1]+0.1);
+ tl.fromTo(p[3],{opacity:0,y:14},{opacity:1,y:0,duration:0.35,ease:"power2.out"},p[1]+0.22);
+ tl.fromTo(p[4],{opacity:0,y:14},{opacity:1,y:0,duration:0.35,ease:"power2.out"},p[1]+0.34);});
+tl.to(["#tl","#tlf","#n1","#n2","#n3","#y1","#y2","#y3","#x1","#x2","#x3","#z1","#z2","#z3"],{opacity:0,y:-20,duration:0.4,ease:"power2.in",stagger:0.012},13.2);
+/* SC3 住宿衬线行（S6 安静）13.45-16.8 */
+tl.fromTo("#stay",{opacity:0,y:18},{opacity:1,y:0,duration:0.7,ease:"power2.out"},13.45);
+tl.to("#stay",{opacity:0,y:-14,duration:0.4,ease:"power2.in"},16.75);
+/* SC4 HUD verdict（S1）16.95- */
+tl.fromTo(".hud",{opacity:0},{opacity:.8,duration:0.4,stagger:0.05},16.95);
+tl.fromTo("#vd",{opacity:0,y:40},{opacity:1,y:0,duration:0.45,ease:"power3.out"},17.2);
+tl.to("#fade",{opacity:1,duration:0.8,ease:"power2.in"},22.6);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:14},{opacity:1,y:0,duration:0.3,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.24},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["gtravel-sd"]=tl;
+})();
+</script>
+</body></html>

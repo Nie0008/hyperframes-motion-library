@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- 场景模板：育儿科普 · S2 编辑语言 · 22s
+     序列：焦虑钩子 → 三个「别…改成…」行 → 洞察句 → 行动卡。
+     配音：say Tingting 离线 6 句 19.84s。确定性时间线。 -->
+<html lang="zh-CN" data-composition-id="gp2-s2" data-width="1920" data-height="1080" data-duration="22">
+<head><meta charset="UTF-8"/><title>育儿科普模板 · S2</title>
+<script src="../../styles/S2-editorial/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#f6f2ea;color:#191512;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#paper{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(25,21,18,.02) 0 1px,transparent 1px 3px),#f6f2ea}
+#masthead{position:absolute;left:90px;right:90px;top:44px;height:5px;background:#191512;z-index:30;opacity:0}
+#kick{position:absolute;left:90px;top:150px;font-size:28px;letter-spacing:.42em;color:#d8492b;font-weight:800;opacity:0;z-index:10}
+#head{position:absolute;left:88px;top:230px;font-size:104px;font-weight:800;line-height:1.25;z-index:10}
+#head .w{display:inline-block;opacity:0;transform:translateY(40px)}
+#head .r{color:#d8492b}
+.row{position:absolute;left:90px;right:90px;height:150px;display:flex;align-items:center;gap:44px;opacity:0;z-index:10;border-bottom:2px solid rgba(25,21,18,.16)}
+.row .no{font-size:34px;font-weight:800;color:#d8492b;width:150px;flex:none;letter-spacing:.1em}
+.row .t{font-size:48px;font-weight:700}
+.row .t b{color:#d8492b;font-weight:800}
+#r1{top:220px}#r2{top:400px}#r3{top:580px}
+#view{position:absolute;left:0;right:0;top:360px;text-align:center;font-size:72px;font-weight:800;opacity:0;z-index:10}
+#view span{border-bottom:8px solid #d8492b;padding-bottom:6px}
+#act{position:absolute;left:310px;top:330px;width:1300px;background:#fffdf8;border:3px solid #191512;box-shadow:14px 14px 0 rgba(25,21,18,.14);border-radius:6px;padding:70px;opacity:0;z-index:10}
+#act .t{font-size:88px;font-weight:800}
+#act .t .r{color:#d8492b}
+#act .s{margin-top:24px;font-size:30px;color:rgba(25,21,18,.55)}
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#191512;color:#f6f2ea;border-radius:6px;padding:16px 42px;font-size:37px;font-weight:600;opacity:0}
+#fade{position:absolute;inset:0;background:#191512;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="gp2-s2">
+  <div id="paper"></div><div id="masthead"></div>
+  <div id="kick">育儿科普 · 作业习惯</div>
+  <div id="head"><span class="w">写作业磨蹭？</span><br/><span class="w">可能是<span class="r">方法</span>错了</span></div>
+  <div class="row" id="r1"><div class="no">别催</div><div class="t">任务切块，<b>十五分钟一段</b></div></div>
+  <div class="row" id="r2"><div class="no">别陪坐</div><div class="t">改成番茄钟，<b>你干你的</b></div></div>
+  <div class="row" id="r3"><div class="no">别奖励物质</div><div class="t">改成<b>记录进步</b></div></div>
+  <div id="view"><span>磨蹭的另一半原因：任务太难</span></div>
+  <div id="act"><div class="t">今晚试<span class="r">第一条</span>，就够用</div>
+    <div class="s">先切块，再谈专注</div></div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var CAPS=[[0.30,3.61,"孩子写作业磨蹭，可能是方法错了。"],[3.61,7.05,"别催，把任务切块，十五分钟一段。"],[7.05,10.14,"别陪坐，改成番茄钟，你干你的。"],[10.14,12.69,"别奖励物质，改成记录进步。"],[12.69,15.66,"磨蹭的另一半原因，是任务太难。"],[15.66,17.90,"今晚试第一条，就够用。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=22;
+tl.fromTo("#masthead",{scaleX:0,opacity:1,transformOrigin:"left"},{scaleX:1,duration:0.5,ease:"power3.out"},0.2);
+tl.fromTo("#kick",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4},0.5);
+document.querySelectorAll("#head .w").forEach(function(s,i){tl.to(s,{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.8+i*0.07);});
+tl.to(["#kick","#head"],{opacity:0,y:-34,duration:0.4,ease:"power2.in",stagger:0.04},3.4);
+[["#r1",3.65],["#r2",7.1],["#r3",10.2]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:34},{opacity:1,y:0,duration:0.45,ease:"power3.out"},p[1]);});
+tl.to(["#r1","#r2","#r3"],{opacity:0,y:-28,duration:0.4,ease:"power2.in",stagger:0.04},12.3);
+tl.fromTo("#view",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out"},12.75);
+tl.to("#view",{opacity:0,y:-24,duration:0.35,ease:"power2.in"},15.2);
+tl.fromTo("#act",{opacity:0,y:44},{opacity:1,y:0,duration:0.5,ease:"power3.out"},15.65);
+tl.to("#fade",{opacity:1,duration:0.8,ease:"power2.in"},19.9);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["gp2-s2"]=tl;
+})();
+</script>
+</body></html>

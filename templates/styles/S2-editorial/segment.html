@@ -1,0 +1,263 @@
+<!doctype html>
+<!-- S2 · 明亮编辑式 · 工作流程段（独立对比版，22s）
+     贯穿案例："收到排查测试问题的请求"（示意）。四卡随讲解变化：
+     请求卡 →(受理✓)→ 任务卡 →(派发)→ 执行窗口 →(完成✓)→ 结果卡。
+     编辑式手法：旁注（左侧粗规则+斜体说明）、圈选（手绘椭圆逐相描边）、
+     局部放大（当值卡 scale 1.07 + 他卡退淡）、案卷标签跨场景延续、人物框四态
+     （大窗→角落→隐藏→半屏）。顶部简化流程实时点亮。
+     配音：沿用既有 seg4（16.85s），+0.8s 引入；底部通俗解释逐相同步；
+     逐字字幕同步；讲完整组后解释退场、整体总结登场。确定性时间线。 -->
+<html lang="zh-CN" data-composition-id="s2-flow-seg" data-width="1920" data-height="1080" data-duration="22">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<title>S2 · 流程段 · 排查测试问题（示意）</title>
+<script src="gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#f6f2ea;color:#191512;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#paper{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(25,21,18,.02) 0 1px,transparent 1px 3px),#f6f2ea}
+#masthead{position:absolute;left:90px;right:90px;top:36px;height:5px;background:#191512;z-index:30;opacity:0}
+/* 顶部简化流程 */
+#mini{position:absolute;left:560px;right:90px;top:70px;height:120px;z-index:25;opacity:0}
+#mini .lbl{position:absolute;left:0;top:-8px;font-size:22px;letter-spacing:.24em;color:rgba(25,21,18,.5)}
+#mini .ln{position:absolute;left:70px;right:70px;top:52px;height:2.5px;background:rgba(25,21,18,.18)}
+#mini .nodes{position:absolute;left:0;right:0;top:22px;display:flex;justify-content:space-between}
+.mn{width:118px;text-align:center;opacity:.34}
+.mn .c{width:66px;height:66px;margin:0 auto;border-radius:50%;background:#fffdf8;border:3px solid #191512;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
+.mn .zh{font-size:16px;color:rgba(25,21,18,.6);margin-top:5px}
+.mn.on{opacity:1}.mn.on .c{background:#d8492b;border-color:#d8492b;color:#fff}
+.mn.done{opacity:.85}.mn.done .c{background:#191512;border-color:#191512;color:#f6f2ea}
+/* 记者章人物框 */
+#pressL{position:absolute;left:90px;top:200px;width:400px;height:440px;z-index:30;opacity:0}
+#pressL .ph{position:absolute;inset:0;border-radius:8px;border:3px solid #191512;box-shadow:12px 12px 0 rgba(25,21,18,.14);background:radial-gradient(circle at 50% 32%,#fff,#e8e1d3 74%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+#pressL .w{width:82%;height:96px;display:flex;align-items:flex-end;justify-content:center;gap:12px;padding-bottom:34px}
+#pressL .bar{width:12px;border-radius:6px;background:#d8492b}
+#pressL .tag{position:absolute;left:0;right:0;bottom:-52px;text-align:center}
+#pressL .nm{font-size:30px;font-weight:800;display:inline}
+#pressL .ph2{display:inline-block;margin-left:14px;font-size:19px;color:rgba(25,21,18,.5);border:1.5px solid rgba(25,21,18,.3);border-radius:4px;padding:2px 10px}
+#pressL .note{position:absolute;right:-260px;top:12px;width:236px;font-size:26px;font-style:italic;color:rgba(25,21,18,.62);border-left:5px solid #d8492b;padding-left:16px;opacity:0}
+#pressC{position:absolute;left:120px;top:600px;width:140px;z-index:30;opacity:0;text-align:center}
+#pressC .av{width:140px;height:140px;border-radius:50%;border:4px solid #191512;background:radial-gradient(circle at 50% 30%,#fff,#e8e1d3 74%);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+#pressC .w{width:80%;height:46px;display:flex;align-items:flex-end;justify-content:center;gap:8px;padding-bottom:12px}
+#pressC .bar{width:8px;border-radius:4px;background:#d8492b}
+#pressC .nm{margin-top:8px;font-size:20px;font-weight:800}
+#pressR{position:absolute;right:90px;top:150px;width:600px;height:700px;z-index:30;opacity:0}
+#pressR .ph{position:absolute;inset:0;border-radius:8px;border:3px solid #191512;box-shadow:12px 12px 0 rgba(25,21,18,.14);background:radial-gradient(circle at 50% 32%,#fff,#e8e1d3 74%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+#pressR .w{width:70%;height:130px;display:flex;align-items:flex-end;justify-content:center;gap:16px;padding-bottom:44px}
+#pressR .bar{width:16px;border-radius:8px;background:#d8492b}
+#pressR .nm{position:absolute;left:0;right:0;bottom:-56px;text-align:center;font-size:32px;font-weight:800}
+/* 案卷标签（跨场景延续） */
+#caseTag{position:absolute;left:560px;top:210px;z-index:26;opacity:0;display:flex;align-items:center;gap:14px}
+#caseTag .a{background:#191512;color:#f6f2ea;font-size:23px;font-weight:800;border-radius:5px;padding:5px 16px}
+#caseTag .b{font-size:23px;color:rgba(25,21,18,.6)}
+/* 四卡 */
+#lane{position:absolute;left:560px;right:90px;top:300px;height:330px;z-index:20}
+.card{position:absolute;top:20px;width:282px;height:296px;background:#fffdf8;border:3px solid #191512;box-shadow:10px 10px 0 rgba(25,21,18,.14);border-radius:6px;padding:22px 24px;opacity:0}
+.card .h{font-size:25px;font-weight:800;letter-spacing:.02em}
+.card .h .eno{color:#d8492b}
+.card .bd{margin-top:14px;font-size:27px;font-weight:700;line-height:1.42}
+.card .ft{position:absolute;left:24px;right:24px;bottom:18px;font-size:20px;color:rgba(25,21,18,.55);border-top:2px solid rgba(25,21,18,.14);padding-top:10px}
+.card .st{position:absolute;right:-16px;top:-18px;border:3px solid #191512;border-radius:6px;padding:4px 12px;font-size:20px;font-weight:800;opacity:0;transform:rotate(6deg)}
+#card1{left:0}#card2{left:318px}#card3{left:636px}#card4{left:954px}
+#card3{background:#191512;color:#f6f2ea;border-color:#191512}
+#card3 .bd{font-family:"SF Mono","Menlo",monospace;font-size:21px;font-weight:600;line-height:1.9}
+#card3 .bd b{color:#7dd87d;font-weight:800}
+#card3 .ft{color:rgba(246,242,234,.55);border-top:2px solid rgba(246,242,234,.2)}
+/* 圈选 */
+#ring{position:absolute;left:536px;top:276px;width:1420px;height:360px;z-index:24;pointer-events:none}
+.ringE{fill:none;stroke:#d8492b;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+/* 底部通俗解释（旁注体） */
+#expl{position:absolute;left:560px;right:90px;top:668px;height:86px;z-index:26}
+.exl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:18px;height:86px;opacity:0;width:100%}
+.exl .bar{width:7px;height:56px;background:#d8492b;border-radius:3px;flex:none}
+.exl .tx{font-size:40px;font-weight:600}
+.exl .eno{font-size:30px;color:#d8492b;font-weight:800;margin-right:4px}
+/* 总结 */
+#sum{position:absolute;left:90px;top:300px;width:820px;z-index:32;opacity:0}
+#sum .k{font-size:26px;letter-spacing:.3em;color:#d8492b;font-weight:800;margin-bottom:24px}
+#sum .tx{font-size:64px;font-weight:800;line-height:1.42}
+#sum .tx span{border-bottom:9px solid #d8492b;padding-bottom:4px}
+#sum .sr{margin-top:30px;font-size:26px;color:rgba(25,21,18,.55)}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#191512;color:#f6f2ea;border-radius:6px;padding:16px 42px;font-size:37px;font-weight:600;opacity:0}
+#fade{position:absolute;inset:0;background:#191512;opacity:0;pointer-events:none;z-index:80}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="s2-flow-seg" data-width="1920" data-height="1080" data-duration="22">
+  <div id="paper"></div>
+  <div id="masthead"></div>
+  <!-- 顶部简化流程 -->
+  <div id="mini">
+    <div class="lbl">工作流程 · 实时进度</div>
+    <div class="ln"></div>
+    <div class="nodes" id="miniN"></div>
+  </div>
+  <!-- 记者章：大窗 / 角落 / 半屏 三态容器 -->
+  <div id="pressL">
+    <div class="ph"><div class="w"></div></div>
+    <div class="tag"><span class="nm">阿聂</span><span class="ph2">占位素材 · 可替换真人</span></div>
+    <div class="note">用一个例子走一遍：<br/>收到一个"排查测试问题"的请求</div>
+  </div>
+  <div id="pressC"><div class="av"><div class="w"></div></div><div class="nm">阿聂</div></div>
+  <div id="pressR"><div class="ph"><div class="w"></div></div><div class="nm">阿聂 · AI 工具链观察</div></div>
+
+  <!-- 案卷标签 -->
+  <div id="caseTag"><div class="a">案卷 · Issue #142</div><div class="b">贯穿本段的真实案例位置（示意）</div></div>
+
+  <!-- 四卡 -->
+  <div id="lane">
+    <div class="card" id="card1">
+      <div class="h"><span class="eno">①</span> 请求 · GitHub Issue</div>
+      <div class="bd">"页面按钮点不动，<br/>请排查测试。"</div>
+      <div class="ft">来自 测试同事</div>
+      <div class="st" id="st1" style="background:#9ef01a">已受理 ✓</div>
+    </div>
+    <div class="card" id="card2">
+      <div class="h"><span class="eno">②</span> 任务 · Ticket</div>
+      <div class="bd">排查按钮失效<br/>独立目录开工</div>
+      <div class="ft">授权 Mandate ✓</div>
+      <div class="st" id="st2" style="background:#f6f2ea">已派发 →</div>
+    </div>
+    <div class="card" id="card3">
+      <div class="h">执行窗口 · Executor</div>
+      <div class="bd">$ 复现按钮失效 <b>✓</b><br/>$ 定位事件绑定缺失 <b>✓</b><br/>$ 提交修复+测试 <b>→ PR</b></div>
+      <div class="ft">独立会话 · 示意输出</div>
+      <div class="st" id="st3" style="background:#d8492b;color:#fff">完成 ✓</div>
+    </div>
+    <div class="card" id="card4">
+      <div class="h"><span class="eno">④</span> 结果 · Channel</div>
+      <div class="bd">Pull Request #143<br/>回到原来的对话</div>
+      <div class="ft">等一位同事复核</div>
+      <div class="st" id="st4" style="background:#9ef01a">已送达 ✓</div>
+    </div>
+  </div>
+  <svg id="ring" viewBox="0 0 1420 360">
+    <ellipse class="ringE" id="rg1" cx="141" cy="168" rx="155" ry="165"/>
+    <ellipse class="ringE" id="rg2" cx="459" cy="168" rx="155" ry="165"/>
+    <ellipse class="ringE" id="rg3" cx="777" cy="168" rx="155" ry="165"/>
+    <ellipse class="ringE" id="rg4" cx="1095" cy="168" rx="155" ry="165"/>
+  </svg>
+
+  <!-- 底部通俗解释（旁注体） -->
+  <div id="expl">
+    <div class="exl" id="ex1"><div class="bar"></div><div class="tx"><span class="eno">通俗说</span>有人提请求：按钮点不动，请排查</div></div>
+    <div class="exl" id="ex2"><div class="bar"></div><div class="tx"><span class="eno">通俗说</span>先确认该不该做、能不能做，再开工单</div></div>
+    <div class="exl" id="ex3"><div class="bar"></div><div class="tx"><span class="eno">通俗说</span>在独立目录里自己干：复现、定位、修复</div></div>
+    <div class="exl" id="ex4"><div class="bar"></div><div class="tx"><span class="eno">通俗说</span>结果以 Pull Request 回到原来的对话</div></div>
+    <div class="exl" id="ex5"><div class="bar"></div><div class="tx"><span class="eno">通俗说</span>全程人只在需要拍板时出场</div></div>
+  </div>
+
+  <!-- 总结（半屏：左总结 右人物） -->
+  <div id="sum">
+    <div class="k">整段看完 · 一句话</div>
+    <div class="tx">从请求到 Pull Request，<br/>人只在<span>需要拍板时</span>出手</div>
+    <div class="sr">对应 docs/001 领域模型 · Source → Trigger → Eval → Ticket → Executor → Channel</div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+/* 顶部流程节点 */
+var NODES=[["Source","事件源"],["Trigger","触发事件"],["Eval","评估"],["Mandate","授权"],["Ticket","工单"],["Executor","执行器"],["Channel","回源头"]];
+var miniN=document.getElementById("miniN");
+NODES.forEach(function(n){var d=document.createElement("div");d.className="mn";d.innerHTML='<div class="c">'+n[0]+'</div><div class="zh">'+n[1]+'</div>';miniN.appendChild(d);});
+var MN=[].slice.call(document.querySelectorAll("#miniN .mn"));
+/* 人物波纹 */
+[["#pressL .w",14],["#pressC .w",12],["#pressR .w",18]].forEach(function(cfg){
+  var w=document.querySelector(cfg[0]);
+  [30,50,66,46,36,58,72,42].forEach(function(h){var b=document.createElement("div");b.className="bar";b.style.height=h*1.1+"px";b.style.animation="none";w.appendChild(b);});
+});
+var pressBarsL=[].slice.call(document.querySelectorAll("#pressL .bar"));
+var pressBarsC=[].slice.call(document.querySelectorAll("#pressC .bar"));
+var pressBarsR=[].slice.call(document.querySelectorAll("#pressR .bar"));
+/* 字幕（seg4 重定基 +0.8；边界提前 0.15） */
+var CAPS=[
+[0.89,3.03,"内部怎么运转？"],
+[3.28,5.55,"事件从 Source 进来，变成 Trigger；"],
+[5.95,8.94,"Eval 评估后签发授权 Mandate，"],
+[9.19,12.48,"生成工单 Ticket，交给执行器在独立目录开工，"],
+[12.88,16.31,"产物再通过 Channel 回到源头。"],
+[16.56,18.17,"一个 Web 面板只显示一件事：现在有什么需要人处理。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+
+var tl=gsap.timeline({paused:true});
+var DUR=22;
+tl.fromTo("#masthead",{scaleX:0,opacity:1,transformOrigin:"left"},{scaleX:1,duration:0.5,ease:"power3.out"},0.15);
+/* 大窗人物 + 旁注（0-3.2） */
+tl.fromTo("#pressL",{opacity:0,x:-70},{opacity:1,x:0,duration:0.55,ease:"power3.out"},0.3);
+pressBarsL.forEach(function(b,i){tl.fromTo(b,{scaleY:0.4},{scaleY:1,duration:0.6,repeat:33,yoyo:true,ease:"sine.inOut"},0.6+(i%4)*0.16);});
+tl.fromTo("#pressL .note",{opacity:0,x:-16},{opacity:1,x:0,duration:0.45},1.1);
+tl.fromTo("#mini",{opacity:0,y:24},{opacity:1,y:0,duration:0.5,ease:"power3.out"},1.5);
+tl.fromTo("#caseTag",{opacity:0,y:-14},{opacity:1,y:0,duration:0.4},2.0);
+/* P1 请求卡 2.2-5.95（含提问期） */
+tl.fromTo("#card1",{opacity:0,y:36},{opacity:1,y:0,duration:0.45,ease:"power3.out"},2.3);
+tl.fromTo("#rg1",{attr:{ "stroke-dashoffset":1}},{attr:{"stroke-dashoffset":0},opacity:1,duration:0.55,ease:"power2.inOut"},3.28);
+/* 大窗→角落（3.2） */
+tl.to("#pressL",{opacity:0,x:-50,duration:0.35,ease:"power2.in"},3.25);
+tl.fromTo("#pressC",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(1.6)"},3.55);
+pressBarsC.forEach(function(b,i){tl.fromTo(b,{scaleY:0.4},{scaleY:1,duration:0.6,repeat:22,yoyo:true,ease:"sine.inOut"},3.7+(i%3)*0.2);});
+/* 流程点亮（词级锚点重定基：3.28,4.54,5.95,7.24,9.19,10.94,12.88） */
+var AT=[3.28,4.54,5.95,7.24,9.19,10.94,12.88];
+AT.forEach(function(at,k){
+  tl.to(MN[k],{opacity:1,duration:0.2,onStart:function(){MN[k].classList.add("on");}},at);
+  if(k>0) tl.to(MN[k-1],{onStart:function(){MN[k-1].classList.remove("on");MN[k-1].classList.add("done");},duration:0.1},at);
+});
+/* P2 任务卡 5.95：受理✓ 拍上请求卡；任务卡入场；圈选切换；局部放大 */
+tl.fromTo("#st1",{opacity:0,scale:2,rotation:16},{opacity:1,scale:1,rotation:6,duration:0.3,ease:"power4.in"},6.1);
+tl.fromTo("#card2",{opacity:0,y:36},{opacity:1,y:0,duration:0.45,ease:"power3.out"},6.35);
+tl.to("#rg1",{opacity:0,duration:0.3},6.3);
+tl.fromTo("#rg2",{attr:{"stroke-dashoffset":1}},{attr:{"stroke-dashoffset":0},opacity:1,duration:0.55,ease:"power2.inOut"},6.35);
+tl.to("#card1",{opacity:0.45,duration:0.35},6.5);
+tl.to("#card2",{scale:1.07,duration:0.45,ease:"power2.out"},6.6);
+/* P3 执行窗口 9.19：任务卡"已派发"；人物隐藏；局部放大执行卡 */
+tl.fromTo("#st2",{opacity:0,scale:2,rotation:14},{opacity:1,scale:1,rotation:-5,duration:0.3,ease:"power4.in"},9.19);
+tl.to("#rg2",{opacity:0,duration:0.3},9.2);
+tl.fromTo("#card3",{opacity:0,y:36},{opacity:1,y:0,duration:0.45,ease:"power3.out"},9.35);
+tl.fromTo("#rg3",{attr:{"stroke-dashoffset":1}},{attr:{"stroke-dashoffset":0},opacity:1,duration:0.55,ease:"power2.inOut"},9.55);
+tl.to("#card2",{opacity:0.45,scale:1,duration:0.35},9.4);
+tl.to("#card3",{scale:1.07,duration:0.45,ease:"power2.out"},9.6);
+/* 人物隐藏（执行期 9.19-12.88） */
+tl.to("#pressC",{opacity:0,scale:0.6,duration:0.3,ease:"power2.in"},9.19);
+tl.fromTo("#pressC",{},{opacity:1,scale:1,duration:0.35,ease:"back.out(1.5)"},12.88);
+pressBarsC.forEach(function(b){tl.fromTo(b,{scaleY:0.4},{scaleY:1,duration:0.6,repeat:4,yoyo:true,ease:"sine.inOut"},13.0);});
+/* P4 结果卡 12.88：执行卡"完成✓"；结果卡入场；送达✓ */
+tl.fromTo("#st3",{opacity:0,scale:2,rotation:12},{opacity:1,scale:1,rotation:5,duration:0.3,ease:"power4.in"},12.98);
+tl.fromTo("#card4",{opacity:0,y:36},{opacity:1,y:0,duration:0.45,ease:"power3.out"},13.1);
+tl.to("#rg3",{opacity:0,duration:0.3},13.1);
+tl.fromTo("#rg4",{attr:{"stroke-dashoffset":1}},{attr:{"stroke-dashoffset":0},opacity:1,duration:0.55,ease:"power2.inOut"},13.3);
+tl.to("#card3",{opacity:0.45,scale:1,duration:0.35},13.15);
+tl.fromTo("#st4",{opacity:0,scale:2,rotation:-12},{opacity:1,scale:1,rotation:-4,duration:0.3,ease:"back.out(2)"},16.56);
+/* 底部通俗解释（逐相同步，整组后退场） */
+var EX=[[3.28,5.95,"#ex1"],[5.95,9.19,"#ex2"],[9.19,12.88,"#ex3"],[12.88,16.56,"#ex4"],[16.56,18.17,"#ex5"]];
+EX.forEach(function(e,i){
+  tl.fromTo(e[2],{opacity:0,y:22},{opacity:1,y:0,duration:0.32,ease:"power2.out"},e[0]);
+  if(i<EX.length-1) tl.to(e[2],{opacity:0,y:-16,duration:0.24,ease:"power2.in"},e[1]-0.06);
+});
+/* 面板句 16.56：全链已点亮 */
+/* 讲完整组：解释退场（18.25-18.6），局部放大还原 */
+tl.to(["#ex1","#ex2","#ex3","#ex4","#ex5"],{opacity:0,y:-14,duration:0.26,ease:"power2.in",stagger:0.04},18.25);
+tl.to(["#card1","#card2","#card3","#card4"],{opacity:0,duration:0.3},18.3);
+tl.to("#card4",{scale:1,duration:0.35},18.35);
+tl.to(["#rg4","#mini","#caseTag"],{opacity:0,duration:0.35},18.35);
+tl.to("#pressC",{opacity:0,scale:0.6,duration:0.3,ease:"power2.in"},18.35);
+/* 总结：人物半屏（右）+ 总结卡（左） */
+tl.fromTo("#pressR",{opacity:0,x:120},{opacity:1,x:0,duration:0.6,ease:"power3.out"},18.8);
+pressBarsR.forEach(function(b,i){tl.fromTo(b,{scaleY:0.4},{scaleY:1,duration:0.6,repeat:3,yoyo:true,ease:"sine.inOut"},19.1+(i%3)*0.2);});
+tl.fromTo("#sum",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},19.0);
+tl.to("#fade",{opacity:1,duration:0.7,ease:"power2.in"},21.2);
+/* 字幕 */
+ce.forEach(function(el,i){var c=CAPS[i];
+  tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+  tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["s2-flow-seg"]=tl;
+})();
+</script>
+</body>
+</html>

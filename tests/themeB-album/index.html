@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- 主题B验证 · S3 鲜活贴纸 · 20s
+     输入：完整文案（逐字保留，见 CAPS 与卡片文本）→ 只做分段与场景化；
+     场景选择与 dsh 案例不同：钩子贴纸 + 三步贴纸卡（步骤关系）+ 贴纸堆总结，无数据场景。
+     离线配音（macOS say·Tingting）。确定性时间线。 -->
+<html lang="zh-CN" data-composition-id="themeB-album-s3" data-width="1920" data-height="1080" data-duration="20">
+<head><meta charset="UTF-8"/><title>主题B · 相册整理三步 · S3</title>
+<script src="../../templates/styles/S3-sticker/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#fff1cf;color:#17130c;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#stripes{position:absolute;inset:0;z-index:1;opacity:.5;background:repeating-linear-gradient(-24deg,transparent 0 46px,rgba(255,61,129,.05) 46px 92px)}
+#deco{position:absolute;inset:0;z-index:2;pointer-events:none}
+.fl{position:absolute;opacity:0}
+#kick{display:inline-block;position:absolute;left:120px;top:150px;background:#17130c;color:#9ef01a;font-size:30px;font-weight:800;padding:10px 30px;border-radius:14px;transform:rotate(-1.6deg);opacity:0}
+#head{position:absolute;left:116px;top:250px;font-size:150px;font-weight:800;line-height:1.15;text-shadow:8px 8px 0 #ff3d81;opacity:0}
+#sub{position:absolute;left:120px;top:560px;font-size:48px;font-weight:800;opacity:0}
+#sub .n{background:#9ef01a;border:4px solid #17130c;border-radius:10px;padding:2px 16px;display:inline-block;transform:rotate(-1deg)}
+/* 三步贴纸卡 */
+.card{position:absolute;width:480px;border:6px solid #17130c;border-radius:24px;background:#fff;box-shadow:12px 12px 0 rgba(23,19,12,.9);padding:30px 34px;opacity:0}
+.card .no{display:inline-block;background:#ff3d81;color:#fff;font-size:26px;font-weight:800;border-radius:10px;padding:5px 18px;border:3.5px solid #17130c;transform:rotate(-2deg)}
+.card .t{font-size:42px;font-weight:800;margin-top:14px;line-height:1.35}
+.card .ck{position:absolute;right:-20px;top:-22px;width:62px;height:62px;border-radius:50%;background:#9ef01a;border:5px solid #17130c;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;opacity:0}
+#c1{left:120px;top:180px;transform:rotate(-1.4deg)}
+#c2{left:720px;top:230px;transform:rotate(1.2deg)}
+#c3{left:1320px;top:180px;transform:rotate(-.9deg)}
+/* 总结堆 */
+#pile{position:absolute;left:0;right:0;top:200px;height:480px;opacity:0}
+.pk{position:absolute;border:6px solid #17130c;border-radius:30px;background:#fff;box-shadow:16px 16px 0 rgba(23,19,12,.9)}
+#pk1{left:340px;top:60px;width:1240px;height:340px;transform:rotate(-1.4deg);background:#ffd9e8}
+#pk2{left:460px;top:130px;width:1000px;height:280px;transform:rotate(1deg);display:flex;align-items:center;justify-content:center}
+#pk2 .t{font-size:76px;font-weight:800;line-height:1.4;text-align:center}
+#pk2 .t span{color:#ff3d81}
+#ckB{position:absolute;right:-34px;top:-46px;width:120px;height:120px;border-radius:50%;background:#9ef01a;border:6px solid #17130c;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:800;transform:rotate(9deg);opacity:0}
+/* 字幕 */
+#caps{position:absolute;left:0;right:0;bottom:40px;height:100px;z-index:50}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:5px solid #17130c;border-radius:16px;padding:15px 42px;font-size:38px;font-weight:800;opacity:0;box-shadow:8px 8px 0 rgba(23,19,12,.85)}
+#fade{position:absolute;inset:0;background:#17130c;opacity:0;pointer-events:none;z-index:80}
+</style></head>
+<body>
+<div id="root" data-composition-id="themeB-album-s3">
+  <div id="stripes"></div><div id="deco"></div>
+  <div id="kick">相册整理 · 通用习惯</div>
+  <div id="head">手机相册太乱？</div>
+  <div id="sub"><span class="n">三步</span> 建立每月整理的习惯。</div>
+  <div class="card" id="c1"><span class="no">第一步</span><div class="t">删掉重复的截图</div><div class="ck">✓</div></div>
+  <div class="card" id="c2"><span class="no">第二步</span><div class="t">按月份建立相册</div><div class="ck">✓</div></div>
+  <div class="card" id="c3"><span class="no">第三步</span><div class="t">把最好的十张<br/>放进精选</div><div class="ck">✓</div></div>
+  <div id="pile">
+    <div class="pk" id="pk1"></div>
+    <div class="pk" id="pk2"><div class="t">坚持三个月，<br/><span>翻照片就不再是负担</span></div><div id="ckB">✓</div></div>
+  </div>
+  <div id="caps"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+var seed=11;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+var deco=document.getElementById("deco"),fls=[];
+for(var i=0;i<12;i++){var d=document.createElement("div");d.className="fl";
+ d.style.left=(rnd()*1800)+"px";d.style.top=(rnd()*980)+"px";
+ var s2=10+rnd()*20;d.style.width=s2+"px";d.style.height=s2+"px";
+ d.style.borderRadius=rnd()>.5?"50%":"6px";d.style.border="3px solid "+(rnd()>.5?"#ff3d81":"#17130c");
+ d.style.background=rnd()>.6?"#9ef01a":"transparent";deco.appendChild(d);fls.push(d);}
+var CAPS=[[0.80,2.57,"手机相册太乱？"],[2.72,5.07,"三步建立每月整理的习惯。"],[5.52,8.17,"第一步，删掉重复的截图。"],[8.27,10.90,"第二步，按月份建立相册。"],[11.00,14.33,"第三步，把最好的十张放进精选。"],[14.43,18.05,"坚持三个月，翻照片就不再是负担。"]];
+var cz=document.getElementById("caps"),ce=CAPS.map(function(c){var d=document.createElement("div");d.className="cap";d.textContent=c[2];cz.appendChild(d);return d;});
+var tl=gsap.timeline({paused:true});var DUR=20;
+fls.forEach(function(f,i){tl.fromTo(f,{opacity:0},{opacity:.8,duration:0.5},0.1+i*0.04);
+ tl.to(f,{x:(rnd()-.5)*130,y:(rnd()-.5)*90,rotation:(rnd()-.5)*36,duration:6+rnd()*4,ease:"sine.inOut",yoyo:true,repeat:2},0.1);});
+/* 钩子 0-4.4 */
+tl.fromTo("#kick",{opacity:0,scale:1.6,rotation:5},{opacity:1,scale:1,rotation:-1.6,duration:0.35,ease:"power4.in"},0.3);
+tl.fromTo("#head",{opacity:0,y:60,scale:0.94},{opacity:1,y:0,scale:1,duration:0.5,ease:"back.out(1.6)"},0.55);
+tl.fromTo("#sub",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"power3.out"},2.72);
+/* →三步：钩子甩出，三卡逐张拍上（对齐各句起点） */
+tl.to(["#kick","#head","#sub"],{y:-120,opacity:0,scale:0.92,rotation:-4,duration:0.4,ease:"power2.in",stagger:0.04},4.45);
+[["#c1",5.52,-1.4],["#c2",8.27,1.2],["#c3",11.0,-0.9]].forEach(function(p){
+ tl.fromTo(p[0],{opacity:0,y:-160,scale:1.2,rotation:p[2]+5},{opacity:1,y:0,scale:1,rotation:p[2],duration:0.45,ease:"power3.in"},p[1]);
+ tl.fromTo(p[0]+" .ck",{opacity:0,scale:2,rotation:-18},{opacity:1,scale:1,rotation:0,duration:0.3,ease:"back.out(2.4)"},p[1]+1.6);
+});
+/* →总结堆 15.6：三卡聚拢飞走，堆叠拍上 */
+tl.to(["#c1","#c2","#c3"],{opacity:0,scale:0.8,y:-90,duration:0.35,ease:"power2.in",stagger:0.05},15.55);
+tl.fromTo("#pile",{opacity:0},{opacity:1,duration:0.2},15.75);
+tl.fromTo("#pk1",{opacity:0,y:-180,rotation:-7},{opacity:1,y:0,rotation:-1.4,duration:0.45,ease:"power3.in"},15.9);
+tl.fromTo("#pk2",{opacity:0,y:-200,rotation:6},{opacity:1,y:0,rotation:1,duration:0.45,ease:"power3.in"},16.2);
+tl.fromTo("#ckB",{opacity:0,scale:2.2,rotation:-14},{opacity:1,scale:1,rotation:9,duration:0.35,ease:"back.out(2.4)"},16.9);
+tl.to("#fade",{opacity:1,duration:0.7,ease:"power2.in"},19.2);
+ce.forEach(function(el,i){var c=CAPS[i];
+ tl.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:0.24,ease:"power2.out"},c[0]);
+ tl.to(el,{opacity:0,duration:0.22},c[1]);});
+tl.set({},{},DUR);
+window.__timelines=window.__timelines||{};window.__timelines["themeB-album-s3"]=tl;
+})();
+</script>
+</body></html>

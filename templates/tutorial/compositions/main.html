@@ -1,0 +1,236 @@
+<!doctype html>
+<!--
+  tutorial 步骤教程模板 (1920x1080, 24s)
+
+  结构：标题（N 步学会）→ 步骤 1/2/3（编号 + 步骤名 + 屏幕演示 mock：进度推进/
+  勾选列表/光标点击）→ 提示条 → 完成卡（三项全勾）。
+  纯内置图形 + GSAP，无外部素材；标题/步骤/提示全部变量驱动。
+  时间线 seek 安全：无随机、无网络依赖（GSAP CDN 除外）、末尾 set 标记时长。
+-->
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+  { "id": "title", "type": "string", "role": "content", "label": "教程标题", "description": "开场标题，建议 14 字以内，如「三步学会剪映口播字幕」。", "default": "三步学会给视频加字幕", "maxLength": 18 },
+  { "id": "step1Title", "type": "string", "role": "content", "label": "步骤 1 名称", "description": "第一步的名称，10 字以内。", "default": "导入素材", "maxLength": 12 },
+  { "id": "step1Desc", "type": "string", "role": "content", "label": "步骤 1 说明", "description": "第一步的一句说明，18 字以内。", "default": "把视频文件拖进时间线轨道", "maxLength": 22 },
+  { "id": "step2Title", "type": "string", "role": "content", "label": "步骤 2 名称", "description": "第二步的名称，10 字以内。", "default": "识别语音", "maxLength": 12 },
+  { "id": "step2Desc", "type": "string", "role": "content", "label": "步骤 2 说明", "description": "第二步的一句说明，18 字以内。", "default": "点击识别字幕，等待进度完成", "maxLength": 22 },
+  { "id": "step3Title", "type": "string", "role": "content", "label": "步骤 3 名称", "description": "第三步的名称，10 字以内。", "default": "校对导出", "maxLength": 12 },
+  { "id": "step3Desc", "type": "string", "role": "content", "label": "步骤 3 说明", "description": "第三步的一句说明，18 字以内。", "default": "检查错别字后导出成片", "maxLength": 22 },
+  { "id": "tip", "type": "string", "role": "content", "label": "小提示", "description": "结尾提示条文案，20 字以内。", "default": "提示：字幕时长建议不超过一行 15 字", "maxLength": 26 },
+  { "id": "accent", "type": "color", "role": "style", "label": "强调色", "description": "编号、进度条与勾选的强调色。", "default": "#6366f1" },
+  { "id": "ground", "type": "color", "role": "style", "label": "背景色", "description": "背景色，建议浅色以贴合教学场景。", "default": "#f6f7fb" }
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>步骤教程 · tutorial</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      body {
+        background: var(--ground, #f6f7fb);
+        color: #17181c;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+      }
+      #tu-root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .tu-scene { position: absolute; inset: 0; }
+      /* 标题 */
+      #tu-title-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      #tu-title { font-size: 96px; font-weight: 800; letter-spacing: 0.03em; }
+      /* 步骤通用布局 */
+      .tu-step-num { position: absolute; left: 200px; top: 170px; width: 110px; height: 110px; border-radius: 28px; background: var(--accent, #6366f1); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 800; opacity: 0; }
+      .tu-step-title { position: absolute; left: 350px; top: 178px; font-size: 64px; font-weight: 800; opacity: 0; }
+      .tu-step-desc { position: absolute; left: 350px; top: 268px; font-size: 36px; opacity: 0.65; }
+      /* 屏幕演示 mock */
+      #tu-screen { position: absolute; left: 200px; right: 200px; top: 360px; bottom: 180px; border-radius: 28px; background: #ffffff; border: 1px solid rgba(23,24,28,0.08); box-shadow: 0 24px 80px rgba(23,24,28,0.10); overflow: hidden; }
+      #tu-screen-bar { position: absolute; top: 0; left: 0; right: 0; height: 56px; background: #eef0f4; display: flex; align-items: center; gap: 10px; padding: 0 24px; }
+      .tu-screen-dot { width: 16px; height: 16px; border-radius: 50%; background: #d3d6dd; }
+      #tu-progress { position: absolute; top: 120px; left: 80px; right: 80px; height: 22px; border-radius: 11px; background: #eef0f4; overflow: hidden; }
+      #tu-progress-fill { height: 100%; width: 0%; background: var(--accent, #6366f1); border-radius: 11px; }
+      #tu-progress-label { position: absolute; top: 158px; left: 80px; font-size: 26px; opacity: 0.6; }
+      /* 勾选列表 mock */
+      .tu-check-row { position: absolute; left: 80px; height: 64px; display: flex; align-items: center; gap: 22px; opacity: 0; }
+      .tu-check-box { width: 40px; height: 40px; border-radius: 12px; border: 3px solid #c9ccd6; background: #fff; position: relative; }
+      .tu-check-mark { position: absolute; inset: 0; stroke: var(--accent, #6366f1); stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .tu-check-text { font-size: 32px; opacity: 0.8; }
+      /* 光标 */
+      #tu-cursor { position: absolute; left: 0; top: 0; width: 44px; height: 44px; opacity: 0; z-index: 5; }
+      #tu-cursor svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3)); }
+      .tu-ripple { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border: 3px solid var(--accent, #6366f1); border-radius: 50%; opacity: 0; z-index: 4; }
+      /* 提示条 */
+      #tu-tip { position: absolute; left: 50%; bottom: 200px; transform: translateX(-50%); background: #ffffff; border: 1px solid rgba(23,24,28,0.10); border-radius: 999px; padding: 22px 52px; font-size: 32px; opacity: 0; box-shadow: 0 12px 40px rgba(23,24,28,0.08); white-space: nowrap; }
+      /* 完成卡 */
+      #tu-done-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      #tu-done { background: #ffffff; border-radius: 40px; padding: 70px 110px; display: flex; flex-direction: column; align-items: center; gap: 30px; box-shadow: 0 30px 100px rgba(23,24,28,0.14); opacity: 0; }
+      #tu-done-badge { width: 110px; height: 110px; }
+      #tu-done-title { font-size: 60px; font-weight: 800; }
+      #tu-done-sub { font-size: 34px; opacity: 0.6; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="tu-root"
+      data-composition-id="tutorial"
+      data-width="1920"
+      data-height="1080"
+      data-duration="24"
+    >
+      <!-- 标题幕 0-2.2 -->
+      <div class="tu-scene" id="tu-scene-title">
+        <div id="tu-title-wrap"><div id="tu-title"></div></div>
+      </div>
+
+      <!-- 步骤 1 幕 2.2-8.6 -->
+      <div class="tu-scene" id="tu-scene-s1" style="visibility: hidden">
+        <div class="tu-step-num" id="tu-s1-num">1</div>
+        <div class="tu-step-title" id="tu-s1-title"></div>
+        <div class="tu-step-desc" id="tu-s1-desc"></div>
+        <div id="tu-screen">
+          <div id="tu-screen-bar"><div class="tu-screen-dot"></div><div class="tu-screen-dot"></div><div class="tu-screen-dot"></div></div>
+          <div id="tu-progress"><div id="tu-progress-fill"></div></div>
+          <div id="tu-progress-label">导入中…</div>
+        </div>
+      </div>
+
+      <!-- 步骤 2 幕 8.6-15 -->
+      <div class="tu-scene" id="tu-scene-s2" style="visibility: hidden">
+        <div class="tu-step-num" id="tu-s2-num">2</div>
+        <div class="tu-step-title" id="tu-s2-title"></div>
+        <div class="tu-step-desc" id="tu-s2-desc"></div>
+        <div id="tu-screen">
+          <div id="tu-screen-bar"><div class="tu-screen-dot"></div><div class="tu-screen-dot"></div><div class="tu-screen-dot"></div></div>
+          <div id="tu-progress"><div id="tu-progress-fill"></div></div>
+          <div id="tu-progress-label">识别字幕…</div>
+          <div class="tu-ripple" style="left: 1000px; top: 300px;"></div>
+        </div>
+      </div>
+
+      <!-- 步骤 3 幕 15-21 -->
+      <div class="tu-scene" id="tu-scene-s3" style="visibility: hidden">
+        <div class="tu-step-num" id="tu-s3-num">3</div>
+        <div class="tu-step-title" id="tu-s3-title"></div>
+        <div class="tu-step-desc" id="tu-s3-desc"></div>
+        <div id="tu-screen">
+          <div id="tu-screen-bar"><div class="tu-screen-dot"></div><div class="tu-screen-dot"></div><div class="tu-screen-dot"></div></div>
+          <div class="tu-check-row" style="top: 140px;"><div class="tu-check-box"><svg class="tu-check-mark" viewBox="0 0 40 40"><path d="M9 21 L17 29 L31 11" class="tu-check-path" /></svg></div><div class="tu-check-text">字幕轨已生成</div></div>
+          <div class="tu-check-row" style="top: 240px;"><div class="tu-check-box"><svg class="tu-check-mark" viewBox="0 0 40 40"><path d="M9 21 L17 29 L31 11" class="tu-check-path" /></svg></div><div class="tu-check-text">错别字已校对</div></div>
+          <div class="tu-check-row" style="top: 340px;"><div class="tu-check-box"><svg class="tu-check-mark" viewBox="0 0 40 40"><path d="M9 21 L17 29 L31 11" class="tu-check-path" /></svg></div><div class="tu-check-text">导出参数已确认</div></div>
+        </div>
+        <div id="tu-tip"></div>
+      </div>
+
+      <!-- 完成幕 21-24 -->
+      <div class="tu-scene" id="tu-scene-done" style="visibility: hidden">
+        <div id="tu-done-wrap">
+          <div id="tu-done">
+            <svg id="tu-done-badge" viewBox="0 0 110 110" fill="none">
+              <circle cx="55" cy="55" r="50" stroke="var(--accent, #6366f1)" stroke-width="6" />
+              <path id="tu-done-check" d="M30 58 L48 76 L82 38" stroke="var(--accent, #6366f1)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div id="tu-done-title">完成！</div>
+            <div id="tu-done-sub">现在你可以把成片发布出去了</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        function readVars() {
+          var out = {};
+          try {
+            var raw = document.documentElement.getAttribute("data-composition-variables") || "[]";
+            JSON.parse(raw).forEach(function (v) { out[v.id] = v.default; });
+          } catch (e) {}
+          return out;
+        }
+        var V = readVars();
+        document.getElementById("tu-title").textContent = V.title;
+        document.getElementById("tu-s1-title").textContent = V.step1Title;
+        document.getElementById("tu-s1-desc").textContent = V.step1Desc;
+        document.getElementById("tu-s2-title").textContent = V.step2Title;
+        document.getElementById("tu-s2-desc").textContent = V.step2Desc;
+        document.getElementById("tu-s3-title").textContent = V.step3Title;
+        document.getElementById("tu-s3-desc").textContent = V.step3Desc;
+        document.getElementById("tu-tip").textContent = V.tip;
+
+        // 勾选路径长度预计算（确定性）
+        document.querySelectorAll(".tu-check-path").forEach(function (p) {
+          var len = p.getTotalLength();
+          p.style.strokeDasharray = len;
+          p.style.strokeDashoffset = len;
+        });
+        var doneCheck = document.getElementById("tu-done-check");
+        var doneLen = doneCheck.getTotalLength();
+        doneCheck.style.strokeDasharray = doneLen;
+        doneCheck.style.strokeDashoffset = doneLen;
+
+        // 光标 SVG 注入（仅步骤 2：点击「识别字幕」的演示）
+        var cursor = document.createElement("div");
+        cursor.id = "tu-cursor";
+        cursor.innerHTML = '<svg viewBox="0 0 44 44"><path d="M8 6 L36 22 L23 25 L29 39 L23 41 L17 27 L8 33 Z" fill="#17181c" stroke="#fff" stroke-width="2.5"/></svg>';
+        document.querySelector("#tu-scene-s2 #tu-screen").appendChild(cursor);
+
+        function stepIntro(sceneSel, numSel, titleSel, at) {
+          tl.fromTo(numSel, { opacity: 0, scale: 0.5, rotation: -14 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, at);
+          tl.fromTo(titleSel, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at + 0.12);
+          tl.fromTo(sceneSel + " .tu-step-desc", { opacity: 0, y: 16 }, { opacity: 0.65, y: 0, duration: 0.45, ease: "power2.out" }, at + 0.24);
+          tl.fromTo(sceneSel + " #tu-screen", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, at + 0.3);
+        }
+
+        var tl = gsap.timeline({ paused: true });
+        var DUR = 24;
+
+        // 0-2.2 标题
+        tl.fromTo("#tu-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.2);
+        tl.to({}, { duration: 1.2 }, 0.9); // hold
+        tl.set("#tu-scene-title", { visibility: "hidden" }, 2.2);
+
+        // 2.2-8.6 步骤 1：进度推进
+        tl.set("#tu-scene-s1", { visibility: "inherit" }, 2.2);
+        stepIntro("#tu-scene-s1", "#tu-s1-num", "#tu-s1-title", 2.3);
+        tl.fromTo("#tu-scene-s1 #tu-progress-fill", { width: "0%" }, { width: "100%", duration: 2.2, ease: "power1.inOut" }, 3.6);
+        tl.to("#tu-scene-s1 #tu-progress-label", { opacity: 0, duration: 0.3 }, 5.7);
+        tl.to({}, { duration: 2.0 }, 6.0); // hold
+        tl.set("#tu-scene-s1", { visibility: "hidden" }, 8.6);
+
+        // 8.6-15 步骤 2：进度 + 光标点击
+        tl.set("#tu-scene-s2", { visibility: "inherit" }, 8.6);
+        stepIntro("#tu-scene-s2", "#tu-s2-num", "#tu-s2-title", 8.7);
+        tl.fromTo("#tu-scene-s2 #tu-progress-fill", { width: "0%" }, { width: "88%", duration: 2.6, ease: "power1.inOut" }, 10.0);
+        // 光标从右下滑入屏幕中央按钮位并点击（坐标相对 #tu-screen，1520x540）
+        tl.fromTo("#tu-cursor", { opacity: 0, x: 1250, y: 480 }, { opacity: 1, x: 1000, y: 300, duration: 0.5, ease: "power2.out" }, 9.9);
+        tl.fromTo("#tu-scene-s2 .tu-ripple", { opacity: 0.8, scale: 0.3 }, { opacity: 0, scale: 1.6, duration: 0.5, ease: "power2.out" }, 12.7);
+        tl.to("#tu-scene-s2 #tu-progress-label", { opacity: 0, duration: 0.3 }, 12.6);
+        tl.to({}, { duration: 1.4 }, 13.0); // hold
+        tl.set("#tu-scene-s2", { visibility: "hidden" }, 15);
+
+        // 15-21 步骤 3：勾选列表
+        tl.set("#tu-scene-s3", { visibility: "inherit" }, 15);
+        stepIntro("#tu-scene-s3", "#tu-s3-num", "#tu-s3-title", 15.1);
+        var rows = document.querySelectorAll("#tu-scene-s3 .tu-check-row");
+        rows.forEach(function (_r, i) {
+          var at = 16.0 + i * 1.3;
+          tl.to(rows[i], { opacity: 1, duration: 0.3, ease: "none" }, at);
+          tl.fromTo(rows[i], { x: 30 }, { x: 0, duration: 0.4, ease: "power2.out" }, at);
+          tl.to(rows[i].querySelector(".tu-check-path"), { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, at + 0.3);
+        });
+        tl.fromTo("#tu-tip", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 19.6);
+        tl.to({}, { duration: 0.8 }, 20.2); // hold
+        tl.set("#tu-scene-s3", { visibility: "hidden" }, 21);
+
+        // 21-24 完成卡
+        tl.set("#tu-scene-done", { visibility: "inherit" }, 21);
+        tl.fromTo("#tu-done", { opacity: 0, scale: 0.85, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.5)" }, 21.2);
+        tl.to(doneCheck, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 21.7);
+
+        tl.set({}, {}, DUR);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["tutorial"] = tl;
+      })();
+    </script>
+  </body>
+</html>
